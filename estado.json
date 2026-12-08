@@ -6,6 +6,11 @@
       "quando": "2026-12-08T20:08-03:00",
       "melhor_total": null,
       "melhor_total_volta_tarde": null
+    },
+    {
+      "quando": "2026-12-08T20:19-03:00",
+      "melhor_total": 1896,
+      "melhor_total_volta_tarde": 1896
     }
   ]
 }
