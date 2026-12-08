@@ -5,6 +5,9 @@ on:
     # A cada 3 horas (horário UTC; no Brasil: 0h17, 3h17, 6h17 ... 21h17)
     - cron: "17 */3 * * *"
   workflow_dispatch: {}   # botão "Run workflow" para rodar na hora
+  push:                   # roda também quando você muda as regras ou o código
+    branches: [main]
+    paths: ["config.json", "monitor.py", ".github/workflows/monitor.yml"]
 
 permissions:
   contents: write
@@ -36,14 +39,17 @@ jobs:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-        run: python monitor.py
+        run: |
+          set -o pipefail
+          python -u monitor.py 2>&1 | tee ultima_execucao.log
 
       - name: Salvar estado (para não repetir avisos)
         if: always()
         run: |
           git config user.name "monitor-voos"
           git config user.email "monitor-voos@users.noreply.github.com"
-          git add estado.json || true
+          git add estado.json ultima_execucao.log || true
+          git add -f debug/*.png 2>/dev/null || true
           git commit -m "estado: $(date -u +%Y-%m-%dT%H:%MZ)" || echo "sem mudanças"
           git pull --rebase || true
           git push || true
