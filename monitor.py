@@ -2,314 +2,389 @@
 """
 Monitor de passagens para o Rio de Janeiro.
 
-Pesquisa no Google Voos os trechos de ida (noite) e volta (tarde),
-monta as combinações e avisa por Telegram e/ou e-mail quando achar
-ida + volta até o preço máximo definido em config.json.
+Uso:
+    python monitor.py --modo google                  # radar principal (Google Voos)
+    python monitor.py --modo extras                  # 123milhas, Kayak, Skyscanner, Decolar, MaxMilhas
+    python monitor.py --modo extras --motivo comparacao
+    python monitor.py --modo extras --fontes kayak,decolar
+
+Lê config.json, guarda o estado em estado.json, o histórico em historico.json e
+avisa pelo Discord (Secret DISCORD_WEBHOOK_URL).
 """
+import argparse
+import importlib
 import json
 import os
-import smtplib
 import sys
 import time
-import urllib.parse
-import urllib.request
-from datetime import datetime, date
-from email.mime.text import MIMEText
+import traceback
+from datetime import datetime, date, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from playwright.sync_api import sync_playwright
 
-BASE = Path(__file__).resolve().parent
-CONFIG = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
-ESTADO_ARQ = BASE / "estado.json"
-DEBUG_DIR = BASE / "debug"
+import discord
+import regras
+from fontes import base
+
+RAIZ = Path(__file__).resolve().parent
+CFG = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
+ESTADO_ARQ = RAIZ / "estado.json"
+HIST_ARQ = RAIZ / "historico.json"
+LOG_DIR = RAIZ / "logs"
 FUSO = ZoneInfo("America/Sao_Paulo")
 
-# Script que roda dentro da página do Google Voos e devolve os voos listados.
-EXTRAIR_JS = r"""
-async () => {
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const botao = [...document.querySelectorAll('button, [role=button]')]
-    .find(e => /Mostrar mais voos|more flights/i.test(e.innerText || e.getAttribute('aria-label') || ''));
-  if (botao) { botao.click(); await sleep(3500); }
-  const linhas = [...document.querySelectorAll('li')]
-    .filter(li => !li.querySelector('li'))
-    .map(li => li.innerText.split('\n').map(s => s.trim()).filter(Boolean))
-    .filter(a => a.some(s => /^R\$/.test(s)) && /^\d\d:\d\d$/.test(a[0]));
-  return linhas.map(a => ({
-    saida: a[0],
-    chegada: a[2] || '',
-    companhia: (a[3] || '').replace(/Operado.*/, '').trim(),
-    rota: a.find(s => /^[A-Z]{3}[–-][A-Z]{3}$/.test(s)) || '',
-    paradas_txt: a.find(s => /parada|Sem escalas|Direto|Nonstop|stop/i.test(s)) || '',
-    preco: parseInt((a.find(s => /^R\$/.test(s)) || '0').replace(/\D/g, ''), 10)
-  }));
+MODULOS = {
+    "google": "fontes.google_voos",
+    "123milhas": "fontes.milhas123",
+    "kayak": "fontes.kayak",
+    "skyscanner": "fontes.skyscanner",
+    "decolar": "fontes.decolar",
+    "maxmilhas": "fontes.maxmilhas",
 }
-"""
+ROTULOS = {"google": "Google Voos", "123milhas": "123milhas", "kayak": "Kayak",
+           "skyscanner": "Skyscanner", "decolar": "Decolar", "maxmilhas": "MaxMilhas"}
+
+_linhas_log = []
 
 
-def url_busca(origem: str, destino: str, data: str) -> str:
-    q = f"One way flights from {origem} to {destino} on {data}"
-    return ("https://www.google.com/travel/flights?q=" + urllib.parse.quote(q)
-            + "&curr=BRL&hl=pt-BR&gl=BR")
+def log(msg=""):
+    print(msg, flush=True)
+    _linhas_log.append(str(msg))
 
 
-def url_ida_e_volta(origem: str) -> str:
-    q = (f"Flights from {origem} to Rio de Janeiro on {CONFIG['data_ida']} "
-         f"through {CONFIG['data_volta']}")
-    return ("https://www.google.com/travel/flights?q=" + urllib.parse.quote(q)
-            + "&curr=BRL&hl=pt-BR&gl=BR")
+def agora():
+    return datetime.now(FUSO)
 
 
-def n_paradas(txt: str) -> int:
-    t = txt.lower()
-    if "sem escala" in t or "direto" in t or "nonstop" in t:
-        return 0
-    for ch in t:
-        if ch.isdigit():
-            return int(ch)
-    return 0
+def iso(dt):
+    return dt.isoformat(timespec="minutes")
 
 
-def limpar(voos):
-    """Remove duplicados (mesmo voo aparece várias vezes) e guarda o menor preço."""
-    unicos = {}
-    for v in voos:
-        if not v["preco"]:
+def ler_json(arq, padrao):
+    try:
+        return json.loads(arq.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return padrao
+
+
+def salvar_json(arq, dados, compacto=False):
+    if compacto:
+        txt = json.dumps(dados, ensure_ascii=False, separators=(",", ":"))
+    else:
+        txt = json.dumps(dados, ensure_ascii=False, indent=1)
+    arq.write_text(txt, encoding="utf-8")
+
+
+def reais(v):
+    return "—" if v is None else f"R$ {v:,}".replace(",", ".")
+
+
+def selo(fonte):
+    if fonte in CFG.get("fontes_em_recuperacao_judicial", []):
+        return "⚠️ Empresa em recuperação judicial: confira a emissão da passagem."
+    return ""
+
+
+def descrever_voo(v):
+    con = "direto" if v["conexoes"] == 0 else f"{v['conexoes']} conexão"
+    preco = f" · {reais(v['preco'])}" if v.get("preco") else ""
+    return f"{v['companhia'] or '?'} {v['origem']}→{v['destino']} {v['saida']}→{v['chegada']} ({con}){preco}"
+
+
+def descrever_oferta(of, com_link=True):
+    obs = []
+    if not of["tarde"]:
+        obs.append("volta FORA da tarde")
+    if not of["mesma_cidade"]:
+        obs.append(f"ida por {of['cidade_ida']}, volta para {of['cidade_volta']}")
+    linhas = [f"💰 **{reais(of['total'])}** ida + volta — {ROTULOS.get(of['fonte'], of['fonte'])}"
+              + (f"  ⚠️ {'; '.join(obs)}" if obs else "")]
+    linhas.append(f"Ida {CFG['data_ida'][8:10]}/{CFG['data_ida'][5:7]}: {descrever_voo(of['ida'])}")
+    linhas.append(f"Volta {CFG['data_volta'][8:10]}/{CFG['data_volta'][5:7]}: {descrever_voo(of['volta'])}")
+    if of.get("obs"):
+        linhas.append(f"({of['obs']})")
+    if selo(of["fonte"]):
+        linhas.append(selo(of["fonte"]))
+    if com_link and of.get("link"):
+        linhas.append(f"<{of['link']}>")
+    return "\n".join(linhas)
+
+
+def estado_padrao():
+    return {"versao": 2, "avisados": {}, "ultimo_resumo": "", "fontes": {},
+            "melhor_atual": {}, "melhor_por_origem": {}, "ultima_busca": {}}
+
+
+def info_fonte(estado, nome):
+    f = estado["fontes"].setdefault(nome, {})
+    f.setdefault("rotulo", ROTULOS.get(nome, nome))
+    f.setdefault("status", "ainda não rodou")
+    for k in ("ultima_ok", "ultima_tentativa", "primeira_tentativa", "ultimo_erro", "ultima_leitura",
+              "melhor", "melhor_tarde"):
+        f.setdefault(k, None)
+    f.setdefault("ofertas", [])
+    f.setdefault("alerta_sem_funcionar_enviado", False)
+    return f
+
+
+def origens_extras(estado):
+    if CFG.get("fontes_extras_origens") == "todas":
+        return CFG["origens"]
+    g = estado["fontes"].get("google", {})
+    cidades = set(g.get("cidades_com_ida_valida") or [])
+    escolhidas = [o for o in CFG["origens"] if o["nome"] in cidades]
+    return escolhidas or CFG["origens"]
+
+
+def melhor_preco_por_fonte(estado, exceto=None):
+    linhas = []
+    for nome in ["google"] + CFG["fontes_extras"]:
+        if nome == exceto:
             continue
-        v["paradas"] = n_paradas(v["paradas_txt"])
-        chave = (v["saida"], v["chegada"], v["companhia"], v["rota"], v["paradas"])
-        if chave not in unicos or unicos[chave]["preco"] > v["preco"]:
-            unicos[chave] = v
-    return list(unicos.values())
+        f = estado["fontes"].get(nome) or {}
+        m = f.get("melhor_tarde") or f.get("melhor")
+        quando = (f.get("ultima_leitura") or "")[11:16]
+        dia = (f.get("ultima_leitura") or "")[8:10] + "/" + (f.get("ultima_leitura") or "")[5:7]
+        if m:
+            extra = "" if m.get("tarde") else " (volta fora da tarde)"
+            linhas.append(f"• {ROTULOS[nome]}: {reais(m['total'])}{extra} — lido {dia} {quando}")
+        else:
+            st = f.get("status") or "sem leitura"
+            linhas.append(f"• {ROTULOS[nome]}: sem preço válido ({st})")
+    return "\n".join(linhas)
 
 
-def buscar(page, origem, destino, data, rotulo):
-    url = url_busca(origem, destino, data)
-    time.sleep(6)  # pausa entre pesquisas para o Google não bloquear
-    for tentativa in range(4):
+def recalcular_melhores(estado, momento):
+    limite_idade = momento - timedelta(hours=26)
+    todas = []
+    for nome, f in estado["fontes"].items():
+        lida = f.get("ultima_leitura")
+        if not lida or datetime.fromisoformat(lida) < limite_idade:
+            continue
+        todas += f.get("ofertas") or []
+    todas = regras.ordenar(todas)
+    tarde = [o for o in todas if o["tarde"]]
+    estado["melhor_atual"] = {"geral": todas[0] if todas else None,
+                              "volta_tarde": tarde[0] if tarde else None,
+                              "calculado_em": iso(momento)}
+    por_origem = {}
+    for o in todas:
+        c = o["cidade_ida"]
+        atual = por_origem.get(c)
+        # prefere volta à tarde; entre iguais, a mais barata
+        if atual is None or (o["tarde"], -o["total"]) > (atual["tarde"], -atual["total"]):
+            por_origem[c] = o
+    estado["melhor_por_origem"] = {o["nome"]: por_origem.get(o["nome"]) for o in CFG["origens"]}
+
+
+def guardar_ofertas(ofertas):
+    """As 8 mais baratas + a melhor de cada cidade (geral e com volta à tarde)."""
+    escolhidas = list(ofertas[:8])
+    vistos = set()
+    for o in ofertas:
+        for chave_c in ((o["cidade_ida"], "geral"), (o["cidade_ida"], o["tarde"])):
+            if chave_c not in vistos:
+                vistos.add(chave_c)
+                if o not in escolhidas:
+                    escolhidas.append(o)
+    return escolhidas
+
+
+def rodar_fonte(nome, nav, estado, origens, prazo, momento):
+    f = info_fonte(estado, nome)
+    f["ultima_tentativa"] = iso(momento)
+    f["primeira_tentativa"] = f["primeira_tentativa"] or iso(momento)
+    ctx = base.novo_contexto(nav)
+    inicio = time.time()
+    try:
+        mod = importlib.import_module(MODULOS[nome])
+        if nome == "google":
+            brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log)
+        else:
+            brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, prazo)
+        ofertas = []
+        for o in brutas:
+            c = regras.classificar(o, CFG)
+            if c:
+                ofertas.append(c)
+        ofertas = regras.ordenar(ofertas)
+        tarde = [o for o in ofertas if o["tarde"]]
+        f.update({
+            "status": "ok", "ultima_ok": iso(momento), "ultima_leitura": iso(momento),
+            "ultimo_erro": None, "alerta_sem_funcionar_enviado": False,
+            "ofertas": guardar_ofertas(ofertas),
+            "melhor": ofertas[0] if ofertas else None,
+            "melhor_tarde": tarde[0] if tarde else None,
+            "total_ofertas_lidas": len(brutas), "total_ofertas_validas": len(ofertas),
+            "detalhes": detalhes, "duracao_segundos": int(time.time() - inicio),
+        })
+        if nome == "google":
+            f["cidades_com_ida_valida"] = sorted({o["cidade_ida"] for o in ofertas})
+        log(f"  ✔ {ROTULOS[nome]}: {len(brutas)} ofertas lidas, {len(ofertas)} dentro das regras; "
+            f"melhor {reais(f['melhor']['total']) if f['melhor'] else '—'} "
+            f"(com volta à tarde: {reais(f['melhor_tarde']['total']) if f['melhor_tarde'] else '—'})")
+        return ofertas
+    except base.FonteBloqueada as e:
+        f.update({"status": "bloqueada", "ultimo_erro": f"{iso(momento)} — {e}"})
+        log(f"  ✖ {ROTULOS[nome]}: BLOQUEADA ({e}). Seguindo para a próxima fonte.")
+    except Exception as e:  # noqa: BLE001
+        f.update({"status": "com erro", "ultimo_erro": f"{iso(momento)} — {str(e)[:300]}"})
+        log(f"  ✖ {ROTULOS[nome]}: ERRO — {str(e)[:300]}")
+        log("    " + traceback.format_exc(limit=3).replace("\n", "\n    ")[:1500])
+    finally:
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=60000)
-            # Página de consentimento de cookies (aparece em alguns servidores)
-            for texto in ("Rejeitar tudo", "Reject all"):
-                botao = page.get_by_role("button", name=texto)
-                if botao.count():
-                    botao.first.click()
-                    page.wait_for_load_state("domcontentloaded")
-                    break
-            try:
-                page.wait_for_selector("li:has-text('R$'), :text('Algo deu errado')", timeout=25000)
-            except Exception:
-                pass
-            if page.get_by_text("Algo deu errado").count():
-                print(f"  {rotulo}: Google respondeu 'Algo deu errado' (tentativa {tentativa + 1}), tentando de novo")
-                time.sleep(15 * (tentativa + 1))
-                continue
-            time.sleep(2)
-            voos = limpar(page.evaluate(EXTRAIR_JS))
-            if voos:
-                print(f"  {rotulo}: {len(voos)} voos")
-                return voos
-        except Exception as e:  # noqa: BLE001
-            print(f"  {rotulo}: erro na tentativa {tentativa + 1}: {e}")
-        time.sleep(10 * (tentativa + 1))
-    # Nada encontrado: guarda print e HTML para depuração
-    DEBUG_DIR.mkdir(exist_ok=True)
-    nome = "".join(c if c.isalnum() else "_" for c in rotulo)
-    try:
-        page.screenshot(path=str(DEBUG_DIR / f"{nome}.png"), full_page=True)
-        (DEBUG_DIR / f"{nome}.html").write_text(page.content(), encoding="utf-8")
-    except Exception:
-        pass
-    print(f"  {rotulo}: nenhum voo lido")
-    return []
-
-
-def hhmm(v):
-    return v[:5]
-
-
-def formatar(v):
-    return (f"{v['companhia']} {v['rota']} {v['saida']}→{v['chegada']} "
-            f"({'direto' if v['paradas'] == 0 else str(v['paradas']) + ' parada'}) R$ {v['preco']:,}".replace(",", "."))
-
-
-def montar_combinacoes(idas, voltas):
-    """idas/voltas: dict nome_cidade -> lista de voos válidos."""
-    combos = []
-    for cid_ida, lista_ida in idas.items():
-        for cid_volta, lista_volta in voltas.items():
-            mesma = cid_ida == cid_volta or ({cid_ida, cid_volta} <= {"São Paulo / Campinas", "Campinas"})
-            if not mesma and not CONFIG["aceitar_volta_para_outra_cidade"]:
-                continue
-            for i in lista_ida[:5]:
-                for v in lista_volta[:5]:
-                    combos.append({
-                        "ida": i, "volta": v, "cid_ida": cid_ida, "cid_volta": cid_volta,
-                        "mesma_cidade": mesma, "tarde": v["tarde"],
-                        "total": i["preco"] + v["preco"],
-                    })
-    combos.sort(key=lambda c: (c["total"], not c["mesma_cidade"]))
-    return combos
-
-
-def enviar_telegram(texto):
-    token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
-    if not (token and chat):
-        return False
-    dados = urllib.parse.urlencode({"chat_id": chat, "text": texto,
-                                    "disable_web_page_preview": "true"}).encode()
-    urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", dados, timeout=30)
-    return True
-
-
-def enviar_email(assunto, texto):
-    usuario, senha = os.getenv("EMAIL_USER"), os.getenv("EMAIL_APP_PASSWORD")
-    para = os.getenv("EMAIL_TO") or usuario
-    if not (usuario and senha):
-        return False
-    msg = MIMEText(texto, "plain", "utf-8")
-    msg["Subject"], msg["From"], msg["To"] = assunto, usuario, para
-    with smtplib.SMTP_SSL(os.getenv("SMTP_HOST", "smtp.gmail.com"), 465, timeout=30) as s:
-        s.login(usuario, senha)
-        s.send_message(msg)
-    return True
-
-
-def avisar(assunto, texto):
-    print("\n" + assunto + "\n" + texto)
-    enviados = []
-    try:
-        if enviar_telegram(assunto + "\n\n" + texto):
-            enviados.append("Telegram")
-    except Exception as e:  # noqa: BLE001
-        print("Falha no Telegram:", e)
-    try:
-        if enviar_email(assunto, texto):
-            enviados.append("e-mail")
-    except Exception as e:  # noqa: BLE001
-        print("Falha no e-mail:", e)
-    print("Aviso enviado por:", ", ".join(enviados) or "NENHUM canal configurado")
-
-
-def carregar_estado():
-    if ESTADO_ARQ.exists():
-        return json.loads(ESTADO_ARQ.read_text(encoding="utf-8"))
-    return {"avisados": {}, "ultimo_resumo": "", "historico": []}
+            ctx.close()
+        except Exception:  # noqa: BLE001
+            pass
+    return None
 
 
 def main():
-    agora = datetime.now(FUSO)
-    if agora.date() >= date.fromisoformat(CONFIG["data_ida"]):
-        print("A data da viagem já chegou; nada a fazer.")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--modo", choices=["google", "extras"], default="google")
+    ap.add_argument("--motivo", default="agendado")
+    ap.add_argument("--fontes", default="")
+    args = ap.parse_args()
+
+    momento = agora()
+    log(f"Rodada {args.modo} ({args.motivo}) em {momento:%d/%m/%Y %H:%M} (Brasília)")
+    if momento.date() >= date.fromisoformat(CFG["data_ida"]):
+        log("A data da viagem chegou; o monitor não pesquisa mais.")
         return
 
-    limite = CONFIG["preco_maximo_total"]
-    max_p = CONFIG["max_paradas"]
-    t_ini, t_fim = CONFIG["volta_tarde_inicio"], CONFIG["volta_tarde_fim"]
+    estado = ler_json(ESTADO_ARQ, estado_padrao())
+    if estado.get("versao") != 2:
+        estado = estado_padrao()
+    hist = ler_json(HIST_ARQ, {"registros": []})
 
-    idas, voltas = {}, {}
+    if args.modo == "google":
+        fontes = ["google"]
+    else:
+        fontes = [f.strip() for f in (args.fontes or ",".join(CFG["fontes_extras"])).split(",") if f.strip()]
+    for nome in ["google"] + CFG["fontes_extras"]:
+        info_fonte(estado, nome)
+
+    prazo = time.time() + CFG["tempo_maximo_rodada_minutos"] * 60
+    resultados = {}
     with sync_playwright() as p:
-        nav = p.chromium.launch(
-            headless=True,
-            executable_path=os.getenv("CHROME_PATH") or None,
-            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
-        )
-        ctx = nav.new_context(
-            locale="pt-BR", timezone_id="America/Sao_Paulo",
-            viewport={"width": 1366, "height": 900},
-            user_agent=("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
-        )
-        page = ctx.new_page()
-
-        print("IDA", CONFIG["data_ida"])
-        for o in CONFIG["origens"]:
-            voos = buscar(page, o["busca"], "Rio de Janeiro", CONFIG["data_ida"], "ida " + o["nome"])
-            cheg_max = CONFIG.get("ida_chegada_max_madrugada", "02:00")
-            validos = [v for v in voos
-                       if hhmm(v["saida"]) >= o["ida_a_partir_de"]
-                       and v["paradas"] <= max_p
-                       and ("+" not in v["chegada"] or hhmm(v["chegada"]) <= cheg_max)]
-            validos.sort(key=lambda v: v["preco"])
-            if validos:
-                idas[o["nome"]] = validos
-                print("   melhor válido:", formatar(validos[0]))
-
-        print("VOLTA", CONFIG["data_volta"])
-        for o in CONFIG["origens"]:
-            voos = buscar(page, "Rio de Janeiro", o["busca"], CONFIG["data_volta"], "volta " + o["nome"])
-            validos = []
-            for v in voos:
-                if v["paradas"] > max_p or "+" in v["chegada"]:
-                    continue
-                v["tarde"] = t_ini <= hhmm(v["saida"]) <= t_fim
-                if v["tarde"] or CONFIG["avisar_tambem_volta_fora_da_tarde"]:
-                    validos.append(v)
-            validos.sort(key=lambda v: (not v["tarde"], v["preco"]))
-            if validos:
-                voltas[o["nome"]] = validos
+        nav = p.chromium.launch(headless=True)
+        for nome in fontes:
+            if time.time() > prazo - 60:
+                log(f"  ⏱ {ROTULOS[nome]}: pulada nesta rodada (tempo máximo atingido)")
+                continue
+            origens = CFG["origens"] if nome == "google" else origens_extras(estado)
+            log(f"\n▶ {ROTULOS[nome]} — origens: {', '.join(o['nome'] for o in origens)}")
+            resultados[nome] = rodar_fonte(nome, nav, estado, origens, prazo, momento)
+            if nome != fontes[-1]:
+                time.sleep(CFG["pausa_entre_pesquisas_segundos"])
         nav.close()
 
-    combos = montar_combinacoes(idas, voltas)
-    estado = carregar_estado()
-    melhor = combos[0] if combos else None
-    melhor_tarde = next((c for c in combos if c["tarde"]), None)
+    # Histórico (uma linha por fonte que funcionou)
+    for nome, ofertas in resultados.items():
+        if ofertas is None:
+            continue
+        tarde = [o for o in ofertas if o["tarde"]]
+        hist["registros"].append([iso(momento), nome,
+                                  ofertas[0]["total"] if ofertas else None,
+                                  tarde[0]["total"] if tarde else None])
 
-    estado["historico"] = (estado.get("historico", []) + [{
-        "quando": agora.isoformat(timespec="minutes"),
-        "melhor_total": melhor["total"] if melhor else None,
-        "melhor_total_volta_tarde": melhor_tarde["total"] if melhor_tarde else None,
-    }])[-200:]
+    recalcular_melhores(estado, momento)
+    encontrou = any(o for o in resultados.values() if o)
+    if not isinstance(estado.get("ultima_busca"), dict) or "quando" in estado["ultima_busca"]:
+        estado["ultima_busca"] = {}
+    estado["ultima_busca"][args.modo] = {
+        "quando": iso(momento),
+        "fontes": {n: (o is not None) for n, o in resultados.items()},
+        "encontrou_voos": bool(encontrou)}
 
-    achados = [c for c in combos if c["total"] <= limite]
+    # ---------- Avisos ----------
+    limite = CFG["preco_maximo_total"]
     novos = []
-    for c in achados:
-        chave = f"{c['ida']['rota']} {c['ida']['saida']} | {c['volta']['rota']} {c['volta']['saida']}"
-        anterior = estado["avisados"].get(chave)
-        if anterior is None or c["total"] < anterior:
-            novos.append(c)
-            estado["avisados"][chave] = c["total"]
-
-    def bloco(c):
-        obs = []
-        if not c["tarde"]:
-            obs.append("volta FORA da tarde")
-        if not c["mesma_cidade"]:
-            obs.append(f"volta para {c['cid_volta']}")
-        extra = f"  ⚠️ {', '.join(obs)}" if obs else ""
-        return (f"💰 TOTAL R$ {c['total']:,}".replace(",", ".") + extra + "\n"
-                f"  Ida 26/05: {formatar(c['ida'])}\n"
-                f"  Volta 30/05: {formatar(c['volta'])}\n"
-                f"  Ver: {url_ida_e_volta(c['cid_ida'].split(' /')[0])}")
-
+    for nome, ofertas in resultados.items():
+        for o in ofertas or []:
+            if not o["dentro_do_limite"]:
+                continue
+            k = regras.chave(o)
+            if k not in estado["avisados"] or o["total"] < estado["avisados"][k]:
+                estado["avisados"][k] = o["total"]
+                novos.append(o)
+    disparar_comparacao = False
     if novos:
-        novos.sort(key=lambda c: (not c["tarde"], c["total"]))
-        corpo = "\n\n".join(bloco(c) for c in novos[:3])
-        corpo += "\n\nPreços por 1 adulto, ida + volta somadas, no Google Voos agora. Confira antes de comprar."
-        avisar(f"✈️ ACHEI PASSAGEM ATÉ R$ {limite:,} para o Rio (26 a 30/05/2027)".replace(",", "."), corpo)
-    else:
-        print(f"\nNenhuma combinação nova até R$ {limite:,}.".replace(",", "."))
-        if melhor:
-            print("Melhor no momento:\n" + bloco(melhor_tarde or melhor))
+        novos.sort(key=lambda o: (not o["tarde"], o["total"]))
+        partes = [f"✈️ **ACHEI PASSAGEM ATÉ {reais(limite)}** para o Rio ({CFG['data_ida'][8:10]} a "
+                  f"{CFG['data_volta'][8:10]}/{CFG['data_volta'][5:7]})"]
+        partes += [descrever_oferta(o) for o in novos[:3]]
+        fontes_novos = {o["fonte"] for o in novos[:3]}
+        partes.append("**Preço nas outras fontes:**\n" +
+                      melhor_preco_por_fonte(estado, exceto=next(iter(fontes_novos)) if len(fontes_novos) == 1 else None))
+        if args.modo == "google":
+            partes.append("Vou pesquisar agora nas outras fontes para comparar e te mando o resultado.")
+            disparar_comparacao = True
+        partes.append("Preço por 1 adulto. Confira no site antes de comprar.")
+        discord.enviar("\n\n".join(partes), CFG, log)
 
-    # Resumo diário para você saber que o monitor está vivo
-    hoje = agora.date().isoformat()
-    if (CONFIG.get("resumo_diario") and agora.hour >= CONFIG.get("hora_resumo_diario", 20)
-            and estado.get("ultimo_resumo") != hoje and not novos):
-        if melhor:
-            txt = ("Ainda nada até R$ %d. Melhor combinação válida agora:\n\n" % limite) + bloco(melhor_tarde or melhor)
-        else:
-            txt = ("Não consegui ler voos válidos hoje (o Google pode ter mudado a página). "
-                   "Veja os prints na aba Actions do GitHub.")
-        avisar("📋 Resumo diário – monitor de passagens Rio", txt)
-        estado["ultimo_resumo"] = hoje
+    if args.motivo == "comparacao" and args.modo == "extras" and not novos:
+        g = estado["fontes"].get("google", {}).get("melhor_tarde") or estado["fontes"].get("google", {}).get("melhor")
+        txt = ["🔎 **Comparação com as outras fontes** (pedida porque o Google achou preço até o limite)"]
+        if g:
+            txt.append("Oferta do Google:\n" + descrever_oferta(g))
+        txt.append("**Melhor preço em cada fonte:**\n" + melhor_preco_por_fonte(estado))
+        discord.enviar("\n\n".join(txt), CFG, log)
 
-    ESTADO_ARQ.write_text(json.dumps(estado, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Resumo diário (~21h)
+    hoje = momento.date().isoformat()
+    if momento.hour >= CFG["hora_resumo_diario"] and estado.get("ultimo_resumo") != hoje:
+        m = estado["melhor_atual"]
+        txt = ["📋 **Resumo diário — passagens para o Rio**"]
+        if m.get("volta_tarde"):
+            txt.append("Melhor com volta à tarde:\n" + descrever_oferta(m["volta_tarde"]))
+        if m.get("geral") and m.get("geral") != m.get("volta_tarde"):
+            txt.append("Melhor de todas:\n" + descrever_oferta(m["geral"]))
+        if not m.get("geral"):
+            txt.append("Nenhuma combinação dentro das regras foi encontrada nas últimas leituras.")
+        txt.append("**Por fonte:**\n" + melhor_preco_por_fonte(estado))
+        txt.append(f"Limite: {reais(limite)}.")
+        if discord.enviar("\n\n".join(txt), CFG, log) or not os.getenv("DISCORD_WEBHOOK_URL"):
+            estado["ultimo_resumo"] = hoje
 
-    if not idas and not voltas:
-        print("ERRO: nenhuma página retornou voos.")
+    # Fonte sem funcionar há mais de 24h (avisa uma vez)
+    horas = CFG["horas_sem_funcionar_para_avisar"]
+    for nome in ["google"] + CFG["fontes_extras"]:
+        f = estado["fontes"].get(nome) or {}
+        if f.get("status") in ("ok", "ainda não rodou") or f.get("alerta_sem_funcionar_enviado"):
+            continue
+        ref = f.get("ultima_ok") or f.get("primeira_tentativa")
+        if ref and momento - datetime.fromisoformat(ref) >= timedelta(hours=horas):
+            desde = "nunca funcionou" if not f.get("ultima_ok") else f"último sucesso em {f['ultima_ok'][8:10]}/{f['ultima_ok'][5:7]} às {f['ultima_ok'][11:16]}"
+            discord.enviar(f"🛠️ **{ROTULOS[nome]} está sem funcionar há mais de {horas}h** ({desde}).\n"
+                           f"Situação: {f.get('status')}. Último erro: {f.get('ultimo_erro') or '—'}\n"
+                           "As outras fontes continuam funcionando normalmente.", CFG, log)
+            f["alerta_sem_funcionar_enviado"] = True
+
+    estado["atualizado_em"] = iso(momento)
+    estado["publico"] = {  # só o que o site precisa; nada de tokens, webhooks ou IDs
+        "limite": limite, "data_ida": CFG["data_ida"], "data_volta": CFG["data_volta"],
+        "fontes_em_recuperacao_judicial": CFG.get("fontes_em_recuperacao_judicial", []),
+    }
+    salvar_json(ESTADO_ARQ, estado)
+    salvar_json(HIST_ARQ, hist, compacto=True)
+
+    out = os.getenv("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as fh:
+            fh.write(f"disparar_comparacao={'true' if disparar_comparacao else 'false'}\n")
+
+    log("\nResumo: " + "; ".join(f"{ROTULOS[n]}={'ok' if o is not None else estado['fontes'][n]['status']}"
+                                 for n, o in resultados.items()))
+    m = estado["melhor_atual"]
+    if m.get("geral"):
+        log("Melhor agora:\n" + descrever_oferta(m.get("volta_tarde") or m["geral"]))
+    LOG_DIR.mkdir(exist_ok=True)
+    (LOG_DIR / f"ultima_{args.modo}.log").write_text("\n".join(_linhas_log), encoding="utf-8")
+
+    if resultados and all(o is None for o in resultados.values()) and args.modo == "google":
         sys.exit(1)
 
 

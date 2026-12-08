@@ -1,24 +1,32 @@
 {
   "data_ida": "2027-05-26",
   "data_volta": "2027-05-30",
+  "destino": {"nome": "Rio de Janeiro", "codigo_busca": "RIO", "aeroportos": ["GIG", "SDU"]},
+
   "preco_maximo_total": 1400,
-  "max_paradas": 1,
+  "max_conexoes": 1,
   "ida_chegada_max_madrugada": "02:00",
-
-  "origens": [
-    {"nome": "São José do Rio Preto", "busca": "São José do Rio Preto", "ida_a_partir_de": "20:00"},
-    {"nome": "Ribeirão Preto",        "busca": "Ribeirão Preto",        "ida_a_partir_de": "20:00"},
-    {"nome": "São Paulo / Campinas",  "busca": "São Paulo",             "ida_a_partir_de": "22:30"},
-    {"nome": "Campinas",              "busca": "Campinas",              "ida_a_partir_de": "22:30"},
-    {"nome": "Uberlândia",            "busca": "Uberlândia",            "ida_a_partir_de": "22:30"},
-    {"nome": "Uberaba",               "busca": "Uberaba",               "ida_a_partir_de": "22:30"}
-  ],
-
   "volta_tarde_inicio": "12:00",
   "volta_tarde_fim": "18:00",
-  "avisar_tambem_volta_fora_da_tarde": true,
+  "aceitar_volta_fora_da_tarde": true,
   "aceitar_volta_para_outra_cidade": true,
 
-  "resumo_diario": true,
-  "hora_resumo_diario": 20
+  "origens": [
+    {"nome": "São José do Rio Preto", "busca_google": "São José do Rio Preto", "codigo_busca": "SJP", "aeroportos": ["SJP"],        "regiao": "Rio Preto",  "ida_a_partir_de": "20:00", "pesquisar_no_google": true},
+    {"nome": "Ribeirão Preto",        "busca_google": "Ribeirão Preto",        "codigo_busca": "RAO", "aeroportos": ["RAO"],        "regiao": "Ribeirão",   "ida_a_partir_de": "20:00", "pesquisar_no_google": true},
+    {"nome": "São Paulo",             "busca_google": "São Paulo",             "codigo_busca": "SAO", "aeroportos": ["GRU", "CGH"], "regiao": "SP",         "ida_a_partir_de": "22:30", "pesquisar_no_google": true},
+    {"nome": "Campinas",              "busca_google": "Campinas",              "codigo_busca": "VCP", "aeroportos": ["VCP"],        "regiao": "SP",         "ida_a_partir_de": "22:30", "pesquisar_no_google": false},
+    {"nome": "Uberlândia",            "busca_google": "Uberlândia",            "codigo_busca": "UDI", "aeroportos": ["UDI"],        "regiao": "Uberlândia", "ida_a_partir_de": "22:30", "pesquisar_no_google": true},
+    {"nome": "Uberaba",               "busca_google": "Uberaba",               "codigo_busca": "UBA", "aeroportos": ["UBA"],        "regiao": "Uberaba",    "ida_a_partir_de": "22:30", "pesquisar_no_google": true}
+  ],
+
+  "fontes_extras": ["123milhas", "kayak", "skyscanner", "decolar", "maxmilhas"],
+  "fontes_extras_origens": "auto",
+  "pausa_entre_pesquisas_segundos": 8,
+  "tempo_maximo_rodada_minutos": 14,
+
+  "discord_user_id": "",
+  "hora_resumo_diario": 21,
+  "horas_sem_funcionar_para_avisar": 24,
+  "fontes_em_recuperacao_judicial": ["123milhas", "maxmilhas"]
 }

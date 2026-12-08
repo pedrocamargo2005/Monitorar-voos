@@ -1,83 +1,134 @@
 # Monitor de passagens para o Rio (26 a 30/05/2027)
 
-Este programa roda sozinho nos servidores do GitHub, de graça, a cada 3 horas.
-Não depende do seu computador ligado. A cada rodada ele:
+Um robô que roda sozinho nos servidores do GitHub (de graça, sem precisar do seu computador),
+procura passagens para o Rio de Janeiro e te avisa **pelo Discord** quando achar ida + volta
+até **R$ 1.400** por pessoa. Ele também mantém um **site para o celular** com os preços.
 
-1. pesquisa no Google Voos as idas de 26/05 para o Rio (GIG/SDU) saindo de
-   Rio Preto e Ribeirão (a partir das 20h) e de São Paulo, Campinas, Uberlândia e Uberaba (a partir das 22h30);
-2. pesquisa as voltas de 30/05, dando preferência às da tarde (saída entre 12h e 18h);
-3. soma ida + volta e, se der **até R$ 1.400**, te manda mensagem no **Telegram** (e/ou e-mail);
-4. uma vez por dia (por volta das 21h) manda um resumo com o melhor preço do momento,
-   para você saber que o monitor continua funcionando.
-
-Ele não repete o aviso da mesma passagem, a não ser que o preço caia mais.
-Ele nunca compra nada: só pesquisa e avisa.
+Ele **nunca compra nada**: só pesquisa e avisa.
 
 ---
 
-## Como colocar para funcionar (uns 15 minutos, só uma vez)
+## As regras da viagem (ficam no `config.json`)
 
-### 1) Criar o bot do Telegram (é por onde você vai receber os avisos)
-1. No Telegram, procure **@BotFather**, mande `/newbot` e siga as instruções (escolha um nome qualquer).
-2. Ele te dá um **token** parecido com `123456789:AAH...`. Guarde-o.
-3. Abra o seu bot novo (o link que o BotFather mostra) e aperte **Iniciar** (ou mande "oi").
-4. No navegador, abra `https://api.telegram.org/botSEU_TOKEN/getUpdates` (troque SEU_TOKEN).
-   Procure `"chat":{"id":` e anote o número que vem logo depois. Esse é o **chat id**.
-
-### 2) Criar o repositório no GitHub
-1. Crie uma conta em https://github.com (se ainda não tiver).
-2. Clique em **New repository**, dê um nome (ex.: `monitor-voos-rio`), marque **Private** e crie.
-3. Na página do repositório, clique em **uploading an existing file** e arraste **todo o conteúdo** desta pasta,
-   inclusive a pasta `.github` (no Mac ela fica oculta: aperte Cmd+Shift+. no Finder para vê-la;
-   no Windows, ative "Itens ocultos" no Explorador).
-   - Se a pasta `.github` não subir: clique em **Add file → Create new file**, escreva o nome
-     `.github/workflows/monitor.yml` e cole dentro o conteúdo do arquivo `monitor.yml` desta pasta.
-4. Clique em **Commit changes**.
-
-### 3) Guardar as senhas (segredos) no GitHub
-No repositório: **Settings → Secrets and variables → Actions → New repository secret**. Crie:
-
-| Nome | Valor |
+| Regra | Valor atual |
 |---|---|
-| `TELEGRAM_TOKEN` | o token do BotFather |
-| `TELEGRAM_CHAT_ID` | o número do chat id |
+| Ida | 26/05/2027, à noite |
+| Volta | 30/05/2027, de preferência à tarde (12h às 18h); outros horários aparecem marcados com ⚠️ |
+| Saindo de Rio Preto ou Ribeirão | ida a partir das 20h |
+| Saindo de São Paulo, Campinas, Uberlândia ou Uberaba | ida a partir das 22h30 |
+| Conexões | no máximo 1 |
+| Ida que chega de madrugada | aceita até 02h (depois disso é ignorada) |
+| Limite | R$ 1.400 ida + volta, por pessoa |
+| Ir por uma cidade e voltar por outra | pode, vem indicado no aviso |
 
-Opcional, para receber também por e-mail (Gmail):
+Para mudar qualquer regra: abra o `config.json` no GitHub, clique no lápis ✏️, altere e clique em
+**Commit changes**. O robô roda na hora com as regras novas.
 
-| Nome | Valor |
+Observação: no Google, a busca "São Paulo" já traz os voos de Campinas (VCP); por isso Campinas
+não é pesquisada separadamente lá (`"pesquisar_no_google": false`), mas continua valendo como cidade.
+
+## De onde vêm os preços (pasta `fontes/`)
+
+| Fonte | Arquivo | Como pesquisa | Situação no teste de 08/12/2026 |
+|---|---|---|---|
+| Google Voos | `fontes/google_voos.py` | trechos de ida e de volta, depois combina | ✅ funciona (às vezes o Google responde "Algo deu errado"; o robô tenta de novo) |
+| MaxMilhas | `fontes/maxmilhas.py` | ida e volta juntas | ✅ funciona |
+| 123milhas | `fontes/milhas123.py` | ida e volta juntas | ⛔ bloqueada (tela "Um momento…" anti-robô) |
+| Kayak | `fontes/kayak.py` | ida e volta juntas | ⛔ bloqueada (pede CAPTCHA) |
+| Skyscanner | `fontes/skyscanner.py` | ida e volta juntas | ⛔ bloqueada (pede CAPTCHA) |
+| Decolar | `fontes/decolar.py` | ida e volta juntas | ⛔ bloqueada (recusa o acesso) |
+
+O robô **não tenta driblar** CAPTCHA nem sistemas anti-robô. Ele continua tentando as fontes
+bloqueadas nos horários normais: se elas um dia abrirem, aparece "com erro" e um print fica
+guardado para ajustarmos o leitor daquela fonte. Os sites das companhias (Azul, LATAM, GOL)
+não são pesquisados.
+
+## Quando ele pesquisa
+
+| Robô | Quando (horário de Brasília) |
 |---|---|
-| `EMAIL_USER` | seu Gmail |
-| `EMAIL_APP_PASSWORD` | uma "senha de app" do Google (myaccount.google.com → Segurança → Senhas de app) |
-| `EMAIL_TO` | e-mail que vai receber (se vazio, usa o mesmo do EMAIL_USER) |
+| **Google Voos** (arquivo `.github/workflows/monitor.yml`) | de 30 em 30 minutos das 06h às 21h30; de hora em hora das 22h às 05h |
+| **Outras fontes** (arquivo `.github/workflows/fontes-extras.yml`) | 07h10, 12h10, 18h10 e 22h10, e também logo depois que o Google achar preço até o limite |
 
-### 4) Ligar e testar
-1. Aba **Actions** → se pedir, clique em **I understand my workflows, go ahead and enable them**.
-2. Clique em **Monitor de passagens Rio** → **Run workflow** → **Run workflow**.
-3. Em uns 3 a 5 minutos a rodada termina. Clique nela e abra o passo **Pesquisar voos** para ver o que ele achou.
-   A partir daí ele roda sozinho a cada 3 horas.
+- As outras fontes pesquisam só as cidades onde o Google encontrou ida no horário pedido
+  (para a rodada não passar de ~15 minutos). Para pesquisar todas, troque
+  `"fontes_extras_origens": "auto"` por `"todas"` no `config.json`.
+- Os dois robôs nunca rodam ao mesmo tempo: se um começar enquanto o outro está rodando, ele espera na fila.
+- Há pausas entre as pesquisas para reduzir o risco de bloqueio.
+- O horário do GitHub pode atrasar alguns minutos em momentos de muito movimento; isso é normal.
+- O robô para sozinho em 26/05/2027.
 
-Para testar se o Telegram está chegando, mude temporariamente `preco_maximo_total` para `2000`
-no `config.json` (lápis de editar, no próprio GitHub), rode de novo e depois volte para `1400`.
+## Avisos no Discord
+
+Você recebe mensagem quando:
+1. **Achar ida + volta até o limite**: fonte, voos, total, link e o preço nas outras fontes.
+   Quando quem achou foi o Google, as outras fontes rodam logo em seguida e chega uma segunda
+   mensagem com a comparação. A mesma passagem não é avisada de novo, a não ser que o preço caia.
+2. **Resumo diário** por volta das 21h, com o melhor preço do momento.
+3. **Uma fonte ficar mais de 24h sem funcionar** (um aviso só por vez; se ela voltar e cair de novo, avisa de novo).
+
+Ofertas da 123milhas e da MaxMilhas vêm com o alerta
+"⚠️ Empresa em recuperação judicial: confira a emissão da passagem".
 
 ---
 
-## Como mudar as regras
-Tudo fica no `config.json` (dá para editar no próprio site do GitHub):
+## O que você precisa fazer (uma vez só)
 
-- `preco_maximo_total`: preço máximo da ida + volta (por pessoa);
-- `ida_a_partir_de`: horário mínimo de saída para cada cidade;
-- `volta_tarde_inicio` / `volta_tarde_fim`: o que conta como "tarde";
-- `avisar_tambem_volta_fora_da_tarde`: se `true`, também avisa quando a volta barata não é à tarde (com um alerta ⚠️);
-- `aceitar_volta_para_outra_cidade`: se `true`, aceita ir por uma cidade e voltar para outra (vem marcado no aviso);
-- `max_paradas`: número máximo de conexões (padrão 1).
+### 1) Criar o webhook do Discord (é por ele que chegam os avisos)
+1. No Discord, entre no seu servidor (se não tiver um, clique no **+** na barra da esquerda → **Criar o meu** → **Para mim e meus amigos**).
+2. Passe o mouse no canal onde quer receber os avisos e clique na engrenagem ⚙️ (**Editar canal**).
+3. **Integrações** → **Webhooks** → **Novo webhook**.
+4. Dê um nome (ex.: "Monitor de passagens") e clique em **Copiar URL do webhook**.
+   Essa URL é como uma senha: não publique em lugar nenhum.
 
-Para mudar a frequência, edite a linha `cron` em `.github/workflows/monitor.yml`.
+### 2) Guardar o webhook no GitHub (Secret)
+1. No repositório, clique em **Settings** (Configurações) → **Secrets and variables** → **Actions**.
+2. Clique em **New repository secret**.
+3. Em **Name** escreva exatamente `DISCORD_WEBHOOK_URL`. Em **Secret**, cole a URL copiada. Clique em **Add secret**.
+4. Na mesma tela, apague os Secrets antigos do Telegram e do e-mail, se existirem
+   (`TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `EMAIL_USER`, `EMAIL_APP_PASSWORD`, `EMAIL_TO`): clique no lixinho 🗑️ ao lado de cada um.
+
+### 3) (Opcional) Ser marcado (@) nos avisos
+1. No Discord: **Configurações de usuário** (engrenagem perto do seu nome) → **Avançado** → ligue o **Modo de desenvolvedor**.
+2. Clique com o botão direito no seu nome (no celular: toque e segure) → **Copiar ID do usuário**. É um número comprido.
+3. Coloque esse número em **um** destes lugares:
+   - no `config.json`, no campo `"discord_user_id": ""` (fica entre as aspas); ou
+   - num Secret chamado `DISCORD_USER_ID` (mesmo caminho do passo 2).
+   Como o repositório é público, o `config.json` pode ser visto por qualquer pessoa. O ID do
+   Discord não é senha, mas se preferir que ele não apareça, use o Secret.
+
+### 4) Ligar o site para o celular (GitHub Pages)
+1. **Settings** → **Pages** (no menu da esquerda).
+2. Em **Build and deployment** → **Source**, escolha **Deploy from a branch**.
+3. Em **Branch**, escolha **main** e a pasta **/ (root)**. Clique em **Save**.
+4. Em 1 a 3 minutos o site fica no ar em:
+   **https://pedrocamargo2005.github.io/Monitorar-voos/**
+   Dica: abra no celular e use "Adicionar à tela de início" para virar um ícone.
+
+O site só mostra o que o robô salvou (`estado.json` e `historico.json`); ele não pesquisa preços
+e não mostra nenhum token, webhook ou ID.
+
+---
+
+## Como acompanhar e testar
+- Aba **Actions**: lista cada rodada. ✅ verde = funcionou; ❌ vermelho = falhou.
+- Para rodar na hora: **Actions** → escolha o robô na esquerda → **Run workflow** → **Run workflow**.
+  No robô "Outras fontes" dá para escolher só algumas fontes (ex.: `maxmilhas`).
+- O que aconteceu na última rodada fica em `logs/ultima_google.log` e `logs/ultima_extras.log`.
+- Prints das falhas: abra a rodada em **Actions** → seção **Artifacts** no fim da página.
+
+## Arquivos
+| Arquivo | Para que serve |
+|---|---|
+| `config.json` | todas as regras e ajustes |
+| `monitor.py` | o "maestro": roda as fontes, aplica as regras, guarda os dados e manda os avisos |
+| `regras.py` | decide se uma oferta serve (horários, conexões, limite) |
+| `discord.py` | envio dos avisos |
+| `fontes/` | um arquivo por site de preços |
+| `index.html` | o site para o celular |
+| `estado.json` | situação atual: melhor preço, status de cada fonte, avisos já enviados |
+| `historico.json` | todas as leituras até a viagem (para o gráfico) |
+| `.github/workflows/` | os horários dos robôs |
 
 ## Para desligar
-Aba **Actions** → **Monitor de passagens Rio** → botão **⋯** → **Disable workflow**.
-Ele também para sozinho quando chegar o dia 26/05/2027.
-
-## Se algo der errado
-- Se o Google mudar a página ou bloquear a pesquisa, o resumo diário avisa que não conseguiu ler os voos.
-  Os prints da página ficam guardados na rodada (aba Actions → a rodada → **Artifacts → debug**).
-- Os preços são do Google Voos, por 1 adulto, em reais. Sempre confira no site da companhia antes de comprar.
+**Actions** → escolha o robô → botão **⋯** → **Disable workflow** (faça nos dois robôs).

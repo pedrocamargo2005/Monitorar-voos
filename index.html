@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d91">
+<title>Passagens para o Rio</title>
+<style>
+  :root {
+    --azul: #0b3d91; --azul-claro: #e8f0fe; --verde: #11703a; --verde-claro: #e3f5ea;
+    --vermelho: #b3261e; --vermelho-claro: #fdecea; --amarelo-claro: #fff6d6; --amarelo: #7a5600;
+    --texto: #1b1b1f; --suave: #5f6368; --borda: #dadce0; --fundo: #f6f7f9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+         font-size: 18px; line-height: 1.45; color: var(--texto); background: var(--fundo); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 14px 48px; }
+  h1 { font-size: 1.35rem; margin: 4px 0 2px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  .sub { color: var(--suave); font-size: .95rem; margin: 0 0 14px; }
+  .card { background: #fff; border: 1px solid var(--borda); border-radius: 16px; padding: 16px; margin: 12px 0; }
+  .destaque { border-width: 2px; }
+  .destaque.abaixo { border-color: var(--verde); background: var(--verde-claro); }
+  .destaque.acima { border-color: var(--borda); }
+  .rotulo { font-size: .9rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+  .preco { font-size: 2.4rem; font-weight: 800; margin: 2px 0; }
+  .selo { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: .95rem; }
+  .selo.abaixo { background: var(--verde); color: #fff; }
+  .selo.acima { background: var(--vermelho-claro); color: var(--vermelho); }
+  .trecho { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--borda); }
+  .trecho b { display: block; }
+  .botao { display: block; text-align: center; margin-top: 14px; padding: 14px; border-radius: 12px;
+           background: var(--azul); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; }
+  .alerta { border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-size: 1rem; }
+  .alerta.rj { background: var(--amarelo-claro); color: var(--amarelo); }
+  .alerta.erro { background: var(--vermelho-claro); color: var(--vermelho); }
+  .alerta.info { background: var(--azul-claro); color: var(--azul); }
+  .aviso { color: var(--amarelo); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 1rem; background: #fff;
+          border: 1px solid var(--borda); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+  th { font-size: .85rem; color: var(--suave); font-weight: 600; background: #fafafa; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { white-space: nowrap; font-weight: 700; }
+  .status { font-size: .9rem; white-space: nowrap; }
+  .peq { font-size: .85rem; color: var(--suave); }
+  .filtros { display: flex; gap: 8px; margin: 0 0 10px; }
+  .filtros button { flex: 1; padding: 10px; font-size: 1rem; border-radius: 10px; border: 1px solid var(--borda);
+                    background: #fff; color: var(--texto); }
+  .filtros button.ativo { background: var(--azul); color: #fff; border-color: var(--azul); }
+  .grafico { height: 300px; }
+  footer { color: var(--suave); font-size: .85rem; margin-top: 28px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>✈️ Passagens para o Rio</h1>
+  <p class="sub" id="viagem">Carregando…</p>
+
+  <div id="atualizacao"></div>
+  <div id="melhor"></div>
+
+  <h2>Melhor preço em cada fonte</h2>
+  <table>
+    <thead><tr><th>Fonte</th><th>Melhor</th><th>Última leitura</th></tr></thead>
+    <tbody id="tab-fontes"></tbody>
+  </table>
+
+  <h2>Melhor preço por cidade de partida</h2>
+  <table>
+    <thead><tr><th>Cidade</th><th>Melhor</th><th>Fonte</th></tr></thead>
+    <tbody id="tab-cidades"></tbody>
+  </table>
+
+  <h2>Evolução dos preços</h2>
+  <div class="filtros">
+    <button data-p="24h">24 horas</button>
+    <button data-p="7d" class="ativo">7 dias</button>
+    <button data-p="tudo">Tudo</button>
+  </div>
+  <div class="card"><div class="grafico"><canvas id="grafico"></canvas></div>
+    <p class="peq">Menor preço de ida + volta (dentro das suas regras) em cada leitura. A linha tracejada é o seu limite.</p>
+  </div>
+
+  <footer>Esta página só mostra o que o robô salvou; ela não pesquisa preços sozinha.<br>Preços por 1 adulto. Confira sempre no site antes de comprar.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+const CORES = {google:"#1a73e8", "123milhas":"#e8710a", kayak:"#d93025", skyscanner:"#0b8043", decolar:"#8e24aa", maxmilhas:"#795548"};
+const ORDEM = ["google","123milhas","kayak","skyscanner","decolar","maxmilhas"];
+let EST = null, HIST = null, grafico = null, periodo = "7d";
+
+const reais = v => v == null ? "—" : "R$ " + Number(v).toLocaleString("pt-BR");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const dataBR = iso => iso ? new Date(iso).toLocaleString("pt-BR", {timeZone:"America/Sao_Paulo", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : "—";
+const diaMes = d => d ? d.slice(8,10) + "/" + d.slice(5,7) : "";
+const linkSeguro = u => /^https:\/\//.test(u || "") ? u : null;
+
+function rotulo(f) { return (EST.fontes[f] && EST.fontes[f].rotulo) || f; }
+function emRJ(f) { return (EST.publico?.fontes_em_recuperacao_judicial || []).includes(f); }
+const AVISO_RJ = "⚠️ Empresa em recuperação judicial: confira a emissão da passagem";
+
+function trecho(nome, v, data) {
+  const con = v.conexoes === 0 ? "direto" : v.conexoes + " conexão";
+  return `<div class="trecho"><b>${nome} · ${diaMes(data)}</b>
+    ${esc(v.companhia || "?")} · ${esc(v.origem)} → ${esc(v.destino)}<br>
+    Sai ${esc(v.saida)} · chega ${esc(v.chegada)} · ${con}${v.preco ? " · " + reais(v.preco) : ""}</div>`;
+}
+
+function blocoMelhor() {
+  const m = EST.melhor_atual || {};
+  const of = m.volta_tarde || m.geral;
+  const el = document.getElementById("melhor");
+  const pub = EST.publico || {};
+  if (!of) {
+    el.innerHTML = `<div class="card"><div class="rotulo">Melhor preço agora</div>
+      <p>Por enquanto nenhuma passagem dentro das suas regras foi encontrada nas últimas leituras. 🙂
+      O robô continua procurando e avisa no Discord quando aparecer.</p></div>`;
+    return;
+  }
+  const abaixo = of.total <= pub.limite;
+  let html = `<div class="card destaque ${abaixo ? "abaixo" : "acima"}">
+    <div class="rotulo">Melhor preço agora ${m.volta_tarde ? "(volta à tarde)" : ""}</div>
+    <div class="preco">${reais(of.total)}</div>
+    <span class="selo ${abaixo ? "abaixo" : "acima"}">${abaixo ? "ABAIXO" : "ACIMA"} do limite de ${reais(pub.limite)}</span>
+    <p style="margin:10px 0 0">Fonte: <b>${esc(rotulo(of.fonte))}</b> · ida + volta, 1 adulto</p>
+    ${of.obs ? `<p class="peq">${esc(of.obs)}</p>` : ""}`;
+  if (!of.tarde) html += `<p class="aviso">⚠️ A volta não é à tarde.</p>`;
+  if (!of.mesma_cidade) html += `<p class="aviso">⚠️ Ida por ${esc(of.cidade_ida)}, volta para ${esc(of.cidade_volta)}.</p>`;
+  html += trecho("Ida", of.ida, pub.data_ida) + trecho("Volta", of.volta, pub.data_volta);
+  if (emRJ(of.fonte)) html += `<div class="alerta rj">${AVISO_RJ}</div>`;
+  const u = linkSeguro(of.link);
+  if (u) html += `<a class="botao" href="${esc(u)}" target="_blank" rel="noopener">Abrir a oferta</a>`;
+  html += `</div>`;
+  if (m.geral && m.volta_tarde && m.geral.total < m.volta_tarde.total) {
+    const g = m.geral;
+    html += `<div class="card"><div class="rotulo">Mais barata de todas (volta fora da tarde)</div>
+      <div style="font-size:1.6rem;font-weight:800">${reais(g.total)}</div>
+      <p style="margin:4px 0 0">${esc(rotulo(g.fonte))} · volta sai ${esc(g.volta.saida)}</p>
+      ${emRJ(g.fonte) ? `<div class="alerta rj">${AVISO_RJ}</div>` : ""}
+      ${linkSeguro(g.link) ? `<a class="botao" href="${esc(g.link)}" target="_blank" rel="noopener">Abrir esta oferta</a>` : ""}</div>`;
+  }
+  el.innerHTML = html;
+}
+
+function blocoAtualizacao() {
+  const u = (EST.ultima_busca || {}).google || {};
+  const quando = EST.atualizado_em;
+  const horas = quando ? (Date.now() - new Date(quando).getTime()) / 36e5 : 99;
+  let html = `<div class="alerta info">Última busca: <b>${dataBR(quando)}</b> (horário de Brasília)</div>`;
+  if (horas > 2) html += `<div class="alerta erro">⚠️ Faz mais de 2 horas que o robô não atualiza. Ele pode ter parado — veja a aba <b>Actions</b> no GitHub.</div>`;
+  if (u.quando && u.encontrou_voos === false) html += `<div class="alerta info">A última busca no Google Voos não encontrou voos dentro das regras. Isso é normal de vez em quando; o robô tenta de novo na próxima rodada.</div>`;
+  document.getElementById("atualizacao").innerHTML = html;
+}
+
+const STATUS = {"ok":"✅ ok", "com erro":"⚠️ com erro", "bloqueada":"⛔ bloqueada", "ainda não rodou":"⏳ ainda não rodou"};
+function tabelaFontes() {
+  const linhas = ORDEM.filter(f => EST.fontes[f]).map(f => {
+    const x = EST.fontes[f]; const m = x.melhor_tarde || x.melhor;
+    const lido = x.ultima_leitura ? dataBR(x.ultima_leitura) : "nunca";
+    return `<tr><td><b>${esc(x.rotulo)}</b>${emRJ(f) ? `<div class="peq aviso">${AVISO_RJ}</div>` : ""}</td>
+      <td class="num">${m ? reais(m.total) : "—"}${m && !m.tarde ? `<div class="peq">volta fora da tarde</div>` : ""}</td>
+      <td><div class="peq">${lido}</div><div class="status">${STATUS[x.status] || esc(x.status)}</div></td></tr>`;
+  });
+  document.getElementById("tab-fontes").innerHTML = linhas.join("");
+}
+
+function tabelaCidades() {
+  const mo = EST.melhor_por_origem || {};
+  document.getElementById("tab-cidades").innerHTML = Object.keys(mo).map(c => {
+    const o = mo[c];
+    if (!o) return `<tr><td>${esc(c)}</td><td class="num">—</td><td class="peq">sem voo no horário</td></tr>`;
+    return `<tr><td>${esc(c)}</td><td class="num">${reais(o.total)}${!o.tarde ? `<div class="peq">volta fora da tarde</div>` : ""}</td>
+      <td>${esc(rotulo(o.fonte))}${!o.mesma_cidade ? `<div class="peq">volta p/ ${esc(o.cidade_volta)}</div>` : ""}</td></tr>`;
+  }).join("");
+}
+
+function desenharGrafico() {
+  const regs = (HIST && HIST.registros) || [];
+  const corte = periodo === "24h" ? Date.now() - 864e5 : periodo === "7d" ? Date.now() - 7 * 864e5 : 0;
+  const series = {};
+  for (const [quando, fonte, total] of regs) {
+    const t = new Date(quando).getTime();
+    if (t < corte || total == null) continue;
+    (series[fonte] = series[fonte] || []).push({x: t, y: total});
+  }
+  const datasets = ORDEM.filter(f => series[f]).map(f => ({
+    label: rotulo(f), data: series[f], borderColor: CORES[f], backgroundColor: CORES[f],
+    borderWidth: 2, pointRadius: series[f].length < 30 ? 3 : 0, tension: .2,
+  }));
+  const todos = datasets.flatMap(d => d.data.map(p => p.x));
+  if (todos.length && EST.publico?.limite) {
+    datasets.push({label: "Limite", data: [{x: Math.min(...todos), y: EST.publico.limite}, {x: Math.max(...todos), y: EST.publico.limite}],
+      borderColor: "#5f6368", borderDash: [6, 6], borderWidth: 1.5, pointRadius: 0});
+  }
+  if (grafico) grafico.destroy();
+  if (!window.Chart) return;
+  grafico = new Chart(document.getElementById("grafico"), {
+    type: "line", data: {datasets},
+    options: {
+      maintainAspectRatio: false, parsing: false,
+      scales: {
+        x: {type: "linear", ticks: {maxTicksLimit: 5, callback: v => new Date(v).toLocaleString("pt-BR", {timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: periodo === "24h" ? "2-digit" : undefined})}},
+        y: {ticks: {callback: v => "R$ " + v.toLocaleString("pt-BR")}}
+      },
+      plugins: {legend: {position: "bottom", labels: {boxWidth: 14, font: {size: 13}}},
+        tooltip: {callbacks: {title: i => new Date(i[0].parsed.x).toLocaleString("pt-BR", {timeZone: "America/Sao_Paulo"}),
+                              label: i => i.dataset.label + ": " + reais(i.parsed.y)}}}
+    }
+  });
+  if (!datasets.length) document.querySelector(".grafico").innerHTML = "<p>Ainda não há leituras neste período.</p>";
+}
+
+document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filtros button").forEach(x => x.classList.remove("ativo"));
+  b.classList.add("ativo"); periodo = b.dataset.p;
+  if (!document.getElementById("grafico")) document.querySelector(".grafico").innerHTML = '<canvas id="grafico"></canvas>';
+  desenharGrafico();
+}));
+
+async function carregar() {
+  const t = "?t=" + Date.now();
+  try {
+    EST = await (await fetch("estado.json" + t, {cache: "no-store"})).json();
+  } catch (e) {
+    document.getElementById("viagem").textContent = "Ainda não há dados. Aguarde a primeira busca do robô.";
+    return;
+  }
+  try { HIST = await (await fetch("historico.json" + t, {cache: "no-store"})).json(); } catch (e) { HIST = {registros: []}; }
+  const p = EST.publico || {};
+  document.getElementById("viagem").textContent =
+    `Ida ${diaMes(p.data_ida)} (noite) · volta ${diaMes(p.data_volta)} (tarde) · limite ${reais(p.limite)} ida + volta`;
+  blocoAtualizacao(); blocoMelhor(); tabelaFontes(); tabelaCidades(); desenharGrafico();
+}
+carregar();
+setInterval(carregar, 5 * 60 * 1000);
+</script>
+</body>
+</html>
