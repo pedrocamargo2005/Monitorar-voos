@@ -87,7 +87,8 @@ def limpar(voos):
 
 def buscar(page, origem, destino, data, rotulo):
     url = url_busca(origem, destino, data)
-    for tentativa in range(2):
+    time.sleep(6)  # pausa entre pesquisas para o Google não bloquear
+    for tentativa in range(4):
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=60000)
             # Página de consentimento de cookies (aparece em alguns servidores)
@@ -98,9 +99,13 @@ def buscar(page, origem, destino, data, rotulo):
                     page.wait_for_load_state("domcontentloaded")
                     break
             try:
-                page.wait_for_selector("li:has-text('R$')", timeout=20000)
+                page.wait_for_selector("li:has-text('R$'), :text('Algo deu errado')", timeout=25000)
             except Exception:
                 pass
+            if page.get_by_text("Algo deu errado").count():
+                print(f"  {rotulo}: Google respondeu 'Algo deu errado' (tentativa {tentativa + 1}), tentando de novo")
+                time.sleep(15 * (tentativa + 1))
+                continue
             time.sleep(2)
             voos = limpar(page.evaluate(EXTRAIR_JS))
             if voos:
@@ -108,7 +113,7 @@ def buscar(page, origem, destino, data, rotulo):
                 return voos
         except Exception as e:  # noqa: BLE001
             print(f"  {rotulo}: erro na tentativa {tentativa + 1}: {e}")
-        time.sleep(5)
+        time.sleep(10 * (tentativa + 1))
     # Nada encontrado: guarda print e HTML para depuração
     DEBUG_DIR.mkdir(exist_ok=True)
     nome = "".join(c if c.isalnum() else "_" for c in rotulo)
@@ -222,9 +227,11 @@ def main():
         print("IDA", CONFIG["data_ida"])
         for o in CONFIG["origens"]:
             voos = buscar(page, o["busca"], "Rio de Janeiro", CONFIG["data_ida"], "ida " + o["nome"])
+            cheg_max = CONFIG.get("ida_chegada_max_madrugada", "02:00")
             validos = [v for v in voos
                        if hhmm(v["saida"]) >= o["ida_a_partir_de"]
-                       and v["paradas"] <= max_p]
+                       and v["paradas"] <= max_p
+                       and ("+" not in v["chegada"] or hhmm(v["chegada"]) <= cheg_max)]
             validos.sort(key=lambda v: v["preco"])
             if validos:
                 idas[o["nome"]] = validos

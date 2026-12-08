@@ -3,6 +3,7 @@
   "data_volta": "2027-05-30",
   "preco_maximo_total": 1400,
   "max_paradas": 1,
+  "ida_chegada_max_madrugada": "02:00",
 
   "origens": [
     {"nome": "São José do Rio Preto", "busca": "São José do Rio Preto", "ida_a_partir_de": "20:00"},
