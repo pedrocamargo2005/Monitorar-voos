@@ -24,19 +24,23 @@ Ele **nunca compra nada**: só pesquisa e avisa.
 Para mudar qualquer regra: abra o `config.json` no GitHub, clique no lápis ✏️, altere e clique em
 **Commit changes**. O robô roda na hora com as regras novas.
 
-Observação: no Google, a busca "São Paulo" já traz os voos de Campinas (VCP); por isso Campinas
-não é pesquisada separadamente lá (`"pesquisar_no_google": false`), mas continua valendo como cidade.
+Observação: no Google, as cidades são pesquisadas em 3 grupos (campo `"grupo_google"`):
+Rio Preto + Ribeirão, São Paulo + Campinas (GRU, CGH e VCP) e Uberlândia + Uberaba.
+Cada grupo é uma página só, o que reduz o número de acessos ao Google.
 
 ## De onde vêm os preços (pasta `fontes/`)
 
-| Fonte | Arquivo | Como pesquisa | Situação no teste de 08/12/2026 |
+| Fonte | Arquivo | Como pesquisa | Resultado do teste no GitHub (08/12/2026, ~21h) |
 |---|---|---|---|
-| Google Voos | `fontes/google_voos.py` | trechos de ida e de volta, depois combina | ✅ funciona (às vezes o Google responde "Algo deu errado"; o robô tenta de novo) |
-| MaxMilhas | `fontes/maxmilhas.py` | ida e volta juntas | ✅ funciona |
-| 123milhas | `fontes/milhas123.py` | ida e volta juntas | ⛔ bloqueada (tela "Um momento…" anti-robô) |
-| Kayak | `fontes/kayak.py` | ida e volta juntas | ⛔ bloqueada (pede CAPTCHA) |
+| Google Voos | `fontes/google_voos.py` | trechos de ida e de volta, depois combina | ✅ funciona, mas o Google recusa cerca de metade das páginas ("Algo deu errado"). O robô tenta de novo e, se não der, usa a última leitura boa daquela página (até 3 h) |
+| MaxMilhas | `fontes/maxmilhas.py` | ida e volta juntas | ✅ funciona (preço no PIX; o valor sem PIX vem junto). Em Ribeirão e Uberaba às vezes não devolve ofertas |
+| 123milhas | `fontes/milhas123.py` | ida e volta juntas | ⛔ bloqueada (o site recusa o acesso: HTTP 403) |
+| Kayak | `fontes/kayak.py` | ida e volta juntas | ⛔ bloqueada (pede verificação "você é humano?") |
 | Skyscanner | `fontes/skyscanner.py` | ida e volta juntas | ⛔ bloqueada (pede CAPTCHA) |
-| Decolar | `fontes/decolar.py` | ida e volta juntas | ⛔ bloqueada (recusa o acesso) |
+| Decolar | `fontes/decolar.py` | ida e volta juntas | ⛔ bloqueada (o site recusa o acesso: HTTP 403) |
+
+Para voos nacionais, o preço de ida e volta no Google é a soma dos dois trechos (conferido:
+R$ 890 + R$ 890 = R$ 1.780 nas duas formas de busca). Por isso lá ele lê os trechos e combina.
 
 O robô **não tenta driblar** CAPTCHA nem sistemas anti-robô. Ele continua tentando as fontes
 bloqueadas nos horários normais: se elas um dia abrirem, aparece "com erro" e um print fica
@@ -56,6 +60,8 @@ não são pesquisados.
 - Os dois robôs nunca rodam ao mesmo tempo: se um começar enquanto o outro está rodando, ele espera na fila.
 - Há pausas entre as pesquisas para reduzir o risco de bloqueio.
 - O horário do GitHub pode atrasar alguns minutos em momentos de muito movimento; isso é normal.
+- Na aba Actions às vezes aparece uma rodada **cancelada** (cinza). Isso acontece quando duas
+  rodadas ficam esperando na fila ao mesmo tempo: o GitHub mantém só a mais nova. Não é erro.
 - O robô para sozinho em 26/05/2027.
 
 ## Avisos no Discord
@@ -128,7 +134,12 @@ e não mostra nenhum token, webhook ou ID.
 | `index.html` | o site para o celular |
 | `estado.json` | situação atual: melhor preço, status de cada fonte, avisos já enviados |
 | `historico.json` | todas as leituras até a viagem (para o gráfico) |
+| `cache_google.json` | última leitura boa de cada página do Google (usada quando o Google recusa) |
 | `.github/workflows/` | os horários dos robôs |
+
+## Limpeza (opcional)
+Durante os testes foi criado um ramo chamado `recon`. Ele não faz nada, mas se quiser apagar:
+na página do repositório clique em **branches** (perto do nome `main`) → lixeira 🗑️ ao lado de `recon`.
 
 ## Para desligar
 **Actions** → escolha o robô → botão **⋯** → **Disable workflow** (faça nos dois robôs).

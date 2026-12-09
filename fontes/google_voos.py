@@ -64,8 +64,8 @@ def _conexoes(txt):
     return 0
 
 
-def _ler_pagina(page, url, data, rotulo, log):
-    for tentativa in range(2):
+def _ler_pagina(page, url, data, rotulo, log, tentativas=2):
+    for tentativa in range(tentativas):
         if tentativa:
             time.sleep(30)
         try:
@@ -137,16 +137,37 @@ def pesquisar(ctx, cfg, origens, log, cache):
 
     trechos = {"ida": [], "volta": []}
     frescas, reaproveitadas, falhas = [], [], []
-    for n, (chave, rotulo, data, de, para) in enumerate(paginas):
-        if n:
-            time.sleep(pausa)
-        voos = _ler_pagina(page, url_tfs([(data, de, para)]), data, rotulo, log)
+    inicio = time.time()
+    lidas = {}
+    pendentes = list(paginas)
+    # 1ª passada em todas as páginas; 2ª passada só nas que falharam, depois de uma pausa
+    for passada in (1, 2):
+        if passada == 2:
+            if not pendentes or time.time() - inicio > 6 * 60:
+                break
+            log(f"    Nova passada nas {len(pendentes)} páginas que falharam, depois de 45 s")
+            time.sleep(45)
+        falhou = []
+        for n, pag in enumerate(pendentes):
+            chave, rotulo, data, de, para = pag
+            if n:
+                time.sleep(pausa)
+            voos = _ler_pagina(page, url_tfs([(data, de, para)]), data, rotulo, log,
+                               tentativas=2 if passada == 1 else 1)
+            if voos is None:
+                falhou.append(pag)
+            else:
+                lidas[chave] = voos
+        pendentes = falhou
+
+    for chave, rotulo, data, de, para in paginas:
+        voos = lidas.get(chave)
         if voos is not None:
             cache[chave] = {"quando": agora.isoformat(timespec="minutes"), "voos": voos}
             frescas.append(rotulo)
         else:
             antigo = cache.get(chave)
-            if antigo and agora - datetime.fromisoformat(antigo["quando"]) <= validade:
+            if antigo and antigo.get("voos") and agora - datetime.fromisoformat(antigo["quando"]) <= validade:
                 voos = antigo["voos"]
                 reaproveitadas.append(f"{rotulo} (de {antigo['quando'][11:16]})")
                 log(f"    {rotulo}: usando a leitura das {antigo['quando'][11:16]}")
