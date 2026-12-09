@@ -1,4 +1,4 @@
-Rodada google (agendado) em 08/12/2026 23:13 (Brasília)
+Rodada google (agendado) em 08/12/2026 23:34 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
     ida SJP/RAO: 247 voos
@@ -7,22 +7,39 @@ Rodada google (agendado) em 08/12/2026 23:13 (Brasília)
     ida UDI/UBA: 243 voos
     volta SJP/RAO: 240 voos
     volta GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de Rio de Janeiro e mais 1 a São Paulo e mais 2 | Google Voo'
-    volta GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de Rio de Janeiro e mais 1 a São Paulo e mais 2 | Google Voo'
-    volta UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Rio de Janeiro e mais 1 a Uberlândia e mais 1 | Google Vo'
-    volta UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 2)
-    Nova passada nas 2 páginas que falharam, depois de 45 s
     volta GRU/CGH/VCP: 292 voos
-    volta UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 1)
-    volta UDI/UBA: usando a leitura das 22:29
+    volta UDI/UBA: 202 voos
     Sem voo na noite do dia 26: São José do Rio Preto, Uberlândia, Uberaba. Pesquisando a ida no dia 27.
-    ida dia 27 SJP: o Google respondeu 'Algo deu errado' (tentativa 1)
-    ida dia 27 SJP: o Google respondeu 'Algo deu errado' (tentativa 2)
-    ida dia 27 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
-    ida dia 27 UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 2)
-    ida dia 27 SJP: usando a leitura das 22:29
-    Resumo Google: 5 páginas lidas agora, 2 reaproveitadas, 1 sem leitura
-    ⚠️ Alternativas com ida no dia 27: São José do Rio Preto R$ 1.598 (ida 08:10); São José do Rio Preto R$ 1.345 (ida 08:10)
-  ✔ Google Voos: 638 ofertas lidas, 290 dentro das regras; melhor R$ 1.466 (com volta à tarde: R$ 1.719)
+    ida dia 27 SJP: 122 voos
+    ida dia 27 UDI/UBA: 219 voos
+    ⚠️ Alternativas com ida no dia 27: São José do Rio Preto R$ 1.598 (ida 08:10); São José do Rio Preto R$ 1.345 (ida 08:10); Uberlândia R$ 1.336 (ida 07:40); Uberlândia R$ 1.083 (ida 07:40)
+  ✔ Google Voos: 986 ofertas lidas, 290 dentro das regras; melhor R$ 1.466 (com volta à tarde: R$ 1.719)
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+⚠️ **ACHEI PASSAGEM ATÉ R$ 1.400, mas com a ida FORA do horário pedido** (ida no dia 27/05, sem voo na noite do dia 26/05)
+
+💰 **R$ 1.336** ida + volta — Google Voos  ⚠️ ida no dia 27/05 (fora do horário pedido)
+Ida 27/05: Gol UDI→GIG 07:40→15:40 (1 conexão) · R$ 497
+Volta 30/05: Gol GIG→UDI 14:05→23:25 (1 conexão) · R$ 839
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+💰 **R$ 1.336** ida + volta — Google Voos  ⚠️ ida no dia 27/05 (fora do horário pedido)
+Ida 27/05: Gol UDI→GIG 07:40→15:40 (1 conexão) · R$ 497
+Volta 30/05: Gol GIG→UDI 17:00→23:25 (1 conexão) · R$ 839
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+💰 **R$ 1.387** ida + volta — Google Voos  ⚠️ ida no dia 27/05 (fora do horário pedido); ida por Uberlândia, volta para São Paulo
+Ida 27/05: Gol UDI→GIG 07:40→15:40 (1 conexão) · R$ 497
+Volta 30/05: Gol GIG→GRU 15:25→16:35 (direto) · R$ 890
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA0dSVUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+**Preço em cada site:**
+• MaxMilhas: R$ 2.560 — lido 08/12 23:23
+
+Vou pesquisar agora na MaxMilhas para comparar e te mando o resultado.
+
+Preço por 1 adulto. Confira no site antes de comprar.
+------------------------
 
 Resumo: Google Voos=ok
 Melhor agora:
