@@ -90,19 +90,19 @@
   "maxmilhas": {
    "rotulo": "MaxMilhas",
    "status": "ok",
-   "ultima_ok": "2026-12-08T20:57-03:00",
-   "ultima_tentativa": "2026-12-08T20:57-03:00",
+   "ultima_ok": "2026-12-08T21:07-03:00",
+   "ultima_tentativa": "2026-12-08T21:07-03:00",
    "primeira_tentativa": "2026-12-08T20:57-03:00",
    "ultimo_erro": null,
-   "ultima_leitura": "2026-12-08T20:57-03:00",
+   "ultima_leitura": "2026-12-08T21:07-03:00",
    "melhor": null,
    "melhor_tarde": null,
    "ofertas": [],
    "alerta_sem_funcionar_enviado": false,
-   "total_ofertas_lidas": 8,
+   "total_ofertas_lidas": 45,
    "total_ofertas_validas": 0,
    "detalhes": {
-    "buscas_lidas": 3,
+    "buscas_lidas": 5,
     "codigos": [
      "SJP",
      "RAO",
@@ -111,13 +111,13 @@
      "UBA"
     ]
    },
-   "duracao_segundos": 193
+   "duracao_segundos": 157
   }
  },
  "melhor_atual": {
   "geral": null,
   "volta_tarde": null,
-  "calculado_em": "2026-12-08T21:04-03:00"
+  "calculado_em": "2026-12-08T21:07-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": null,
@@ -129,12 +129,8 @@
  },
  "ultima_busca": {
   "extras": {
-   "quando": "2026-12-08T20:57-03:00",
+   "quando": "2026-12-08T21:07-03:00",
    "fontes": {
-    "123milhas": false,
-    "kayak": false,
-    "skyscanner": false,
-    "decolar": false,
     "maxmilhas": true
    },
    "encontrou_voos": false
@@ -147,7 +143,7 @@
    "encontrou_voos": false
   }
  },
- "atualizado_em": "2026-12-08T21:04-03:00",
+ "atualizado_em": "2026-12-08T21:07-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
