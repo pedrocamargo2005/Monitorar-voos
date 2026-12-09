@@ -5,11 +5,11 @@
  "fontes": {
   "google": {
    "rotulo": "Google Voos",
-   "status": "ok",
+   "status": "com erro",
    "ultima_ok": "2026-12-08T21:45-03:00",
-   "ultima_tentativa": "2026-12-08T21:45-03:00",
+   "ultima_tentativa": "2026-12-08T21:52-03:00",
    "primeira_tentativa": "2026-12-08T21:04-03:00",
-   "ultimo_erro": null,
+   "ultimo_erro": "2026-12-08T21:52-03:00 — o Google não deixou ler nenhuma página nesta rodada (0 falharam, 6 reaproveitadas)",
    "ultima_leitura": "2026-12-08T21:45-03:00",
    "melhor": {
     "fonte": "google",
@@ -996,7 +996,7 @@
    "mesma_cidade": true,
    "dentro_do_limite": false
   },
-  "calculado_em": "2026-12-08T21:45-03:00"
+  "calculado_em": "2026-12-08T21:52-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": null,
@@ -1115,14 +1115,14 @@
    "encontrou_voos": true
   },
   "google": {
-   "quando": "2026-12-08T21:45-03:00",
+   "quando": "2026-12-08T21:52-03:00",
    "fontes": {
-    "google": true
+    "google": false
    },
-   "encontrou_voos": true
+   "encontrou_voos": false
   }
  },
- "atualizado_em": "2026-12-08T21:45-03:00",
+ "atualizado_em": "2026-12-08T21:52-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
