@@ -4,9 +4,8 @@ Monitor de passagens para o Rio de Janeiro.
 
 Uso:
     python monitor.py --modo google                  # radar principal (Google Voos)
-    python monitor.py --modo extras                  # 123milhas, Kayak, Skyscanner, Decolar, MaxMilhas
+    python monitor.py --modo extras                  # MaxMilhas
     python monitor.py --modo extras --motivo comparacao
-    python monitor.py --modo extras --fontes kayak,decolar
 
 Lê config.json, guarda o estado em estado.json, o histórico em historico.json e
 avisa pelo Discord (Secret DISCORD_WEBHOOK_URL).
@@ -38,14 +37,9 @@ FUSO = ZoneInfo("America/Sao_Paulo")
 
 MODULOS = {
     "google": "fontes.google_voos",
-    "123milhas": "fontes.milhas123",
-    "kayak": "fontes.kayak",
-    "skyscanner": "fontes.skyscanner",
-    "decolar": "fontes.decolar",
     "maxmilhas": "fontes.maxmilhas",
 }
-ROTULOS = {"google": "Google Voos", "123milhas": "123milhas", "kayak": "Kayak",
-           "skyscanner": "Skyscanner", "decolar": "Decolar", "maxmilhas": "MaxMilhas"}
+ROTULOS = {"google": "Google Voos", "maxmilhas": "MaxMilhas"}
 
 _linhas_log = []
 
@@ -82,12 +76,6 @@ def reais(v):
     return "—" if v is None else f"R$ {v:,}".replace(",", ".")
 
 
-def selo(fonte):
-    if fonte in CFG.get("fontes_em_recuperacao_judicial", []):
-        return "⚠️ Empresa em recuperação judicial: confira a emissão da passagem."
-    return ""
-
-
 def descrever_voo(v):
     con = "direto" if v["conexoes"] == 0 else f"{v['conexoes']} conexão"
     preco = f" · {reais(v['preco'])}" if v.get("preco") else ""
@@ -106,8 +94,6 @@ def descrever_oferta(of, com_link=True):
     linhas.append(f"Volta {CFG['data_volta'][8:10]}/{CFG['data_volta'][5:7]}: {descrever_voo(of['volta'])}")
     if of.get("obs"):
         linhas.append(f"({of['obs']})")
-    if selo(of["fonte"]):
-        linhas.append(selo(of["fonte"]))
     if com_link and of.get("link"):
         linhas.append(f"<{of['link']}>")
     return "\n".join(linhas)
@@ -267,7 +253,11 @@ def main():
         fontes = ["google"]
     else:
         fontes = [f.strip() for f in (args.fontes or ",".join(CFG["fontes_extras"])).split(",") if f.strip()]
-    for nome in ["google"] + CFG["fontes_extras"]:
+    ativas = ["google"] + CFG["fontes_extras"]
+    for nome in list(estado["fontes"]):
+        if nome not in ativas:  # fonte retirada do config.json: sai do estado e do site
+            del estado["fontes"][nome]
+    for nome in ativas:
         info_fonte(estado, nome)
 
     prazo = time.time() + CFG["tempo_maximo_rodada_minutos"] * 60
@@ -331,7 +321,7 @@ def main():
 
     if args.motivo == "comparacao" and args.modo == "extras" and not novos:
         g = estado["fontes"].get("google", {}).get("melhor_tarde") or estado["fontes"].get("google", {}).get("melhor")
-        txt = ["🔎 **Comparação com as outras fontes** (pedida porque o Google achou preço até o limite)"]
+        txt = ["🔎 **Comparação com a MaxMilhas** (pedida porque o Google achou preço até o limite)"]
         if g:
             txt.append("Oferta do Google:\n" + descrever_oferta(g))
         txt.append("**Melhor preço em cada fonte:**\n" + melhor_preco_por_fonte(estado))
@@ -370,7 +360,7 @@ def main():
     estado["atualizado_em"] = iso(momento)
     estado["publico"] = {  # só o que o site precisa; nada de tokens, webhooks ou IDs
         "limite": limite, "data_ida": CFG["data_ida"], "data_volta": CFG["data_volta"],
-        "fontes_em_recuperacao_judicial": CFG.get("fontes_em_recuperacao_judicial", []),
+        "fontes": ["google"] + CFG["fontes_extras"],
     }
     salvar_json(ESTADO_ARQ, estado)
     salvar_json(HIST_ARQ, hist, compacto=True)

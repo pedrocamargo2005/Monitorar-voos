@@ -3,219 +3,381 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b3d91">
+<meta name="theme-color" content="#0b4f6c">
 <title>Passagens para o Rio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E✈️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --azul: #0b3d91; --azul-claro: #e8f0fe; --verde: #11703a; --verde-claro: #e3f5ea;
-    --vermelho: #b3261e; --vermelho-claro: #fdecea; --amarelo-claro: #fff6d6; --amarelo: #7a5600;
-    --texto: #1b1b1f; --suave: #5f6368; --borda: #dadce0; --fundo: #f6f7f9;
+    --mar: #0b4f6c;        /* azul do mar: cor principal */
+    --mar-escuro: #083a50;
+    --ceu: #e6eff5;        /* fundo */
+    --papel: #ffffff;      /* cartão de embarque */
+    --tinta: #12212e;      /* texto */
+    --tinta-2: #4d6070;    /* texto secundário */
+    --linha: #cfdbe4;
+    --bom: #1d7a4f;        /* abaixo do limite */
+    --bom-fundo: #e2f3ea;
+    --alto: #a3460f;       /* acima do limite */
+    --alto-fundo: #fbe9dd;
+    --sol: #f4b41a;        /* foco e gráfico */
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --corpo: "Barlow", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
-         font-size: 18px; line-height: 1.45; color: var(--texto); background: var(--fundo); }
-  main { max-width: 640px; margin: 0 auto; padding: 16px 14px 48px; }
-  h1 { font-size: 1.35rem; margin: 4px 0 2px; }
-  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
-  .sub { color: var(--suave); font-size: .95rem; margin: 0 0 14px; }
-  .card { background: #fff; border: 1px solid var(--borda); border-radius: 16px; padding: 16px; margin: 12px 0; }
-  .destaque { border-width: 2px; }
-  .destaque.abaixo { border-color: var(--verde); background: var(--verde-claro); }
-  .destaque.acima { border-color: var(--borda); }
-  .rotulo { font-size: .9rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
-  .preco { font-size: 2.4rem; font-weight: 800; margin: 2px 0; }
-  .selo { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: .95rem; }
-  .selo.abaixo { background: var(--verde); color: #fff; }
-  .selo.acima { background: var(--vermelho-claro); color: var(--vermelho); }
-  .trecho { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--borda); }
-  .trecho b { display: block; }
-  .botao { display: block; text-align: center; margin-top: 14px; padding: 14px; border-radius: 12px;
-           background: var(--azul); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; }
-  .alerta { border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-size: 1rem; }
-  .alerta.rj { background: var(--amarelo-claro); color: var(--amarelo); }
-  .alerta.erro { background: var(--vermelho-claro); color: var(--vermelho); }
-  .alerta.info { background: var(--azul-claro); color: var(--azul); }
-  .aviso { color: var(--amarelo); font-weight: 600; }
-  table { width: 100%; border-collapse: collapse; font-size: 1rem; background: #fff;
-          border: 1px solid var(--borda); border-radius: 14px; overflow: hidden; }
-  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--borda); vertical-align: top; }
-  th { font-size: .85rem; color: var(--suave); font-weight: 600; background: #fafafa; }
-  tr:last-child td { border-bottom: 0; }
-  td.num { white-space: nowrap; font-weight: 700; }
-  .status { font-size: .9rem; white-space: nowrap; }
-  .peq { font-size: .85rem; color: var(--suave); }
-  .filtros { display: flex; gap: 8px; margin: 0 0 10px; }
-  .filtros button { flex: 1; padding: 10px; font-size: 1rem; border-radius: 10px; border: 1px solid var(--borda);
-                    background: #fff; color: var(--texto); }
-  .filtros button.ativo { background: var(--azul); color: #fff; border-color: var(--azul); }
-  .grafico { height: 300px; }
-  footer { color: var(--suave); font-size: .85rem; margin-top: 28px; text-align: center; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ceu); color: var(--tinta); font-family: var(--corpo);
+         font-size: 18px; line-height: 1.5; }
+
+  /* Faixa do calçadão de Copacabana */
+  .calcadao { height: 30px; background-color: var(--papel);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='15' viewBox='0 0 80 15'%3E%3Cpath d='M0 4 Q20 -2 40 4 T80 4 L80 9 Q60 15 40 9 T0 9 Z' fill='%2312212e'/%3E%3C/svg%3E");
+    background-size: 80px 15px; }
+
+  main { max-width: 560px; margin: 0 auto; padding: 22px 16px 56px; }
+  a { color: var(--mar); }
+  :focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; border-radius: 4px; }
+
+  header h1 { font-family: var(--cond); font-weight: 700; font-size: 3rem; line-height: 1;
+              letter-spacing: -.01em; margin: 0; color: var(--mar-escuro); }
+  header p { margin: 6px 0 0; color: var(--tinta-2); font-size: 1.05rem; }
+  .atualizado { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .95rem; color: var(--tinta-2); }
+  .atualizado::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--bom); flex: none; }
+  .atualizado.parado::before { background: var(--alto); }
+  .recado { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; font-size: 1rem; }
+  .recado.alerta { background: var(--alto-fundo); color: var(--alto); }
+  .recado.info { background: var(--papel); color: var(--tinta-2); }
+
+  /* Cartão de embarque */
+  .bilhete { margin-top: 22px; background: var(--papel); border-radius: 18px;
+             box-shadow: 0 1px 0 var(--linha), 0 12px 28px -18px rgba(8, 58, 80, .45); }
+  .bilhete-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+                  padding: 18px 20px 6px; }
+  .bilhete-fonte { flex: 1; min-width: 0; font-weight: 500; font-size: 1rem; color: var(--tinta-2); }
+  .bilhete-fonte b { display: block; color: var(--tinta); font-size: 1.15rem; font-weight: 600; }
+  .bilhete-preco { flex: none; text-align: right; }
+  .bilhete-preco strong { display: block; font-family: var(--cond); font-weight: 700; font-size: 2.6rem;
+                          line-height: 1; color: var(--mar-escuro); white-space: nowrap; }
+  .bilhete-preco small { display: block; margin-top: 4px; font-size: .85rem; color: var(--tinta-2); }
+
+  .trecho { padding: 14px 20px 16px; }
+  .trecho-dia { font-size: .95rem; color: var(--tinta-2); margin-bottom: 4px; }
+  .trecho-dia b { color: var(--tinta); font-weight: 600; }
+  .rota { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+  .cod { font-family: var(--cond); font-weight: 700; font-size: 2.75rem; line-height: 1; letter-spacing: .02em; }
+  .cod.dir { text-align: right; }
+  .voo-linha { position: relative; height: 2px; background: repeating-linear-gradient(90deg, var(--linha) 0 6px, transparent 6px 11px); }
+  .voo-linha svg { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%);
+                   background: var(--papel); padding: 0 3px; box-sizing: content-box; fill: var(--mar); }
+  .horas { display: grid; grid-template-columns: 1fr 1fr; margin-top: 6px; }
+  .horas div:last-child { text-align: right; }
+  .horas strong { display: block; font-family: var(--cond); font-weight: 600; font-size: 1.6rem; line-height: 1.1; }
+  .horas sup { font-size: .55em; margin-left: 2px; color: var(--tinta-2); }
+  .horas span { font-size: .9rem; color: var(--tinta-2); }
+  .cia { margin-top: 8px; font-size: .95rem; color: var(--tinta-2); }
+
+  .picote { position: relative; height: 0; border-top: 2px dashed var(--linha); margin: 0 18px; }
+  .picote::before, .picote::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px;
+                                    border-radius: 50%; background: var(--ceu); }
+  .picote::before { left: -30px; } .picote::after { right: -30px; }
+
+  .marcas { padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .marca { font-size: .9rem; padding: 4px 10px; border-radius: 6px; background: var(--alto-fundo); color: var(--alto); }
+  .bilhete-acao { padding: 14px 20px 20px; }
+  .botao { display: block; text-align: center; padding: 15px; border-radius: 12px; background: var(--mar);
+           color: #fff; text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+  .botao:active { background: var(--mar-escuro); }
+
+  /* Régua do limite */
+  .limite { margin-top: 18px; padding: 16px 18px 12px; border-radius: 14px; }
+  .limite.acima { background: var(--alto-fundo); }
+  .limite.abaixo { background: var(--bom-fundo); }
+  .limite p { margin: 0; font-size: 1.08rem; }
+  .limite.acima p strong { color: var(--alto); }
+  .limite.abaixo p strong { color: var(--bom); }
+  .regua { position: relative; height: 26px; margin: 10px 8px 0; }
+  .regua-trilho { position: absolute; left: 0; right: 0; top: 11px; height: 4px; border-radius: 2px; background: rgba(18, 33, 46, .12); }
+  .regua-faixa { position: absolute; top: 11px; height: 4px; border-radius: 2px; }
+  .acima .regua-faixa { background: var(--alto); }
+  .abaixo .regua-faixa { background: var(--bom); }
+  .regua-marco { position: absolute; top: 4px; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: var(--tinta); }
+  .regua-ponto { position: absolute; top: 4px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+                 background: var(--mar); border: 3px solid var(--papel); }
+  .regua-legenda { position: relative; height: 20px; margin: 2px 8px 0; font-size: .85rem; color: var(--tinta-2); }
+  .regua-legenda span { position: absolute; white-space: nowrap; transform: translateX(-50%); }
+
+  .alternativa { margin: 14px 2px 0; font-size: 1rem; color: var(--tinta-2); }
+
+  /* Seções */
+  section { margin-top: 38px; }
+  h2 { font-family: var(--cond); font-weight: 700; font-size: 1.75rem; line-height: 1.1; margin: 0 0 4px; color: var(--mar-escuro); }
+  .explica { margin: 0 0 10px; font-size: .95rem; color: var(--tinta-2); }
+  .lista { list-style: none; margin: 0; padding: 0; background: var(--papel); border-radius: 14px; }
+  .lista li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 16px; border-top: 1px solid var(--ceu); }
+  .lista li:first-child { border-top: 0; }
+  .lista .nome { font-weight: 600; }
+  .lista .valor { font-family: var(--cond); font-weight: 700; font-size: 1.5rem; line-height: 1.1; text-align: right; }
+  .lista .valor.vazio { color: var(--linha); }
+  .lista .nota { grid-column: 1 / -1; font-size: .9rem; color: var(--tinta-2); }
+  .lista .nota.erro { color: var(--alto); }
+  .lista .vencedor .valor { color: var(--mar); }
+  .lista .vencedor .nome::after { content: "mais barato"; margin-left: 8px; font-size: .8rem; font-weight: 600;
+                                   padding: 2px 8px; border-radius: 999px; background: var(--ceu); color: var(--mar); }
+
+  .periodos { display: inline-flex; background: var(--papel); border-radius: 10px; padding: 4px; margin: 4px 0 12px; }
+  .periodos button { border: 0; background: transparent; font: inherit; font-size: .95rem; padding: 8px 14px; border-radius: 7px; color: var(--tinta-2); cursor: pointer; }
+  .periodos button[aria-pressed="true"] { background: var(--mar); color: #fff; font-weight: 600; }
+  .grafico { background: var(--papel); border-radius: 14px; padding: 12px 8px 8px; height: 290px; }
+  .grafico p { margin: 100px 16px; text-align: center; color: var(--tinta-2); }
+
+  footer { margin-top: 40px; font-size: .9rem; color: var(--tinta-2); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bilhete { animation: embarque .5s ease-out both; }
+    @keyframes embarque { from { opacity: 0; transform: translateY(8px); } }
+  }
+  @media (max-width: 360px) { .cod { font-size: 2.3rem; } .bilhete-preco strong { font-size: 2.2rem; } }
 </style>
 </head>
 <body>
+<div class="calcadao" aria-hidden="true"></div>
 <main>
-  <h1>✈️ Passagens para o Rio</h1>
-  <p class="sub" id="viagem">Carregando…</p>
+  <header>
+    <h1>Rio de Janeiro</h1>
+    <p id="viagem">Carregando os preços…</p>
+    <div id="estado-robo"></div>
+  </header>
 
-  <div id="atualizacao"></div>
-  <div id="melhor"></div>
+  <div id="destaque"></div>
 
-  <h2>Melhor preço em cada fonte</h2>
-  <table>
-    <thead><tr><th>Fonte</th><th>Melhor</th><th>Última leitura</th></tr></thead>
-    <tbody id="tab-fontes"></tbody>
-  </table>
+  <section>
+    <h2>Onde está mais barato</h2>
+    <p class="explica">Melhor ida e volta em cada site, dentro das suas regras.</p>
+    <ul class="lista" id="fontes"></ul>
+  </section>
 
-  <h2>Melhor preço por cidade de partida</h2>
-  <table>
-    <thead><tr><th>Cidade</th><th>Melhor</th><th>Fonte</th></tr></thead>
-    <tbody id="tab-cidades"></tbody>
-  </table>
+  <section>
+    <h2>Por cidade de partida</h2>
+    <p class="explica">Preço mais baixo saindo de cada cidade, com volta à tarde sempre que existir.</p>
+    <ul class="lista" id="cidades"></ul>
+  </section>
 
-  <h2>Evolução dos preços</h2>
-  <div class="filtros">
-    <button data-p="24h">24 horas</button>
-    <button data-p="7d" class="ativo">7 dias</button>
-    <button data-p="tudo">Tudo</button>
-  </div>
-  <div class="card"><div class="grafico"><canvas id="grafico"></canvas></div>
-    <p class="peq">Menor preço de ida + volta (dentro das suas regras) em cada leitura. A linha tracejada é o seu limite.</p>
-  </div>
+  <section>
+    <h2>Como o preço mudou</h2>
+    <div class="periodos" role="group" aria-label="Período do gráfico">
+      <button type="button" data-p="24h" aria-pressed="false">24 horas</button>
+      <button type="button" data-p="7d" aria-pressed="true">7 dias</button>
+      <button type="button" data-p="tudo" aria-pressed="false">Tudo</button>
+    </div>
+    <div class="grafico" id="caixa-grafico"><canvas id="grafico" aria-label="Gráfico do menor preço por leitura"></canvas></div>
+  </section>
 
-  <footer>Esta página só mostra o que o robô salvou; ela não pesquisa preços sozinha.<br>Preços por 1 adulto. Confira sempre no site antes de comprar.</footer>
+  <footer>
+    O robô pesquisa no Google Voos a cada 30 minutos (de hora em hora à noite) e na MaxMilhas quatro vezes por dia.
+    Esta página só mostra o que ele encontrou. Preços por pessoa, ida e volta somadas; confira no site antes de comprar.
+  </footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
-const CORES = {google:"#1a73e8", "123milhas":"#e8710a", kayak:"#d93025", skyscanner:"#0b8043", decolar:"#8e24aa", maxmilhas:"#795548"};
-const ORDEM = ["google","123milhas","kayak","skyscanner","decolar","maxmilhas"];
+const NOMES = {google: "Google Voos", maxmilhas: "MaxMilhas"};
+const CORES = {google: "#0b4f6c", maxmilhas: "#f4b41a"};
+const AEROPORTOS = {GRU: "Guarulhos", CGH: "Congonhas", VCP: "Viracopos", GIG: "Galeão", SDU: "Santos Dumont",
+                    RAO: "Ribeirão Preto", SJP: "Rio Preto", UDI: "Uberlândia", UBA: "Uberaba"};
+const AVIAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>';
 let EST = null, HIST = null, grafico = null, periodo = "7d";
 
-const reais = v => v == null ? "—" : "R$ " + Number(v).toLocaleString("pt-BR");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const dataBR = iso => iso ? new Date(iso).toLocaleString("pt-BR", {timeZone:"America/Sao_Paulo", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : "—";
-const diaMes = d => d ? d.slice(8,10) + "/" + d.slice(5,7) : "";
+const reais = v => v == null ? "—" : "R$\u00a0" + Number(v).toLocaleString("pt-BR");
+const NA_FONTE = {google: "no Google Voos", maxmilhas: "na MaxMilhas"};
+const naFonte = f => NA_FONTE[f] || "em " + nomeFonte(f);
+function obsPreco(obs) {
+  if (!obs) return "ida e volta, por pessoa";
+  const m = obs.match(/sem PIX (R\$ ?[\d.]+)/);
+  return m ? `no PIX<br>${esc(m[1].replace(" ", "\u00a0"))} sem PIX` : esc(obs);
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const linkSeguro = u => /^https:\/\//.test(u || "") ? u : null;
+const nomeFonte = f => NOMES[f] || f;
+const hora = t => new Date(t).toLocaleTimeString("pt-BR", {timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit"});
 
-function rotulo(f) { return (EST.fontes[f] && EST.fontes[f].rotulo) || f; }
-function emRJ(f) { return (EST.publico?.fontes_em_recuperacao_judicial || []).includes(f); }
-const AVISO_RJ = "⚠️ Empresa em recuperação judicial: confira a emissão da passagem";
+function quando(iso) {
+  if (!iso) return "nunca";
+  const d = new Date(iso), hoje = new Date();
+  const fmt = x => x.toLocaleDateString("pt-BR", {timeZone: "America/Sao_Paulo"});
+  const ontem = new Date(hoje.getTime() - 864e5);
+  if (fmt(d) === fmt(hoje)) return "hoje às " + hora(iso);
+  if (fmt(d) === fmt(ontem)) return "ontem às " + hora(iso);
+  return d.toLocaleDateString("pt-BR", {timeZone: "America/Sao_Paulo", day: "numeric", month: "short"}) + " às " + hora(iso);
+}
+function diaPorExtenso(data) {
+  const d = new Date(data + "T12:00:00-03:00");
+  return d.toLocaleDateString("pt-BR", {weekday: "long", day: "numeric", month: "long", timeZone: "America/Sao_Paulo"});
+}
+const artigo = data => [0, 6].includes(new Date(data + "T12:00:00-03:00").getDay()) ? "no" : "na";
+const conexoes = n => n === 0 ? "voo direto" : n === 1 ? "1 conexão" : n + " conexões";
 
-function trecho(nome, v, data) {
-  const con = v.conexoes === 0 ? "direto" : v.conexoes + " conexão";
-  return `<div class="trecho"><b>${nome} · ${diaMes(data)}</b>
-    ${esc(v.companhia || "?")} · ${esc(v.origem)} → ${esc(v.destino)}<br>
-    Sai ${esc(v.saida)} · chega ${esc(v.chegada)} · ${con}${v.preco ? " · " + reais(v.preco) : ""}</div>`;
+function trecho(rotulo, v, data) {
+  const outroDia = /\+1/.test(v.chegada);
+  return `<div class="trecho">
+    <div class="trecho-dia"><b>${rotulo}</b>, ${esc(diaPorExtenso(data))}</div>
+    <div class="rota">
+      <div class="cod">${esc(v.origem)}</div>
+      <div class="voo-linha">${AVIAO}</div>
+      <div class="cod dir">${esc(v.destino)}</div>
+    </div>
+    <div class="horas">
+      <div><strong>${esc(v.saida)}</strong><span>${esc(AEROPORTOS[v.origem] || v.origem)}</span></div>
+      <div><strong>${esc(v.chegada.replace("+1", ""))}${outroDia ? "<sup>+1 dia</sup>" : ""}</strong><span>${esc(AEROPORTOS[v.destino] || v.destino)}</span></div>
+    </div>
+    <div class="cia">${esc(v.companhia || "Companhia não informada")}, ${conexoes(v.conexoes)}</div>
+  </div>`;
 }
 
-function blocoMelhor() {
-  const m = EST.melhor_atual || {};
+function regua(preco, limite) {
+  const lo = Math.min(preco, limite) * 0.92, hi = Math.max(preco, limite) * 1.04;
+  const pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const a = Math.min(preco, limite), b = Math.max(preco, limite);
+  return `<div class="regua" aria-hidden="true">
+      <div class="regua-trilho"></div>
+      <div class="regua-faixa" style="left:${pos(a)};width:calc(${pos(b)} - ${pos(a)})"></div>
+      <div class="regua-marco" style="left:${pos(limite)}"></div>
+      <div class="regua-ponto" style="left:${pos(preco)}"></div>
+    </div>
+    <div class="regua-legenda" aria-hidden="true">
+      <span style="left:${pos(limite)}">limite</span>
+      <span style="left:${pos(preco)}">hoje</span>
+    </div>`;
+}
+
+function desenharDestaque() {
+  const el = document.getElementById("destaque");
+  const m = EST.melhor_atual || {}, pub = EST.publico || {};
   const of = m.volta_tarde || m.geral;
-  const el = document.getElementById("melhor");
-  const pub = EST.publico || {};
   if (!of) {
-    el.innerHTML = `<div class="card"><div class="rotulo">Melhor preço agora</div>
-      <p>Por enquanto nenhuma passagem dentro das suas regras foi encontrada nas últimas leituras. 🙂
-      O robô continua procurando e avisa no Discord quando aparecer.</p></div>`;
+    el.innerHTML = `<div class="recado info" style="margin-top:22px">Ainda não apareceu nenhuma passagem que siga as suas regras de horário.
+      O robô continua pesquisando e avisa no Discord assim que encontrar.</div>`;
     return;
   }
-  const abaixo = of.total <= pub.limite;
-  let html = `<div class="card destaque ${abaixo ? "abaixo" : "acima"}">
-    <div class="rotulo">Melhor preço agora ${m.volta_tarde ? "(volta à tarde)" : ""}</div>
-    <div class="preco">${reais(of.total)}</div>
-    <span class="selo ${abaixo ? "abaixo" : "acima"}">${abaixo ? "ABAIXO" : "ACIMA"} do limite de ${reais(pub.limite)}</span>
-    <p style="margin:10px 0 0">Fonte: <b>${esc(rotulo(of.fonte))}</b> · ida + volta, 1 adulto</p>
-    ${of.obs ? `<p class="peq">${esc(of.obs)}</p>` : ""}`;
-  if (!of.tarde) html += `<p class="aviso">⚠️ A volta não é à tarde.</p>`;
-  if (!of.mesma_cidade) html += `<p class="aviso">⚠️ Ida por ${esc(of.cidade_ida)}, volta para ${esc(of.cidade_volta)}.</p>`;
-  html += trecho("Ida", of.ida, pub.data_ida) + trecho("Volta", of.volta, pub.data_volta);
-  if (emRJ(of.fonte)) html += `<div class="alerta rj">${AVISO_RJ}</div>`;
+  const marcas = [];
+  if (!of.tarde) marcas.push(`Volta fora da tarde (sai ${esc(of.volta.saida)})`);
+  if (!of.mesma_cidade) marcas.push(`Ida por ${esc(of.cidade_ida)}, volta para ${esc(of.cidade_volta)}`);
   const u = linkSeguro(of.link);
-  if (u) html += `<a class="botao" href="${esc(u)}" target="_blank" rel="noopener">Abrir a oferta</a>`;
-  html += `</div>`;
-  if (m.geral && m.volta_tarde && m.geral.total < m.volta_tarde.total) {
-    const g = m.geral;
-    html += `<div class="card"><div class="rotulo">Mais barata de todas (volta fora da tarde)</div>
-      <div style="font-size:1.6rem;font-weight:800">${reais(g.total)}</div>
-      <p style="margin:4px 0 0">${esc(rotulo(g.fonte))} · volta sai ${esc(g.volta.saida)}</p>
-      ${emRJ(g.fonte) ? `<div class="alerta rj">${AVISO_RJ}</div>` : ""}
-      ${linkSeguro(g.link) ? `<a class="botao" href="${esc(g.link)}" target="_blank" rel="noopener">Abrir esta oferta</a>` : ""}</div>`;
-  }
+  const diff = of.total - pub.limite;
+  el.innerHTML = `
+    <article class="bilhete" aria-label="Melhor passagem encontrada">
+      <div class="bilhete-topo">
+        <div class="bilhete-fonte">Mais barato agora<b>${esc(nomeFonte(of.fonte))}</b></div>
+        <div class="bilhete-preco"><strong>${reais(of.total)}</strong><small>${obsPreco(of.obs)}</small></div>
+      </div>
+      ${trecho("Ida", of.ida, pub.data_ida)}
+      <div class="picote" aria-hidden="true"></div>
+      ${trecho("Volta", of.volta, pub.data_volta)}
+      ${marcas.length ? `<div class="marcas">${marcas.map(t => `<span class="marca">${t}</span>`).join("")}</div>` : ""}
+      ${u ? `<div class="bilhete-acao"><a class="botao" href="${esc(u)}" target="_blank" rel="noopener">Ver oferta ${esc(naFonte(of.fonte))}</a></div>` : ""}
+    </article>
+    <div class="limite ${diff > 0 ? "acima" : "abaixo"}">
+      <p>${diff > 0
+        ? `Ainda <strong>${reais(diff)} acima</strong> do seu limite de ${reais(pub.limite)}.`
+        : `<strong>${reais(-diff)} abaixo</strong> do seu limite de ${reais(pub.limite)}. Vale conferir agora.`}</p>
+      ${regua(of.total, pub.limite)}
+    </div>
+    ${m.geral && m.volta_tarde && m.geral.total < m.volta_tarde.total
+      ? `<p class="alternativa">Se a volta puder ser fora da tarde, sai por <b>${reais(m.geral.total)}</b> ${esc(naFonte(m.geral.fonte))},
+         com volta às ${esc(m.geral.volta.saida)}.${linkSeguro(m.geral.link) ? ` <a href="${esc(m.geral.link)}" target="_blank" rel="noopener">Ver essa oferta</a>` : ""}</p>`
+      : ""}`;
+}
+
+function desenharEstadoRobo() {
+  const el = document.getElementById("estado-robo");
+  const horas = EST.atualizado_em ? (Date.now() - new Date(EST.atualizado_em).getTime()) / 36e5 : 99;
+  let html = `<div class="atualizado ${horas > 2 ? "parado" : ""}">Última busca ${quando(EST.atualizado_em)}</div>`;
+  if (horas > 2) html += `<div class="recado alerta">Faz mais de 2 horas que o robô não atualiza. Ele pode ter parado: confira a aba Actions no GitHub.</div>`;
+  const g = (EST.ultima_busca || {}).google;
+  if (g && g.encontrou_voos === false) html += `<div class="recado info">A última busca no Google Voos não trouxe voos dentro das regras. O robô tenta de novo na próxima rodada.</div>`;
   el.innerHTML = html;
 }
 
-function blocoAtualizacao() {
-  const u = (EST.ultima_busca || {}).google || {};
-  const quando = EST.atualizado_em;
-  const horas = quando ? (Date.now() - new Date(quando).getTime()) / 36e5 : 99;
-  let html = `<div class="alerta info">Última busca: <b>${dataBR(quando)}</b> (horário de Brasília)</div>`;
-  if (horas > 2) html += `<div class="alerta erro">⚠️ Faz mais de 2 horas que o robô não atualiza. Ele pode ter parado — veja a aba <b>Actions</b> no GitHub.</div>`;
-  if (u.quando && u.encontrou_voos === false) html += `<div class="alerta info">A última busca no Google Voos não encontrou voos dentro das regras. Isso é normal de vez em quando; o robô tenta de novo na próxima rodada.</div>`;
-  document.getElementById("atualizacao").innerHTML = html;
+function desenharFontes() {
+  const fontes = ((EST.publico && EST.publico.fontes) || Object.keys(EST.fontes)).filter(f => EST.fontes[f]);
+  const melhorDe = f => { const x = EST.fontes[f]; return x.melhor_tarde || x.melhor; };
+  const precos = fontes.map(f => (melhorDe(f) || {}).total ?? Infinity);
+  const menor = Math.min(...precos);
+  document.getElementById("fontes").innerHTML = fontes.map((f, i) => {
+    const x = EST.fontes[f], m = melhorDe(f);
+    const ok = (x.status || "").startsWith("ok");
+    const partes = [ok || !x.ultima_tentativa ? `Lido ${quando(x.ultima_leitura)}` : `Sem leitura nova (${x.status}). Último preço lido ${quando(x.ultima_leitura)}`];
+    if (m && !m.tarde) partes.push("volta fora da tarde");
+    if (m && m.obs) partes.push(m.obs);
+    return `<li class="${precos[i] === menor && isFinite(menor) && fontes.length > 1 ? "vencedor" : ""}">
+      <span class="nome">${esc(nomeFonte(f))}</span>
+      <span class="valor ${m ? "" : "vazio"}">${m ? reais(m.total) : "—"}</span>
+      <span class="nota ${ok ? "" : "erro"}">${esc(partes.join("; "))}</span></li>`;
+  }).join("");
 }
 
-const STATUS = {"ok":"✅ ok", "ok (parcial)":"✅ ok (parcial)", "com erro":"⚠️ com erro", "bloqueada":"⛔ bloqueada", "ainda não rodou":"⏳ ainda não rodou"};
-function tabelaFontes() {
-  const linhas = ORDEM.filter(f => EST.fontes[f]).map(f => {
-    const x = EST.fontes[f]; const m = x.melhor_tarde || x.melhor;
-    const lido = x.ultima_leitura ? dataBR(x.ultima_leitura) : "nunca";
-    return `<tr><td><b>${esc(x.rotulo)}</b>${emRJ(f) ? `<div class="peq aviso">${AVISO_RJ}</div>` : ""}</td>
-      <td class="num">${m ? reais(m.total) : "—"}${m && !m.tarde ? `<div class="peq">volta fora da tarde</div>` : ""}</td>
-      <td><div class="peq">${lido}</div><div class="status">${STATUS[x.status] || esc(x.status)}</div></td></tr>`;
-  });
-  document.getElementById("tab-fontes").innerHTML = linhas.join("");
-}
-
-function tabelaCidades() {
+function desenharCidades() {
   const mo = EST.melhor_por_origem || {};
-  document.getElementById("tab-cidades").innerHTML = Object.keys(mo).map(c => {
+  document.getElementById("cidades").innerHTML = Object.keys(mo).map(c => {
     const o = mo[c];
-    if (!o) return `<tr><td>${esc(c)}</td><td class="num">—</td><td class="peq">sem voo no horário</td></tr>`;
-    return `<tr><td>${esc(c)}</td><td class="num">${reais(o.total)}${!o.tarde ? `<div class="peq">volta fora da tarde</div>` : ""}</td>
-      <td>${esc(rotulo(o.fonte))}${!o.mesma_cidade ? `<div class="peq">volta p/ ${esc(o.cidade_volta)}</div>` : ""}</td></tr>`;
+    if (!o) return `<li><span class="nome">${esc(c)}</span><span class="valor vazio">—</span>
+      <span class="nota">Nenhum voo no horário que você pediu</span></li>`;
+    const notas = [nomeFonte(o.fonte)];
+    if (!o.tarde) notas.push("volta fora da tarde");
+    if (!o.mesma_cidade) notas.push("volta para " + o.cidade_volta);
+    return `<li><span class="nome">${esc(c)}</span><span class="valor">${reais(o.total)}</span>
+      <span class="nota">${esc(notas.join(", "))}</span></li>`;
   }).join("");
 }
 
 function desenharGrafico() {
+  const caixa = document.getElementById("caixa-grafico");
   const regs = (HIST && HIST.registros) || [];
   const corte = periodo === "24h" ? Date.now() - 864e5 : periodo === "7d" ? Date.now() - 7 * 864e5 : 0;
   const series = {};
-  for (const [quando, fonte, total] of regs) {
-    const t = new Date(quando).getTime();
-    if (t < corte || total == null) continue;
-    (series[fonte] = series[fonte] || []).push({x: t, y: total});
+  for (const [q, fonte, total, totalTarde] of regs) {
+    const t = new Date(q).getTime();
+    const v = totalTarde ?? total;
+    if (t < corte || v == null || !NOMES[fonte]) continue;
+    (series[fonte] = series[fonte] || []).push({x: t, y: v});
   }
-  const datasets = ORDEM.filter(f => series[f]).map(f => ({
-    label: rotulo(f), data: series[f], borderColor: CORES[f], backgroundColor: CORES[f],
-    borderWidth: 2, pointRadius: series[f].length < 30 ? 3 : 0, tension: .2,
+  const fontes = Object.keys(NOMES).filter(f => series[f]);
+  if (grafico) { grafico.destroy(); grafico = null; }
+  if (!fontes.length || !window.Chart) {
+    caixa.innerHTML = `<p>${!window.Chart ? "Não foi possível carregar o gráfico agora." : "Ainda não há leituras neste período."}</p>`;
+    return;
+  }
+  caixa.innerHTML = '<canvas id="grafico" aria-label="Gráfico do menor preço por leitura"></canvas>';
+  const datasets = fontes.map(f => ({
+    label: NOMES[f], data: series[f], borderColor: CORES[f], backgroundColor: CORES[f],
+    borderWidth: 2.5, pointRadius: series[f].length < 25 ? 3 : 0, pointHoverRadius: 5, tension: .25,
   }));
-  const todos = datasets.flatMap(d => d.data.map(p => p.x));
-  if (todos.length && EST.publico?.limite) {
-    datasets.push({label: "Limite", data: [{x: Math.min(...todos), y: EST.publico.limite}, {x: Math.max(...todos), y: EST.publico.limite}],
-      borderColor: "#5f6368", borderDash: [6, 6], borderWidth: 1.5, pointRadius: 0});
-  }
-  if (grafico) grafico.destroy();
-  if (!window.Chart) return;
+  const xs = datasets.flatMap(d => d.data.map(p => p.x));
+  const lim = EST.publico && EST.publico.limite;
+  if (lim) datasets.push({label: "Seu limite", data: [{x: Math.min(...xs), y: lim}, {x: Math.max(...xs), y: lim}],
+                          borderColor: "#a3460f", backgroundColor: "#a3460f", borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0});
   grafico = new Chart(document.getElementById("grafico"), {
     type: "line", data: {datasets},
     options: {
-      maintainAspectRatio: false, parsing: false,
+      maintainAspectRatio: false, parsing: false, interaction: {mode: "nearest", intersect: false},
       scales: {
-        x: {type: "linear", ticks: {maxTicksLimit: 5, callback: v => new Date(v).toLocaleString("pt-BR", {timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: periodo === "24h" ? "2-digit" : undefined})}},
-        y: {ticks: {callback: v => "R$ " + v.toLocaleString("pt-BR")}}
+        x: {type: "linear", grid: {display: false},
+            ticks: {maxTicksLimit: 4, color: "#4d6070", font: {family: "Barlow", size: 12},
+                    callback: v => periodo === "24h" ? hora(v) : new Date(v).toLocaleDateString("pt-BR", {day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo"})}},
+        y: {grid: {color: "#e6eff5"}, ticks: {color: "#4d6070", font: {family: "Barlow", size: 12}, callback: v => "R$ " + v.toLocaleString("pt-BR")}}
       },
-      plugins: {legend: {position: "bottom", labels: {boxWidth: 14, font: {size: 13}}},
-        tooltip: {callbacks: {title: i => new Date(i[0].parsed.x).toLocaleString("pt-BR", {timeZone: "America/Sao_Paulo"}),
-                              label: i => i.dataset.label + ": " + reais(i.parsed.y)}}}
+      plugins: {
+        legend: {position: "bottom", labels: {boxWidth: 12, boxHeight: 12, color: "#12212e", font: {family: "Barlow", size: 14}}},
+        tooltip: {callbacks: {title: i => quando(new Date(i[0].parsed.x).toISOString()), label: i => i.dataset.label + ": " + reais(i.parsed.y)}}
+      }
     }
   });
-  if (!datasets.length) document.querySelector(".grafico").innerHTML = "<p>Ainda não há leituras neste período.</p>";
 }
 
-document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".filtros button").forEach(x => x.classList.remove("ativo"));
-  b.classList.add("ativo"); periodo = b.dataset.p;
-  if (!document.getElementById("grafico")) document.querySelector(".grafico").innerHTML = '<canvas id="grafico"></canvas>';
+document.querySelectorAll(".periodos button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".periodos button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  periodo = b.dataset.p;
   desenharGrafico();
 }));
 
@@ -224,14 +386,14 @@ async function carregar() {
   try {
     EST = await (await fetch("estado.json" + t, {cache: "no-store"})).json();
   } catch (e) {
-    document.getElementById("viagem").textContent = "Ainda não há dados. Aguarde a primeira busca do robô.";
+    document.getElementById("viagem").textContent = "Ainda não há dados. A página se atualiza sozinha depois da primeira busca do robô.";
     return;
   }
   try { HIST = await (await fetch("historico.json" + t, {cache: "no-store"})).json(); } catch (e) { HIST = {registros: []}; }
   const p = EST.publico || {};
   document.getElementById("viagem").textContent =
-    `Ida ${diaMes(p.data_ida)} (noite) · volta ${diaMes(p.data_volta)} (tarde) · limite ${reais(p.limite)} ida + volta`;
-  blocoAtualizacao(); blocoMelhor(); tabelaFontes(); tabelaCidades(); desenharGrafico();
+    `Ida ${artigo(p.data_ida)} ${diaPorExtenso(p.data_ida)}, à noite. Volta ${artigo(p.data_volta)} ${diaPorExtenso(p.data_volta)}, à tarde. Limite de ${reais(p.limite)} ida e volta.`;
+  desenharEstadoRobo(); desenharDestaque(); desenharFontes(); desenharCidades(); desenharGrafico();
 }
 carregar();
 setInterval(carregar, 5 * 60 * 1000);

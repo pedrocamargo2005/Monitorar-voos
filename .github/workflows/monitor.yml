@@ -53,7 +53,7 @@ jobs:
           git commit -m "Google Voos: $(TZ=America/Sao_Paulo date +'%d/%m %H:%M')" || echo "sem mudanças"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
 
-      - name: Achou preço? Comparar nas outras fontes
+      - name: Achou preço? Comparar na MaxMilhas
         if: steps.busca.outputs.disparar_comparacao == 'true'
         env:
           GH_TOKEN: ${{ github.token }}

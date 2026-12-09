@@ -20,7 +20,7 @@
     {"nome": "Uberaba",               "codigo_busca": "UBA", "aeroportos": ["UBA"],        "regiao": "Uberaba",    "ida_a_partir_de": "22:30", "grupo_google": "C"}
   ],
 
-  "fontes_extras": ["123milhas", "kayak", "skyscanner", "decolar", "maxmilhas"],
+  "fontes_extras": ["maxmilhas"],
   "fontes_extras_origens": "auto",
   "pausa_entre_pesquisas_segundos": 8,
   "google_reaproveitar_leitura_horas": 3,
@@ -28,6 +28,5 @@
 
   "discord_user_id": "",
   "hora_resumo_diario": 21,
-  "horas_sem_funcionar_para_avisar": 24,
-  "fontes_em_recuperacao_judicial": ["123milhas", "maxmilhas"]
+  "horas_sem_funcionar_para_avisar": 24
 }

@@ -30,31 +30,26 @@ Cada grupo é uma página só, o que reduz o número de acessos ao Google.
 
 ## De onde vêm os preços (pasta `fontes/`)
 
-| Fonte | Arquivo | Como pesquisa | Resultado do teste no GitHub (08/12/2026, ~21h) |
+| Fonte | Arquivo | Como pesquisa | Situação |
 |---|---|---|---|
 | Google Voos | `fontes/google_voos.py` | trechos de ida e de volta, depois combina | ✅ funciona, mas o Google recusa cerca de metade das páginas ("Algo deu errado"). O robô tenta de novo e, se não der, usa a última leitura boa daquela página (até 3 h) |
 | MaxMilhas | `fontes/maxmilhas.py` | ida e volta juntas | ✅ funciona (preço no PIX; o valor sem PIX vem junto). Em Ribeirão e Uberaba às vezes não devolve ofertas |
-| 123milhas | `fontes/milhas123.py` | ida e volta juntas | ⛔ bloqueada (o site recusa o acesso: HTTP 403) |
-| Kayak | `fontes/kayak.py` | ida e volta juntas | ⛔ bloqueada (pede verificação "você é humano?") |
-| Skyscanner | `fontes/skyscanner.py` | ida e volta juntas | ⛔ bloqueada (pede CAPTCHA) |
-| Decolar | `fontes/decolar.py` | ida e volta juntas | ⛔ bloqueada (o site recusa o acesso: HTTP 403) |
 
 Para voos nacionais, o preço de ida e volta no Google é a soma dos dois trechos (conferido:
 R$ 890 + R$ 890 = R$ 1.780 nas duas formas de busca). Por isso lá ele lê os trechos e combina.
 
-O robô **não tenta driblar** CAPTCHA nem sistemas anti-robô. Ele continua tentando as fontes
-bloqueadas nos horários normais: se elas um dia abrirem, aparece "com erro" e um print fica
-guardado para ajustarmos o leitor daquela fonte. Os sites das companhias (Azul, LATAM, GOL)
-não são pesquisados.
+Kayak, Skyscanner, Decolar e 123milhas foram testadas, mas bloqueiam acessos automáticos
+(pedem CAPTCHA ou recusam o acesso), então foram retiradas. O robô não tenta driblar esses
+bloqueios. Os sites das companhias (Azul, LATAM, GOL) não são pesquisados.
 
 ## Quando ele pesquisa
 
 | Robô | Quando (horário de Brasília) |
 |---|---|
 | **Google Voos** (arquivo `.github/workflows/monitor.yml`) | de 30 em 30 minutos das 06h às 21h30; de hora em hora das 22h às 05h |
-| **Outras fontes** (arquivo `.github/workflows/fontes-extras.yml`) | 07h10, 12h10, 18h10 e 22h10, e também logo depois que o Google achar preço até o limite |
+| **MaxMilhas** (arquivo `.github/workflows/fontes-extras.yml`) | 07h10, 12h10, 18h10 e 22h10, e também logo depois que o Google achar preço até o limite |
 
-- As outras fontes pesquisam só as cidades onde o Google encontrou ida no horário pedido
+- A MaxMilhas pesquisa só as cidades onde o Google encontrou ida no horário pedido
   (para a rodada não passar de ~15 minutos). Para pesquisar todas, troque
   `"fontes_extras_origens": "auto"` por `"todas"` no `config.json`.
 - Os dois robôs nunca rodam ao mesmo tempo: se um começar enquanto o outro está rodando, ele espera na fila.
@@ -67,14 +62,12 @@ não são pesquisados.
 ## Avisos no Discord
 
 Você recebe mensagem quando:
-1. **Achar ida + volta até o limite**: fonte, voos, total, link e o preço nas outras fontes.
-   Quando quem achou foi o Google, as outras fontes rodam logo em seguida e chega uma segunda
+1. **Achar ida + volta até o limite**: site, voos, total, link e o preço no outro site.
+   Quando quem achou foi o Google, a MaxMilhas roda logo em seguida e chega uma segunda
    mensagem com a comparação. A mesma passagem não é avisada de novo, a não ser que o preço caia.
 2. **Resumo diário** por volta das 21h, com o melhor preço do momento.
 3. **Uma fonte ficar mais de 24h sem funcionar** (um aviso só por vez; se ela voltar e cair de novo, avisa de novo).
 
-Ofertas da 123milhas e da MaxMilhas vêm com o alerta
-"⚠️ Empresa em recuperação judicial: confira a emissão da passagem".
 
 ---
 
@@ -119,7 +112,6 @@ e não mostra nenhum token, webhook ou ID.
 ## Como acompanhar e testar
 - Aba **Actions**: lista cada rodada. ✅ verde = funcionou; ❌ vermelho = falhou.
 - Para rodar na hora: **Actions** → escolha o robô na esquerda → **Run workflow** → **Run workflow**.
-  No robô "Outras fontes" dá para escolher só algumas fontes (ex.: `maxmilhas`).
 - O que aconteceu na última rodada fica em `logs/ultima_google.log` e `logs/ultima_extras.log`.
 - Prints das falhas: abra a rodada em **Actions** → seção **Artifacts** no fim da página.
 

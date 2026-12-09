@@ -480,58 +480,6 @@
     "São Paulo"
    ]
   },
-  "123milhas": {
-   "rotulo": "123milhas",
-   "status": "bloqueada",
-   "ultima_ok": null,
-   "ultima_tentativa": "2026-12-08T21:16-03:00",
-   "primeira_tentativa": "2026-12-08T20:57-03:00",
-   "ultimo_erro": "2026-12-08T21:16-03:00 — o site recusou o acesso (HTTP 403)",
-   "ultima_leitura": null,
-   "melhor": null,
-   "melhor_tarde": null,
-   "ofertas": [],
-   "alerta_sem_funcionar_enviado": false
-  },
-  "kayak": {
-   "rotulo": "Kayak",
-   "status": "bloqueada",
-   "ultima_ok": null,
-   "ultima_tentativa": "2026-12-08T21:16-03:00",
-   "primeira_tentativa": "2026-12-08T20:57-03:00",
-   "ultimo_erro": "2026-12-08T21:16-03:00 — página de verificação anti-robô ('please verify')",
-   "ultima_leitura": null,
-   "melhor": null,
-   "melhor_tarde": null,
-   "ofertas": [],
-   "alerta_sem_funcionar_enviado": false
-  },
-  "skyscanner": {
-   "rotulo": "Skyscanner",
-   "status": "bloqueada",
-   "ultima_ok": null,
-   "ultima_tentativa": "2026-12-08T21:16-03:00",
-   "primeira_tentativa": "2026-12-08T20:57-03:00",
-   "ultimo_erro": "2026-12-08T21:16-03:00 — página com CAPTCHA",
-   "ultima_leitura": null,
-   "melhor": null,
-   "melhor_tarde": null,
-   "ofertas": [],
-   "alerta_sem_funcionar_enviado": false
-  },
-  "decolar": {
-   "rotulo": "Decolar",
-   "status": "bloqueada",
-   "ultima_ok": null,
-   "ultima_tentativa": "2026-12-08T21:16-03:00",
-   "primeira_tentativa": "2026-12-08T20:57-03:00",
-   "ultimo_erro": "2026-12-08T21:16-03:00 — o site recusou o acesso (HTTP 403)",
-   "ultima_leitura": null,
-   "melhor": null,
-   "melhor_tarde": null,
-   "ofertas": [],
-   "alerta_sem_funcionar_enviado": false
-  },
   "maxmilhas": {
    "rotulo": "MaxMilhas",
    "status": "ok",
@@ -1163,10 +1111,6 @@
   "extras": {
    "quando": "2026-12-08T21:16-03:00",
    "fontes": {
-    "123milhas": false,
-    "kayak": false,
-    "skyscanner": false,
-    "decolar": false,
     "maxmilhas": true
    },
    "encontrou_voos": true
@@ -1184,8 +1128,8 @@
   "limite": 1400,
   "data_ida": "2027-05-26",
   "data_volta": "2027-05-30",
-  "fontes_em_recuperacao_judicial": [
-   "123milhas",
+  "fontes": [
+   "google",
    "maxmilhas"
   ]
  }
