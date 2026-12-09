@@ -64,53 +64,81 @@ def _conexoes(txt):
     return 0
 
 
+def _estabilizar(page, limite=15):
+    """Espera a página parar de redirecionar (o Google às vezes troca de endereço logo após abrir)."""
+    fim = time.time() + limite
+    anterior = None
+    while time.time() < fim:
+        try:
+            page.wait_for_load_state("load", timeout=10000)
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(1.5)
+        if page.url == anterior:
+            return
+        anterior = page.url
+
+
+def _consentimento(page, log, rotulo):
+    """Página 'Antes de continuar' do Google: escolhe recusar o que não é essencial."""
+    if "consent." not in page.url:
+        return
+    for texto in ("Rejeitar tudo", "Reject all", "Recusar tudo"):
+        botao = page.get_by_role("button", name=texto)
+        if botao.count():
+            log(f"    {rotulo}: página de cookies do Google; recusando o não essencial")
+            botao.first.click()
+            _estabilizar(page)
+            return
+
+
 def _ler_pagina(page, url, data, rotulo, log, tentativas=2):
     for tentativa in range(tentativas):
         if tentativa:
             time.sleep(30)
-        try:
-            page.goto(url, wait_until="domcontentloaded", timeout=60000)
-            for texto in ("Rejeitar tudo", "Reject all"):
-                botao = page.get_by_role("button", name=texto)
-                if botao.count():
-                    botao.first.click()
-                    page.wait_for_load_state("domcontentloaded")
-                    break
+        for _ in range(3):  # repete se a página trocar de endereço no meio da leitura
             try:
-                page.wait_for_selector("li:has-text('R$'), :text('Algo deu errado')",
-                                       timeout=25000)
-            except Exception:  # noqa: BLE001
-                pass
-            base.checar_bloqueio(page)
-            if page.get_by_text("Algo deu errado").count():
-                log(f"    {rotulo}: o Google respondeu 'Algo deu errado' (tentativa {tentativa + 1})")
-                continue
-            brutos = page.evaluate(EXTRAIR_JS)
-            unicos = {}
-            for b in brutos:
-                p = base.preco_br(b["preco"])
-                if not p or not b["rota"]:
+                page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                _estabilizar(page)
+                _consentimento(page, log, rotulo)
+                try:
+                    page.wait_for_selector("li:has-text('R$'), :text('Algo deu errado')", timeout=25000)
+                except Exception:  # noqa: BLE001
+                    pass
+                base.checar_bloqueio(page)
+                if page.get_by_text("Algo deu errado").count():
+                    log(f"    {rotulo}: o Google respondeu 'Algo deu errado' (tentativa {tentativa + 1})")
+                    break
+                brutos = page.evaluate(EXTRAIR_JS)
+                unicos = {}
+                for b in brutos:
+                    p = base.preco_br(b["preco"])
+                    if not p or not b["rota"]:
+                        continue
+                    o, d = (b["rota"].replace("–", "-").split("-") + ["", ""])[:2]
+                    v = base.voo("google", b["companhia"], o, d, data, b["saida"], b["chegada"],
+                                 _conexoes(b["paradas_txt"]), p, url)
+                    k = (v["saida"], v["chegada"], v["companhia"], o, d, v["conexoes"])
+                    if k not in unicos or unicos[k]["preco"] > p:
+                        unicos[k] = v
+                if unicos:
+                    log(f"    {rotulo}: {len(unicos)} voos")
+                    return list(unicos.values())
+                # Essas rotas sempre têm voos; página vazia = o Google não carregou os resultados
+                log(f"    {rotulo}: a página veio sem voos (tentativa {tentativa + 1}); "
+                    f"endereço {page.url[:70]}, título {page.title()[:60]!r}")
+                break
+            except base.FonteBloqueada:
+                raise
+            except Exception as e:  # noqa: BLE001
+                if "Execution context was destroyed" in str(e) or "navigat" in str(e).lower():
+                    log(f"    {rotulo}: a página mudou de endereço durante a leitura ({page.url[:70]}); lendo de novo")
+                    time.sleep(3)
                     continue
-                o, d = (b["rota"].replace("–", "-").split("-") + ["", ""])[:2]
-                v = base.voo("google", b["companhia"], o, d, data, b["saida"], b["chegada"],
-                             _conexoes(b["paradas_txt"]), p, url)
-                k = (v["saida"], v["chegada"], v["companhia"], o, d, v["conexoes"])
-                if k not in unicos or unicos[k]["preco"] > p:
-                    unicos[k] = v
-            if page.get_by_text("Algo deu errado").count():
-                log(f"    {rotulo}: o Google respondeu 'Algo deu errado' (tentativa {tentativa + 1})")
-                continue
-            if unicos:
-                log(f"    {rotulo}: {len(unicos)} voos")
-                return list(unicos.values())
-            # Essas rotas sempre têm voos; página vazia = o Google não carregou os resultados
-            log(f"    {rotulo}: a página veio sem voos (tentativa {tentativa + 1})")
-        except base.FonteBloqueada:
-            raise
-        except Exception as e:  # noqa: BLE001
-            log(f"    {rotulo}: erro na tentativa {tentativa + 1}: {str(e)[:150]}")
+                log(f"    {rotulo}: erro na tentativa {tentativa + 1}: {str(e)[:150]}")
+                break
     base.salvar_print(page, f"google_{rotulo}")
-    return None  # None = falhou; [] = página sem voos
+    return None  # None = falhou
 
 
 def _ler_lote(page, paginas, cache, pausa, validade, agora, log, segunda_passada=True):

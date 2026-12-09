@@ -93,12 +93,22 @@ def pesquisar(ctx, cfg, origens, log, prazo, origens_alt=()):
         page = ctx.new_page()
         respostas = []
 
+        vistos = []
+
         def guardar(r):
-            if "/search/air-offer/offers/" in r.url and r.status == 200:
-                try:
-                    respostas.append(r.json())
-                except Exception:  # noqa: BLE001
-                    pass
+            # qualquer resposta do serviço da MaxMilhas que traga uma lista de ofertas com trechos
+            if "maxmilhas" not in r.url or r.status != 200:
+                return
+            if "json" not in (r.headers.get("content-type") or ""):
+                return
+            vistos.append(r.url.split("?")[0][-70:])
+            try:
+                dados = r.json()
+            except Exception:  # noqa: BLE001
+                return
+            if isinstance(dados, dict) and isinstance(dados.get("offers"), list) and \
+                    any(isinstance(o, dict) and isinstance(o.get("bounds"), list) for o in dados["offers"][:3] or [{"bounds": []}]):
+                respostas.append(dados)
 
         page.on("response", guardar)
         try:
@@ -121,7 +131,8 @@ def pesquisar(ctx, cfg, origens, log, prazo, origens_alt=()):
                 txt = page.evaluate("document.body ? document.body.innerText : ''")
                 m = re.search(r"(\d+) voos? encontrados?", txt)
                 log(f"    MaxMilhas {rotulo}: nenhuma resposta de ofertas"
-                    + (f" (a página diz: {m.group(0)})" if m else ""))
+                    + (f" (a página diz: {m.group(0)})" if m else "")
+                    + f"; respostas do site vistas: {sorted(set(vistos))[:8]}")
                 continue
             diag = [len(d.get("offers") or []) for d in respostas]
             log(f"    MaxMilhas {rotulo}: {len(respostas)} respostas do site, ofertas por resposta: {diag[:12]}")
