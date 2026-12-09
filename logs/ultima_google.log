@@ -1,4 +1,4 @@
-Rodada google (agendado) em 08/12/2026 21:52 (Brasília)
+Rodada google (agendado) em 08/12/2026 22:14 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
     ida SJP/RAO: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
@@ -26,14 +26,19 @@ Rodada google (agendado) em 08/12/2026 21:52 (Brasília)
     volta SJP/RAO: usando a leitura das 21:45
     volta GRU/CGH/VCP: usando a leitura das 21:45
     volta UDI/UBA: usando a leitura das 21:45
-  ✖ Google Voos: ERRO — o Google não deixou ler nenhuma página nesta rodada (0 falharam, 6 reaproveitadas)
+    Sem voo na noite do dia 26: São José do Rio Preto, Uberlândia, Uberaba. Pesquisando a ida no dia 27.
+    ida dia 27 SJP: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
+    ida dia 27 SJP: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
+    ida dia 27 UDI/UBA: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
+    ida dia 27 UDI/UBA: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
+  ✖ Google Voos: ERRO — o Google não deixou ler nenhuma página nesta rodada (2 falharam, 6 reaproveitadas)
     Traceback (most recent call last):
-      File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 192, in rodar_fonte
+      File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 245, in rodar_fonte
         brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, cache)
                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/home/runner/work/Monitorar-voos/Monitorar-voos/fontes/google_voos.py", line 181, in pesquisar
+      File "/home/runner/work/Monitorar-voos/Monitorar-voos/fontes/google_voos.py", line 220, in pesquisar
         raise RuntimeError("o Google não deixou ler nenhuma página nesta rodada "
-    RuntimeError: o Google não deixou ler nenhuma página nesta rodada (0 falharam, 6 reaproveitadas)
+    RuntimeError: o Google não deixou ler nenhuma página nesta rodada (2 falharam, 6 reaproveitadas)
     
 
 Resumo: Google Voos=com erro
