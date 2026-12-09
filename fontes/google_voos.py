@@ -77,7 +77,7 @@ def _ler_pagina(page, url, data, rotulo, log):
                     page.wait_for_load_state("domcontentloaded")
                     break
             try:
-                page.wait_for_selector("li:has-text('R$'), :text('Algo deu errado'), :text('Nenhum resultado')",
+                page.wait_for_selector("li:has-text('R$'), :text('Algo deu errado')",
                                        timeout=25000)
             except Exception:  # noqa: BLE001
                 pass
@@ -97,10 +97,14 @@ def _ler_pagina(page, url, data, rotulo, log):
                 k = (v["saida"], v["chegada"], v["companhia"], o, d, v["conexoes"])
                 if k not in unicos or unicos[k]["preco"] > p:
                     unicos[k] = v
-            if unicos or page.get_by_text("Nenhum resultado").count():
+            if page.get_by_text("Algo deu errado").count():
+                log(f"    {rotulo}: o Google respondeu 'Algo deu errado' (tentativa {tentativa + 1})")
+                continue
+            if unicos:
                 log(f"    {rotulo}: {len(unicos)} voos")
                 return list(unicos.values())
-            log(f"    {rotulo}: página sem voos legíveis (tentativa {tentativa + 1})")
+            # Essas rotas sempre têm voos; página vazia = o Google não carregou os resultados
+            log(f"    {rotulo}: a página veio sem voos (tentativa {tentativa + 1})")
         except base.FonteBloqueada:
             raise
         except Exception as e:  # noqa: BLE001
