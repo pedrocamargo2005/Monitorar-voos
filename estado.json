@@ -11,7 +11,7 @@
   "google|2027-05-27 Gol UDI-GIG 07:40|Gol SDU-CGH 06:00": 1088,
   "google|2027-05-27 Gol UDI-GIG 07:40|Gol SDU-SJP 06:00": 1292,
   "google|2027-05-27 Gol UDI-SDU 07:40|Gol GIG-UDI 08:25": 1301,
-  "google|2027-05-27 Gol UDI-SDU 07:40|Gol SDU-CGH 06:00": 1350,
+  "google|2027-05-27 Gol UDI-SDU 07:40|Gol SDU-CGH 06:00": 1349,
   "google|2027-05-27 Gol UDI-GIG 07:40|Gol GIG-GRU 06:35": 1377,
   "google|2027-05-27 Gol UDI-GIG 07:40|Gol GIG-GRU 10:35": 1387,
   "google|2027-05-27 Gol UDI-GIG 07:40|Gol GIG-GRU 20:55": 1387,
@@ -24,11 +24,11 @@
   "google": {
    "rotulo": "Google Voos",
    "status": "ok",
-   "ultima_ok": "2026-12-09T18:31-03:00",
-   "ultima_tentativa": "2026-12-09T18:31-03:00",
+   "ultima_ok": "2026-12-09T19:56-03:00",
+   "ultima_tentativa": "2026-12-09T19:56-03:00",
    "primeira_tentativa": "2026-12-08T21:04-03:00",
    "ultimo_erro": null,
-   "ultima_leitura": "2026-12-09T18:31-03:00",
+   "ultima_leitura": "2026-12-09T19:56-03:00",
    "melhor": {
     "fonte": "google",
     "ida": {
@@ -46,21 +46,21 @@
     "volta": {
      "fonte": "google",
      "companhia": "Gol",
-     "origem": "GIG",
-     "destino": "UDI",
+     "origem": "SDU",
+     "destino": "CGH",
      "data": "2027-05-30",
-     "saida": "08:25",
-     "chegada": "11:40",
-     "conexoes": 1,
-     "preco": 705,
-     "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     "saida": "06:00",
+     "chegada": "07:05",
+     "conexoes": 0,
+     "preco": 643,
+     "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
     },
-    "total": 1595,
-    "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+    "total": 1533,
+    "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
     "cidade_ida": "São Paulo",
-    "cidade_volta": "Uberlândia",
+    "cidade_volta": "São Paulo",
     "tarde": false,
-    "mesma_cidade": false,
+    "mesma_cidade": true,
     "dentro_do_limite": false,
     "alternativa": false
    },
@@ -117,6 +117,41 @@
      "volta": {
       "fonte": "google",
       "companhia": "Gol",
+      "origem": "SDU",
+      "destino": "CGH",
+      "data": "2027-05-30",
+      "saida": "06:00",
+      "chegada": "07:05",
+      "conexoes": 0,
+      "preco": 643,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "total": 1533,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "São Paulo",
+     "cidade_volta": "São Paulo",
+     "tarde": false,
+     "mesma_cidade": true,
+     "dentro_do_limite": false,
+     "alternativa": false
+    },
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "GRU",
+      "destino": "GIG",
+      "data": "2027-05-26",
+      "saida": "22:30",
+      "chegada": "23:30",
+      "conexoes": 0,
+      "preco": 890,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqBwgBEgNHUlVqBwgBEgNDR0hqBwgBEgNWQ1ByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Gol",
       "origem": "GIG",
       "destino": "UDI",
       "data": "2027-05-30",
@@ -139,14 +174,14 @@
      "fonte": "google",
      "ida": {
       "fonte": "google",
-      "companhia": "Gol",
+      "companhia": "LATAM",
       "origem": "GRU",
       "destino": "GIG",
       "data": "2027-05-26",
-      "saida": "22:30",
-      "chegada": "23:30",
+      "saida": "23:05",
+      "chegada": "00:05+1",
       "conexoes": 0,
-      "preco": 890,
+      "preco": 991,
       "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqBwgBEgNHUlVqBwgBEgNDR0hqBwgBEgNWQ1ByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
      "volta": {
@@ -158,10 +193,10 @@
       "saida": "06:00",
       "chegada": "07:05",
       "conexoes": 0,
-      "preco": 707,
+      "preco": 643,
       "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1597,
+     "total": 1634,
      "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
      "cidade_ida": "São Paulo",
      "cidade_volta": "São Paulo",
@@ -237,41 +272,6 @@
      "cidade_volta": "Uberlândia",
      "tarde": false,
      "mesma_cidade": false,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "google",
-     "ida": {
-      "fonte": "google",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": 991,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqBwgBEgNHUlVqBwgBEgNDR0hqBwgBEgNWQ1ByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
-     },
-     "volta": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "SDU",
-      "destino": "CGH",
-      "data": "2027-05-30",
-      "saida": "06:00",
-      "chegada": "07:05",
-      "conexoes": 0,
-      "preco": 707,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
-     },
-     "total": 1698,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": true,
      "dentro_do_limite": false,
      "alternativa": false
     },
@@ -397,19 +397,19 @@
      "volta": {
       "fonte": "google",
       "companhia": "Gol",
-      "origem": "GIG",
-      "destino": "UDI",
+      "origem": "SDU",
+      "destino": "CGH",
       "data": "2027-05-30",
-      "saida": "08:25",
-      "chegada": "11:40",
-      "conexoes": 1,
-      "preco": 705,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+      "saida": "06:00",
+      "chegada": "07:05",
+      "conexoes": 0,
+      "preco": 643,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1851,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNSQU9yBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "total": 1789,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNSQU9yBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
      "cidade_ida": "Ribeirão Preto",
-     "cidade_volta": "Uberlândia",
+     "cidade_volta": "São Paulo",
      "tarde": false,
      "mesma_cidade": false,
      "dentro_do_limite": false,
@@ -432,21 +432,21 @@
      "volta": {
       "fonte": "google",
       "companhia": "Gol",
-      "origem": "GIG",
-      "destino": "UDI",
+      "origem": "SDU",
+      "destino": "CGH",
       "data": "2027-05-30",
-      "saida": "08:25",
-      "chegada": "11:40",
-      "conexoes": 1,
-      "preco": 705,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+      "saida": "06:00",
+      "chegada": "07:05",
+      "conexoes": 0,
+      "preco": 643,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1893,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNWQ1ByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "total": 1831,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNWQ1ByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
      "cidade_ida": "Campinas",
-     "cidade_volta": "Uberlândia",
+     "cidade_volta": "São Paulo",
      "tarde": false,
-     "mesma_cidade": false,
+     "mesma_cidade": true,
      "dentro_do_limite": false,
      "alternativa": false
     },
@@ -538,88 +538,16 @@
     "paginas_reaproveitadas": [],
     "paginas_com_falha": [],
     "idas_validas": 5,
-    "idas_dia_alternativo": 171,
-    "voltas_validas": 392
+    "idas_dia_alternativo": 163,
+    "voltas_validas": 393
    },
-   "duracao_segundos": 200,
+   "duracao_segundos": 156,
    "cidades_com_ida_valida": [
     "Campinas",
     "Ribeirão Preto",
     "São Paulo"
    ],
    "alternativas": [
-    {
-     "fonte": "google",
-     "ida": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "UDI",
-      "destino": "GIG",
-      "data": "2027-05-27",
-      "saida": "07:40",
-      "chegada": "15:40",
-      "conexoes": 1,
-      "preco": 497,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
-     },
-     "volta": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "GIG",
-      "destino": "UDI",
-      "data": "2027-05-30",
-      "saida": "14:05",
-      "chegada": "23:25",
-      "conexoes": 1,
-      "preco": 839,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
-     },
-     "total": 1336,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
-     "cidade_ida": "Uberlândia",
-     "cidade_volta": "Uberlândia",
-     "tarde": true,
-     "mesma_cidade": true,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "ida_cedo": true
-    },
-    {
-     "fonte": "google",
-     "ida": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "UDI",
-      "destino": "GIG",
-      "data": "2027-05-27",
-      "saida": "07:40",
-      "chegada": "15:40",
-      "conexoes": 1,
-      "preco": 497,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
-     },
-     "volta": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "GIG",
-      "destino": "UDI",
-      "data": "2027-05-30",
-      "saida": "08:25",
-      "chegada": "11:40",
-      "conexoes": 1,
-      "preco": 705,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
-     },
-     "total": 1202,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
-     "cidade_ida": "Uberlândia",
-     "cidade_volta": "Uberlândia",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "ida_cedo": true
-    },
     {
      "fonte": "google",
      "ida": {
@@ -673,22 +601,94 @@
      "volta": {
       "fonte": "google",
       "companhia": "Gol",
-      "origem": "GIG",
-      "destino": "UDI",
+      "origem": "SDU",
+      "destino": "CGH",
       "data": "2027-05-30",
-      "saida": "08:25",
-      "chegada": "11:40",
-      "conexoes": 1,
-      "preco": 705,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+      "saida": "06:00",
+      "chegada": "07:05",
+      "conexoes": 0,
+      "preco": 643,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1464,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "total": 1402,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
      "cidade_ida": "São José do Rio Preto",
-     "cidade_volta": "Uberlândia",
+     "cidade_volta": "São Paulo",
      "tarde": false,
      "mesma_cidade": false,
      "dentro_do_limite": false,
+     "alternativa": true,
+     "ida_cedo": true
+    },
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "UDI",
+      "destino": "GIG",
+      "data": "2027-05-27",
+      "saida": "07:40",
+      "chegada": "15:40",
+      "conexoes": 1,
+      "preco": 497,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "GIG",
+      "destino": "UDI",
+      "data": "2027-05-30",
+      "saida": "14:05",
+      "chegada": "23:25",
+      "conexoes": 1,
+      "preco": 839,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "total": 1336,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "Uberlândia",
+     "cidade_volta": "Uberlândia",
+     "tarde": true,
+     "mesma_cidade": true,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "ida_cedo": true
+    },
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "UDI",
+      "destino": "GIG",
+      "data": "2027-05-27",
+      "saida": "07:40",
+      "chegada": "15:40",
+      "conexoes": 1,
+      "preco": 497,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "SDU",
+      "destino": "CGH",
+      "data": "2027-05-30",
+      "saida": "06:00",
+      "chegada": "07:05",
+      "conexoes": 0,
+      "preco": 643,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "total": 1140,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "Uberlândia",
+     "cidade_volta": "São Paulo",
+     "tarde": false,
+     "mesma_cidade": false,
+     "dentro_do_limite": true,
      "alternativa": true,
      "ida_cedo": true
     }
@@ -740,21 +740,21 @@
    "volta": {
     "fonte": "google",
     "companhia": "Gol",
-    "origem": "GIG",
-    "destino": "UDI",
+    "origem": "SDU",
+    "destino": "CGH",
     "data": "2027-05-30",
-    "saida": "08:25",
-    "chegada": "11:40",
-    "conexoes": 1,
-    "preco": 705,
-    "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+    "saida": "06:00",
+    "chegada": "07:05",
+    "conexoes": 0,
+    "preco": 643,
+    "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
    },
-   "total": 1595,
-   "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+   "total": 1533,
+   "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
    "cidade_ida": "São Paulo",
-   "cidade_volta": "Uberlândia",
+   "cidade_volta": "São Paulo",
    "tarde": false,
-   "mesma_cidade": false,
+   "mesma_cidade": true,
    "dentro_do_limite": false,
    "alternativa": false
   },
@@ -793,7 +793,7 @@
    "dentro_do_limite": false,
    "alternativa": false
   },
-  "calculado_em": "2026-12-09T19:14-03:00"
+  "calculado_em": "2026-12-09T19:56-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": {
@@ -984,14 +984,14 @@
    "encontrou_voos": false
   },
   "google": {
-   "quando": "2026-12-09T18:31-03:00",
+   "quando": "2026-12-09T19:56-03:00",
    "fontes": {
     "google": true
    },
    "encontrou_voos": true
   }
  },
- "atualizado_em": "2026-12-09T19:14-03:00",
+ "atualizado_em": "2026-12-09T19:56-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
