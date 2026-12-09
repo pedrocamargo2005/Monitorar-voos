@@ -23,12 +23,12 @@
  "fontes": {
   "google": {
    "rotulo": "Google Voos",
-   "status": "bloqueada",
-   "ultima_ok": "2026-12-09T11:17-03:00",
-   "ultima_tentativa": "2026-12-09T13:04-03:00",
+   "status": "ok",
+   "ultima_ok": "2026-12-09T14:54-03:00",
+   "ultima_tentativa": "2026-12-09T14:54-03:00",
    "primeira_tentativa": "2026-12-08T21:04-03:00",
-   "ultimo_erro": "2026-12-09T13:04-03:00 — página de verificação anti-robô ('tráfego incomum')",
-   "ultima_leitura": "2026-12-09T11:17-03:00",
+   "ultimo_erro": null,
+   "ultima_leitura": "2026-12-09T14:54-03:00",
    "melhor": {
     "fonte": "google",
     "ida": {
@@ -487,27 +487,26 @@
     }
    ],
    "alerta_sem_funcionar_enviado": false,
-   "total_ofertas_lidas": 969,
-   "total_ofertas_validas": 285,
+   "total_ofertas_lidas": 986,
+   "total_ofertas_validas": 290,
    "detalhes": {
     "paginas_lidas_agora": [
+     "ida SJP/RAO",
      "ida GRU/CGH/VCP",
      "ida UDI/UBA",
      "volta SJP/RAO",
+     "volta GRU/CGH/VCP",
      "volta UDI/UBA",
      "ida dia 27 SJP",
      "ida dia 27 UDI/UBA"
     ],
-    "paginas_reaproveitadas": [
-     "ida SJP/RAO (de 09:22)",
-     "volta GRU/CGH/VCP (de 09:22)"
-    ],
+    "paginas_reaproveitadas": [],
     "paginas_com_falha": [],
     "idas_validas": 5,
-    "idas_dia_alternativo": 169,
-    "voltas_validas": 370
+    "idas_dia_alternativo": 172,
+    "voltas_validas": 379
    },
-   "duracao_segundos": 544,
+   "duracao_segundos": 159,
    "cidades_com_ida_valida": [
     "Campinas",
     "Ribeirão Preto",
@@ -871,7 +870,7 @@
    "dentro_do_limite": false,
    "alternativa": false
   },
-  "calculado_em": "2026-12-09T13:48-03:00"
+  "calculado_em": "2026-12-09T14:54-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": {
@@ -1098,14 +1097,14 @@
    "encontrou_voos": false
   },
   "google": {
-   "quando": "2026-12-09T13:04-03:00",
+   "quando": "2026-12-09T14:54-03:00",
    "fontes": {
-    "google": false
+    "google": true
    },
-   "encontrou_voos": false
+   "encontrou_voos": true
   }
  },
- "atualizado_em": "2026-12-09T13:48-03:00",
+ "atualizado_em": "2026-12-09T14:54-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
