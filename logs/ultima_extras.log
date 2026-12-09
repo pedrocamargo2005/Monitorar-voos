@@ -1,35 +1,20 @@
-Rodada extras (agendado) em 08/12/2026 21:16 (Brasília)
+Rodada extras (agendado) em 08/12/2026 22:21 (Brasília)
 
-▶ 123milhas — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-  ✖ 123milhas: BLOQUEADA (o site recusou o acesso (HTTP 403)). Seguindo para a próxima fonte.
+▶ MaxMilhas — origens: Ribeirão Preto, São Paulo, Campinas; ida no dia alternativo: São José do Rio Preto, Uberlândia, Uberaba
+    MaxMilhas RAO ida 26/05: 1 respostas do site, ofertas por resposta: [0]
+    MaxMilhas RAO ida 26/05: 0 ofertas de ida e volta
+    MaxMilhas SAO ida 26/05: nenhuma resposta de ofertas (a página diz: 226 voos encontrados)
+    MaxMilhas SJP ida 27/05: 1 respostas do site, ofertas por resposta: [8]
+    MaxMilhas SJP ida 27/05: 6 ofertas de ida e volta
+    MaxMilhas UDI ida 27/05: nenhuma resposta de ofertas (a página diz: 166 voos encontrados)
+    MaxMilhas UBA ida 27/05: 2 respostas do site, ofertas por resposta: [0, 6]
+    MaxMilhas UBA ida 27/05: 2 ofertas de ida e volta
+    ⚠️ Alternativas com ida no dia 27: São José do Rio Preto R$ 4.002 (ida 08:10); São José do Rio Preto R$ 3.197 (ida 12:10)
+  ✔ MaxMilhas: 8 ofertas lidas, 0 dentro das regras; melhor — (com volta à tarde: —)
 
-▶ Kayak — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-  ✖ Kayak: BLOQUEADA (página de verificação anti-robô ('please verify')). Seguindo para a próxima fonte.
-
-▶ Skyscanner — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-  ✖ Skyscanner: BLOQUEADA (página com CAPTCHA). Seguindo para a próxima fonte.
-
-▶ Decolar — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-  ✖ Decolar: BLOQUEADA (o site recusou o acesso (HTTP 403)). Seguindo para a próxima fonte.
-
-▶ MaxMilhas — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-    MaxMilhas SJP: 2 respostas do site, ofertas por resposta: [12, 51]
-    MaxMilhas SJP: 84 ofertas de ida e volta
-    MaxMilhas RAO: 1 respostas do site, ofertas por resposta: [0]
-    MaxMilhas RAO: 0 ofertas de ida e volta
-    MaxMilhas SAO: 4 respostas do site, ofertas por resposta: [54, 68, 94, 34]
-    MaxMilhas SAO: 2274 ofertas de ida e volta
-    MaxMilhas UDI: 1 respostas do site, ofertas por resposta: [6]
-    MaxMilhas UDI: 8 ofertas de ida e volta
-    MaxMilhas UBA: 1 respostas do site, ofertas por resposta: [0]
-    MaxMilhas UBA: 0 ofertas de ida e volta
-  ✔ MaxMilhas: 2366 ofertas lidas, 79 dentro das regras; melhor R$ 1.424 (com volta à tarde: R$ 1.712)
-
-Resumo: 123milhas=bloqueada; Kayak=bloqueada; Skyscanner=bloqueada; Decolar=bloqueada; MaxMilhas=ok
+Resumo: MaxMilhas=ok
 Melhor agora:
-💰 **R$ 1.712** ida + volta — MaxMilhas
-Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto)
-Volta 30/05: Gol GIG→GRU 15:25→16:35 (direto)
-(preço no PIX; sem PIX R$ 1.979)
-⚠️ Empresa em recuperação judicial: confira a emissão da passagem.
-<https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC>
+💰 **R$ 1.719** ida + volta — Google Voos  ⚠️ ida por São Paulo, volta para Uberlândia
+Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto) · R$ 880
+Volta 30/05: Gol GIG→UDI 14:05→23:25 (1 conexão) · R$ 839
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
