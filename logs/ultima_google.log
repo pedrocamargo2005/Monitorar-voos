@@ -1,26 +1,38 @@
-Rodada google (agendado) em 09/12/2026 01:10 (Brasília)
+Rodada google (agendado) em 09/12/2026 03:28 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-    ida SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 1)
+    ida SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de São José do Rio Preto e mais 1 a Rio de Janeiro e mais 1 '
     ida SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de São José do Rio Preto e mais 1 a Rio de Janeiro e mais 1 '
     ida GRU/CGH/VCP: 295 voos
-    ida UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
-    ida UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
-    volta SJP/RAO: 237 voos
-    volta GRU/CGH/VCP: 292 voos
-    volta UDI/UBA: 201 voos
-    Nova passada nas 2 páginas que falharam, depois de 45 s
+    ida UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 1)
+    ida UDI/UBA: 234 voos
+    volta SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 1)
+    volta SJP/RAO: 244 voos
+    volta GRU/CGH/VCP: 294 voos
+    volta UDI/UBA: 209 voos
+    Nova passada nas 1 páginas que falharam, depois de 45 s
     ida SJP/RAO: 245 voos
-    ida UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
-    ida UDI/UBA: usando a leitura das 23:34
     Sem voo na noite do dia 26: São José do Rio Preto, Uberlândia, Uberaba. Pesquisando a ida no dia 27.
     ida dia 27 SJP: 147 voos
-    ida dia 27 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
-    ida dia 27 UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 2)
-    ida dia 27 UDI/UBA: usando a leitura das 23:34
-    Resumo Google: 6 páginas lidas agora, 2 reaproveitadas, 0 sem leitura
+    ida dia 27 UDI/UBA: 218 voos
     ⚠️ Alternativas com ida no dia 27: São José do Rio Preto R$ 1.598 (ida 08:10); São José do Rio Preto R$ 1.345 (ida 08:10); Uberlândia R$ 1.336 (ida 07:40); Uberlândia R$ 1.083 (ida 07:40)
-  ✔ Google Voos: 986 ofertas lidas, 290 dentro das regras; melhor R$ 1.476 (com volta à tarde: R$ 1.729)
+  ✔ Google Voos: 969 ofertas lidas, 285 dentro das regras; melhor R$ 1.476 (com volta à tarde: R$ 1.729)
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+⚠️ **ACHEI PASSAGEM ATÉ R$ 1.400, mas com a ida FORA do horário pedido** (ida no dia 27/05, sem voo na noite do dia 26/05)
+
+💰 **R$ 1.301** ida + volta — Google Voos  ⚠️ ida no dia 27/05 (fora do horário pedido); volta FORA da tarde
+Ida 27/05: Gol UDI→SDU 07:40→14:15 (1 conexão) · R$ 715
+Volta 30/05: Gol GIG→UDI 08:25→11:40 (1 conexão) · R$ 586
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+**Preço em cada site:**
+• MaxMilhas: R$ 1.712 — lido 08/12 23:38
+
+Vou pesquisar agora na MaxMilhas para comparar e te mando o resultado.
+
+Preço por 1 adulto. Confira no site antes de comprar.
+------------------------
 
 Resumo: Google Voos=ok
 Melhor agora:
