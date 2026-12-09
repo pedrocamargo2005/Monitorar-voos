@@ -375,10 +375,10 @@ def main():
                       f"{CFG['data_volta'][8:10]}/{CFG['data_volta'][5:7]})"]
         partes += [descrever_oferta(o) for o in novos[:3]]
         fontes_novos = {o["fonte"] for o in novos[:3]}
-        partes.append("**Preço nas outras fontes:**\n" +
+        partes.append("**Preço em cada site:**\n" +
                       melhor_preco_por_fonte(estado, exceto=next(iter(fontes_novos)) if len(fontes_novos) == 1 else None))
         if args.modo == "google":
-            partes.append("Vou pesquisar agora nas outras fontes para comparar e te mando o resultado.")
+            partes.append("Vou pesquisar agora na MaxMilhas para comparar e te mando o resultado.")
             disparar_comparacao = True
         partes.append("Preço por 1 adulto. Confira no site antes de comprar.")
         discord.enviar("\n\n".join(partes), CFG, log)
@@ -419,7 +419,7 @@ def main():
             desde = "nunca funcionou" if not f.get("ultima_ok") else f"último sucesso em {f['ultima_ok'][8:10]}/{f['ultima_ok'][5:7]} às {f['ultima_ok'][11:16]}"
             discord.enviar(f"🛠️ **{ROTULOS[nome]} está sem funcionar há mais de {horas}h** ({desde}).\n"
                            f"Situação: {f.get('status')}. Último erro: {f.get('ultimo_erro') or '—'}\n"
-                           "As outras fontes continuam funcionando normalmente.", CFG, log)
+                           "A outra fonte continua funcionando normalmente.", CFG, log)
             f["alerta_sem_funcionar_enviado"] = True
 
     estado["atualizado_em"] = iso(momento)
