@@ -154,7 +154,7 @@ function blocoAtualizacao() {
   document.getElementById("atualizacao").innerHTML = html;
 }
 
-const STATUS = {"ok":"✅ ok", "com erro":"⚠️ com erro", "bloqueada":"⛔ bloqueada", "ainda não rodou":"⏳ ainda não rodou"};
+const STATUS = {"ok":"✅ ok", "ok (parcial)":"✅ ok (parcial)", "com erro":"⚠️ com erro", "bloqueada":"⛔ bloqueada", "ainda não rodou":"⏳ ainda não rodou"};
 function tabelaFontes() {
   const linhas = ORDEM.filter(f => EST.fontes[f]).map(f => {
     const x = EST.fontes[f]; const m = x.melhor_tarde || x.melhor;

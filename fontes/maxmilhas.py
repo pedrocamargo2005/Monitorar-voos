@@ -8,7 +8,7 @@ organizadas por trecho (ida = bound 0, volta = bound 1) e com o preço total.
 Preço: usamos o total que o site mostra (com desconto no PIX) e anotamos
 também o valor sem o desconto.
 """
-import json
+import re
 import time
 
 from . import base
@@ -42,6 +42,7 @@ def _ler_ofertas(dados, cfg, link):
     for o in dados.get("offers") or []:
         bounds = sorted(o.get("bounds") or [], key=lambda b: b.get("number", 0))
         if len(bounds) != 2:
+            _ler_ofertas.descartadas = getattr(_ler_ofertas, "descartadas", 0) + 1
             continue
         precos = (o.get("priceDetails") or {}).get("totalPrices") or {}
         total = precos.get("total")
@@ -87,22 +88,26 @@ def pesquisar(ctx, cfg, origens, log, prazo):
             page.goto(link, wait_until="domcontentloaded", timeout=60000)
             time.sleep(6)
             base.checar_bloqueio(page)
-            # espera as ofertas pararem de chegar (até ~45 s)
-            ultimo, parado = -1, 0
-            for _ in range(15):
+            # espera as ofertas pararem de chegar: até ~90 s, termina quando passa
+            # 15 s sem chegar resposta nova depois de já ter ofertas
+            inicio, ultima_qtd, ultima_mudanca = time.time(), 0, time.time()
+            while time.time() - inicio < 90:
                 time.sleep(3)
-                if len(respostas) == ultimo and respostas:
-                    parado += 1
-                    if parado >= 3:
-                        break
-                else:
-                    parado = 0
-                ultimo = len(respostas)
+                if len(respostas) != ultima_qtd:
+                    ultima_qtd, ultima_mudanca = len(respostas), time.time()
+                com_ofertas = any((d.get("offers") or []) for d in respostas)
+                if com_ofertas and time.time() - ultima_mudanca > 15:
+                    break
             if not respostas:
                 base.checar_bloqueio(page)
                 base.salvar_print(page, f"maxmilhas_{cod}")
-                log(f"    MaxMilhas {cod}: nenhuma oferta recebida")
+                txt = page.evaluate("document.body ? document.body.innerText : ''")
+                m = re.search(r"(\d+) voos? encontrados?", txt)
+                log(f"    MaxMilhas {cod}: nenhuma resposta de ofertas"
+                    + (f" (a página diz: {m.group(0)})" if m else ""))
                 continue
+            diag = [len(d.get("offers") or []) for d in respostas]
+            log(f"    MaxMilhas {cod}: {len(respostas)} respostas do site, ofertas por resposta: {diag[:12]}")
             achadas = []
             for dados in respostas:
                 achadas += _ler_ofertas(dados, cfg, link)

@@ -32,6 +32,7 @@ RAIZ = Path(__file__).resolve().parent
 CFG = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
 ESTADO_ARQ = RAIZ / "estado.json"
 HIST_ARQ = RAIZ / "historico.json"
+CACHE_ARQ = RAIZ / "cache_google.json"
 LOG_DIR = RAIZ / "logs"
 FUSO = ZoneInfo("America/Sao_Paulo")
 
@@ -201,7 +202,9 @@ def rodar_fonte(nome, nav, estado, origens, prazo, momento):
     try:
         mod = importlib.import_module(MODULOS[nome])
         if nome == "google":
-            brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log)
+            cache = ler_json(CACHE_ARQ, {})
+            brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, cache)
+            salvar_json(CACHE_ARQ, cache, compacto=True)
         else:
             brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, prazo)
         ofertas = []
@@ -211,8 +214,9 @@ def rodar_fonte(nome, nav, estado, origens, prazo, momento):
                 ofertas.append(c)
         ofertas = regras.ordenar(ofertas)
         tarde = [o for o in ofertas if o["tarde"]]
+        parcial = bool(detalhes.get("paginas_com_falha"))
         f.update({
-            "status": "ok", "ultima_ok": iso(momento), "ultima_leitura": iso(momento),
+            "status": "ok (parcial)" if parcial else "ok", "ultima_ok": iso(momento), "ultima_leitura": iso(momento),
             "ultimo_erro": None, "alerta_sem_funcionar_enviado": False,
             "ofertas": guardar_ofertas(ofertas),
             "melhor": ofertas[0] if ofertas else None,
@@ -353,7 +357,7 @@ def main():
     horas = CFG["horas_sem_funcionar_para_avisar"]
     for nome in ["google"] + CFG["fontes_extras"]:
         f = estado["fontes"].get(nome) or {}
-        if f.get("status") in ("ok", "ainda não rodou") or f.get("alerta_sem_funcionar_enviado"):
+        if f.get("status") in ("ok", "ok (parcial)", "ainda não rodou") or f.get("alerta_sem_funcionar_enviado"):
             continue
         ref = f.get("ultima_ok") or f.get("primeira_tentativa")
         if ref and momento - datetime.fromisoformat(ref) >= timedelta(hours=horas):
