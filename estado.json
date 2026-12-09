@@ -697,19 +697,19 @@
   "maxmilhas": {
    "rotulo": "MaxMilhas",
    "status": "ok",
-   "ultima_ok": "2026-12-09T13:48-03:00",
-   "ultima_tentativa": "2026-12-09T13:48-03:00",
+   "ultima_ok": "2026-12-09T19:14-03:00",
+   "ultima_tentativa": "2026-12-09T19:14-03:00",
    "primeira_tentativa": "2026-12-08T20:57-03:00",
    "ultimo_erro": null,
-   "ultima_leitura": "2026-12-09T13:48-03:00",
+   "ultima_leitura": "2026-12-09T19:14-03:00",
    "melhor": null,
    "melhor_tarde": null,
    "ofertas": [],
    "alerta_sem_funcionar_enviado": false,
-   "total_ofertas_lidas": 226,
+   "total_ofertas_lidas": 70,
    "total_ofertas_validas": 0,
    "detalhes": {
-    "buscas_lidas": 3,
+    "buscas_lidas": 2,
     "buscas": [
      "RAO 2027-05-26",
      "SAO 2027-05-26",
@@ -718,120 +718,8 @@
      "UBA 2027-05-27"
     ]
    },
-   "duracao_segundos": 300,
-   "alternativas": [
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "UBA",
-      "destino": "SDU",
-      "data": "2027-05-27",
-      "saida": "11:00",
-      "chegada": "16:30",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "SDU",
-      "destino": "UBA",
-      "data": "2027-05-30",
-      "saida": "06:20",
-      "chegada": "10:30",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "total": 2812,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-27/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.955",
-     "cidade_ida": "Uberaba",
-     "cidade_volta": "Uberaba",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "UDI",
-      "destino": "SDU",
-      "data": "2027-05-27",
-      "saida": "05:20",
-      "chegada": "12:55",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "SDU",
-      "destino": "UDI",
-      "data": "2027-05-30",
-      "saida": "13:45",
-      "chegada": "19:25",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "total": 2800,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-27/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.943",
-     "cidade_ida": "Uberlândia",
-     "cidade_volta": "Uberlândia",
-     "tarde": true,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": true,
-     "ida_cedo": true
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "UDI",
-      "destino": "SDU",
-      "data": "2027-05-27",
-      "saida": "10:55",
-      "chegada": "16:30",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "SDU",
-      "destino": "UDI",
-      "data": "2027-05-30",
-      "saida": "06:10",
-      "chegada": "10:45",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "total": 2538,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-27/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.666",
-     "cidade_ida": "Uberlândia",
-     "cidade_volta": "Uberlândia",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": true,
-     "ida_cedo": false
-    }
-   ]
+   "duracao_segundos": 443,
+   "alternativas": []
   }
  },
  "melhor_atual": {
@@ -905,7 +793,7 @@
    "dentro_do_limite": false,
    "alternativa": false
   },
-  "calculado_em": "2026-12-09T18:31-03:00"
+  "calculado_em": "2026-12-09T19:14-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": {
@@ -1085,47 +973,11 @@
    "alternativa": true,
    "ida_cedo": true
   },
-  "Uberaba": {
-   "fonte": "maxmilhas",
-   "ida": {
-    "fonte": "maxmilhas",
-    "companhia": "Azul",
-    "origem": "UBA",
-    "destino": "SDU",
-    "data": "2027-05-27",
-    "saida": "11:00",
-    "chegada": "16:30",
-    "conexoes": 1,
-    "preco": null,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-   },
-   "volta": {
-    "fonte": "maxmilhas",
-    "companhia": "Azul",
-    "origem": "SDU",
-    "destino": "UBA",
-    "data": "2027-05-30",
-    "saida": "06:20",
-    "chegada": "10:30",
-    "conexoes": 1,
-    "preco": null,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-   },
-   "total": 2812,
-   "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-27/2027-05-30/1/0/0/EC",
-   "obs": "preço no PIX; sem PIX R$ 2.955",
-   "cidade_ida": "Uberaba",
-   "cidade_volta": "Uberaba",
-   "tarde": false,
-   "mesma_cidade": true,
-   "dentro_do_limite": false,
-   "alternativa": true,
-   "ida_cedo": false
-  }
+  "Uberaba": null
  },
  "ultima_busca": {
   "extras": {
-   "quando": "2026-12-09T13:48-03:00",
+   "quando": "2026-12-09T19:14-03:00",
    "fontes": {
     "maxmilhas": true
    },
@@ -1139,7 +991,7 @@
    "encontrou_voos": true
   }
  },
- "atualizado_em": "2026-12-09T18:31-03:00",
+ "atualizado_em": "2026-12-09T19:14-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
