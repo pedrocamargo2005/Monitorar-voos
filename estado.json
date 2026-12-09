@@ -1,20 +1,39 @@
 {
  "versao": 2,
  "avisados": {},
- "ultimo_resumo": "",
+ "ultimo_resumo": "2026-12-08",
  "fontes": {
   "google": {
    "rotulo": "Google Voos",
-   "status": "ainda não rodou",
-   "ultima_ok": null,
-   "ultima_tentativa": null,
-   "primeira_tentativa": null,
+   "status": "ok (parcial)",
+   "ultima_ok": "2026-12-08T21:04-03:00",
+   "ultima_tentativa": "2026-12-08T21:04-03:00",
+   "primeira_tentativa": "2026-12-08T21:04-03:00",
    "ultimo_erro": null,
-   "ultima_leitura": null,
+   "ultima_leitura": "2026-12-08T21:04-03:00",
    "melhor": null,
    "melhor_tarde": null,
    "ofertas": [],
-   "alerta_sem_funcionar_enviado": false
+   "alerta_sem_funcionar_enviado": false,
+   "total_ofertas_lidas": 0,
+   "total_ofertas_validas": 0,
+   "detalhes": {
+    "paginas_lidas_agora": [
+     "ida GRU/CGH/VCP",
+     "ida UDI/UBA",
+     "volta SJP/RAO",
+     "volta GRU/CGH/VCP",
+     "volta UDI/UBA"
+    ],
+    "paginas_reaproveitadas": [],
+    "paginas_com_falha": [
+     "ida SJP/RAO"
+    ],
+    "idas_validas": 0,
+    "voltas_validas": 308
+   },
+   "duracao_segundos": 146,
+   "cidades_com_ida_valida": []
   },
   "123milhas": {
    "rotulo": "123milhas",
@@ -98,7 +117,7 @@
  "melhor_atual": {
   "geral": null,
   "volta_tarde": null,
-  "calculado_em": "2026-12-08T20:57-03:00"
+  "calculado_em": "2026-12-08T21:04-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": null,
@@ -119,9 +138,16 @@
     "maxmilhas": true
    },
    "encontrou_voos": false
+  },
+  "google": {
+   "quando": "2026-12-08T21:04-03:00",
+   "fontes": {
+    "google": true
+   },
+   "encontrou_voos": false
   }
  },
- "atualizado_em": "2026-12-08T20:57-03:00",
+ "atualizado_em": "2026-12-08T21:04-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
