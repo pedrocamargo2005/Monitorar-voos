@@ -1,50 +1,54 @@
-Rodada google (agendado) em 08/12/2026 22:14 (Brasília)
+Rodada google (agendado) em 08/12/2026 22:29 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-    ida SJP/RAO: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida SJP/RAO: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida GRU/CGH/VCP: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida GRU/CGH/VCP: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida UDI/UBA: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida UDI/UBA: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
-    volta SJP/RAO: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    volta SJP/RAO: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
-    volta GRU/CGH/VCP: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    volta GRU/CGH/VCP: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
-    volta UDI/UBA: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    volta UDI/UBA: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
-    Nova passada nas 6 páginas que falharam, depois de 45 s
-    ida SJP/RAO: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida GRU/CGH/VCP: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida UDI/UBA: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    volta SJP/RAO: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    volta GRU/CGH/VCP: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    volta UDI/UBA: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida SJP/RAO: usando a leitura das 21:45
-    ida GRU/CGH/VCP: usando a leitura das 21:45
+    ida SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de São José do Rio Preto e mais 1 a Rio de Janeiro e mais 1 '
+    ida SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 2)
+    ida GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de São Paulo e mais 2 a Rio de Janeiro e mais 1 | Google Voo'
+    ida GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de São Paulo e mais 2 a Rio de Janeiro e mais 1 | Google Voo'
+    ida UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
+    ida UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 2)
+    volta SJP/RAO: 240 voos
+    volta GRU/CGH/VCP: o Google respondeu 'Algo deu errado' (tentativa 1)
+    volta GRU/CGH/VCP: 292 voos
+    volta UDI/UBA: 204 voos
+    Nova passada nas 3 páginas que falharam, depois de 45 s
+    ida SJP/RAO: 247 voos
+    ida GRU/CGH/VCP: 295 voos
+    ida UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
     ida UDI/UBA: usando a leitura das 21:45
-    volta SJP/RAO: usando a leitura das 21:45
-    volta GRU/CGH/VCP: usando a leitura das 21:45
-    volta UDI/UBA: usando a leitura das 21:45
     Sem voo na noite do dia 26: São José do Rio Preto, Uberlândia, Uberaba. Pesquisando a ida no dia 27.
-    ida dia 27 SJP: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida dia 27 SJP: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida dia 27 UDI/UBA: erro na tentativa 1: Locator.count: Execution context was destroyed, most likely because of a navigation
-    ida dia 27 UDI/UBA: erro na tentativa 2: Locator.count: Execution context was destroyed, most likely because of a navigation
-  ✖ Google Voos: ERRO — o Google não deixou ler nenhuma página nesta rodada (2 falharam, 6 reaproveitadas)
-    Traceback (most recent call last):
-      File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 245, in rodar_fonte
-        brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, cache)
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/home/runner/work/Monitorar-voos/Monitorar-voos/fontes/google_voos.py", line 220, in pesquisar
-        raise RuntimeError("o Google não deixou ler nenhuma página nesta rodada "
-    RuntimeError: o Google não deixou ler nenhuma página nesta rodada (2 falharam, 6 reaproveitadas)
-    
+    ida dia 27 SJP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA1L, título 'de São José do Rio Preto a Rio de Janeiro e mais 1 | Google '
+    ida dia 27 SJP: 124 voos
+    ida dia 27 UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 1)
+    ida dia 27 UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 2)
+    Resumo Google: 6 páginas lidas agora, 1 reaproveitadas, 1 sem leitura
+    ⚠️ Alternativas com ida no dia 27: São José do Rio Preto R$ 1.598 (ida 08:10); São José do Rio Preto R$ 1.345 (ida 08:10)
+  ✔ Google Voos: 638 ofertas lidas, 290 dentro das regras; melhor R$ 1.466 (com volta à tarde: R$ 1.719)
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+⚠️ **ACHEI PASSAGEM ATÉ R$ 1.400, mas com a ida FORA do horário pedido** (ida no dia 27/05, sem voo na noite do dia 26/05)
 
-Resumo: Google Voos=com erro
+💰 **R$ 1.345** ida + volta — Google Voos  ⚠️ ida no dia 27/05 (fora do horário pedido); volta FORA da tarde; ida por São José do Rio Preto, volta para Uberlândia
+Ida 27/05: Gol SJP→GIG 08:10→15:40 (1 conexão) · R$ 759
+Volta 30/05: Gol GIG→UDI 08:25→11:40 (1 conexão) · R$ 586
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+💰 **R$ 1.350** ida + volta — Google Voos  ⚠️ ida no dia 27/05 (fora do horário pedido); volta FORA da tarde; ida por São José do Rio Preto, volta para São Paulo
+Ida 27/05: Gol SJP→GIG 08:10→15:40 (1 conexão) · R$ 759
+Volta 30/05: Gol SDU→CGH 06:00→07:05 (direto) · R$ 591
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+**Preço nas outras fontes:**
+• MaxMilhas: sem preço válido (ok)
+
+Vou pesquisar agora nas outras fontes para comparar e te mando o resultado.
+
+Preço por 1 adulto. Confira no site antes de comprar.
+------------------------
+
+Resumo: Google Voos=ok
 Melhor agora:
-💰 **R$ 1.712** ida + volta — MaxMilhas
-Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto)
-Volta 30/05: Gol GIG→GRU 15:25→16:35 (direto)
-(preço no PIX; sem PIX R$ 1.979)
-<https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC>
+💰 **R$ 1.719** ida + volta — Google Voos  ⚠️ ida por São Paulo, volta para Uberlândia
+Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto) · R$ 880
+Volta 30/05: Gol GIG→UDI 14:05→23:25 (1 conexão) · R$ 839
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>

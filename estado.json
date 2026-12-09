@@ -1,16 +1,19 @@
 {
  "versao": 2,
- "avisados": {},
+ "avisados": {
+  "google|2027-05-27 Gol SJP-GIG 08:10|Gol GIG-UDI 08:25": 1345,
+  "google|2027-05-27 Gol SJP-GIG 08:10|Gol SDU-CGH 06:00": 1350
+ },
  "ultimo_resumo": "2026-12-08",
  "fontes": {
   "google": {
    "rotulo": "Google Voos",
-   "status": "com erro",
-   "ultima_ok": "2026-12-08T21:45-03:00",
-   "ultima_tentativa": "2026-12-08T22:14-03:00",
+   "status": "ok (parcial)",
+   "ultima_ok": "2026-12-08T22:29-03:00",
+   "ultima_tentativa": "2026-12-08T22:29-03:00",
    "primeira_tentativa": "2026-12-08T21:04-03:00",
-   "ultimo_erro": "2026-12-08T22:14-03:00 — o Google não deixou ler nenhuma página nesta rodada (2 falharam, 6 reaproveitadas)",
-   "ultima_leitura": "2026-12-08T21:45-03:00",
+   "ultimo_erro": null,
+   "ultima_leitura": "2026-12-08T22:29-03:00",
    "melhor": {
     "fonte": "google",
     "ida": {
@@ -43,7 +46,8 @@
     "cidade_volta": "Uberlândia",
     "tarde": false,
     "mesma_cidade": false,
-    "dentro_do_limite": false
+    "dentro_do_limite": false,
+    "alternativa": false
    },
    "melhor_tarde": {
     "fonte": "google",
@@ -77,7 +81,8 @@
     "cidade_volta": "Uberlândia",
     "tarde": true,
     "mesma_cidade": false,
-    "dentro_do_limite": false
+    "dentro_do_limite": false,
+    "alternativa": false
    },
    "ofertas": [
     {
@@ -112,7 +117,8 @@
      "cidade_volta": "Uberlândia",
      "tarde": false,
      "mesma_cidade": false,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -146,7 +152,8 @@
      "cidade_volta": "São Paulo",
      "tarde": false,
      "mesma_cidade": true,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -180,7 +187,8 @@
      "cidade_volta": "Uberlândia",
      "tarde": false,
      "mesma_cidade": false,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -214,7 +222,8 @@
      "cidade_volta": "São Paulo",
      "tarde": false,
      "mesma_cidade": true,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -248,7 +257,8 @@
      "cidade_volta": "São José do Rio Preto",
      "tarde": false,
      "mesma_cidade": false,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -282,7 +292,8 @@
      "cidade_volta": "Uberlândia",
      "tarde": true,
      "mesma_cidade": false,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -316,7 +327,8 @@
      "cidade_volta": "Uberlândia",
      "tarde": true,
      "mesma_cidade": false,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -350,7 +362,8 @@
      "cidade_volta": "Uberlândia",
      "tarde": false,
      "mesma_cidade": false,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -384,7 +397,8 @@
      "cidade_volta": "Uberlândia",
      "tarde": false,
      "mesma_cidade": false,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -418,7 +432,8 @@
      "cidade_volta": "Uberlândia",
      "tarde": true,
      "mesma_cidade": false,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     },
     {
      "fonte": "google",
@@ -452,31 +467,111 @@
      "cidade_volta": "Uberlândia",
      "tarde": true,
      "mesma_cidade": false,
-     "dentro_do_limite": false
+     "dentro_do_limite": false,
+     "alternativa": false
     }
    ],
    "alerta_sem_funcionar_enviado": false,
-   "total_ofertas_lidas": 290,
+   "total_ofertas_lidas": 638,
    "total_ofertas_validas": 290,
    "detalhes": {
     "paginas_lidas_agora": [
      "ida SJP/RAO",
      "ida GRU/CGH/VCP",
-     "ida UDI/UBA",
      "volta SJP/RAO",
      "volta GRU/CGH/VCP",
-     "volta UDI/UBA"
+     "volta UDI/UBA",
+     "ida dia 27 SJP"
     ],
-    "paginas_reaproveitadas": [],
-    "paginas_com_falha": [],
+    "paginas_reaproveitadas": [
+     "ida UDI/UBA (de 21:45)"
+    ],
+    "paginas_com_falha": [
+     "ida dia 27 UDI/UBA"
+    ],
     "idas_validas": 5,
-    "voltas_validas": 392
+    "idas_dia_alternativo": 89,
+    "voltas_validas": 395
    },
-   "duracao_segundos": 97,
+   "duracao_segundos": 465,
    "cidades_com_ida_valida": [
     "Campinas",
     "Ribeirão Preto",
     "São Paulo"
+   ],
+   "alternativas": [
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "SJP",
+      "destino": "GIG",
+      "data": "2027-05-27",
+      "saida": "08:10",
+      "chegada": "15:40",
+      "conexoes": 1,
+      "preco": 759,
+      "link": "https://www.google.com/travel/flights/search?tfs=GicSCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "GIG",
+      "destino": "UDI",
+      "data": "2027-05-30",
+      "saida": "14:05",
+      "chegada": "23:25",
+      "conexoes": 1,
+      "preco": 839,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "total": 1598,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "São José do Rio Preto",
+     "cidade_volta": "Uberlândia",
+     "tarde": true,
+     "mesma_cidade": false,
+     "dentro_do_limite": false,
+     "alternativa": true,
+     "ida_cedo": true
+    },
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "SJP",
+      "destino": "GIG",
+      "data": "2027-05-27",
+      "saida": "08:10",
+      "chegada": "15:40",
+      "conexoes": 1,
+      "preco": 759,
+      "link": "https://www.google.com/travel/flights/search?tfs=GicSCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "GIG",
+      "destino": "UDI",
+      "data": "2027-05-30",
+      "saida": "08:25",
+      "chegada": "11:40",
+      "conexoes": 1,
+      "preco": 586,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "total": 1345,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "São José do Rio Preto",
+     "cidade_volta": "Uberlândia",
+     "tarde": false,
+     "mesma_cidade": false,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "ida_cedo": true
+    }
    ]
   },
   "maxmilhas": {
@@ -615,7 +710,8 @@
    "cidade_volta": "Uberlândia",
    "tarde": false,
    "mesma_cidade": false,
-   "dentro_do_limite": false
+   "dentro_do_limite": false,
+   "alternativa": false
   },
   "volta_tarde": {
    "fonte": "google",
@@ -649,44 +745,44 @@
    "cidade_volta": "Uberlândia",
    "tarde": true,
    "mesma_cidade": false,
-   "dentro_do_limite": false
+   "dentro_do_limite": false,
+   "alternativa": false
   },
-  "calculado_em": "2026-12-08T22:21-03:00"
+  "calculado_em": "2026-12-08T22:29-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": {
-   "fonte": "maxmilhas",
+   "fonte": "google",
    "ida": {
-    "fonte": "maxmilhas",
+    "fonte": "google",
     "companhia": "Gol",
     "origem": "SJP",
-    "destino": "SDU",
+    "destino": "GIG",
     "data": "2027-05-27",
     "saida": "08:10",
-    "chegada": "11:50",
+    "chegada": "15:40",
     "conexoes": 1,
-    "preco": null,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC"
+    "preco": 759,
+    "link": "https://www.google.com/travel/flights/search?tfs=GicSCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
    },
    "volta": {
-    "fonte": "maxmilhas",
+    "fonte": "google",
     "companhia": "Gol",
-    "origem": "SDU",
-    "destino": "SJP",
+    "origem": "GIG",
+    "destino": "UDI",
     "data": "2027-05-30",
-    "saida": "07:55",
-    "chegada": "11:05",
+    "saida": "14:05",
+    "chegada": "23:25",
     "conexoes": 1,
-    "preco": null,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC"
+    "preco": 839,
+    "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
    },
-   "total": 4002,
-   "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC",
-   "obs": "preço no PIX; sem PIX R$ 4.637",
+   "total": 1598,
+   "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNTSlByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
    "cidade_ida": "São José do Rio Preto",
-   "cidade_volta": "São José do Rio Preto",
-   "tarde": false,
-   "mesma_cidade": true,
+   "cidade_volta": "Uberlândia",
+   "tarde": true,
+   "mesma_cidade": false,
    "dentro_do_limite": false,
    "alternativa": true,
    "ida_cedo": true
@@ -723,7 +819,8 @@
    "cidade_volta": "Uberlândia",
    "tarde": true,
    "mesma_cidade": false,
-   "dentro_do_limite": false
+   "dentro_do_limite": false,
+   "alternativa": false
   },
   "São Paulo": {
    "fonte": "google",
@@ -757,7 +854,8 @@
    "cidade_volta": "Uberlândia",
    "tarde": true,
    "mesma_cidade": false,
-   "dentro_do_limite": false
+   "dentro_do_limite": false,
+   "alternativa": false
   },
   "Campinas": {
    "fonte": "google",
@@ -791,7 +889,8 @@
    "cidade_volta": "Uberlândia",
    "tarde": true,
    "mesma_cidade": false,
-   "dentro_do_limite": false
+   "dentro_do_limite": false,
+   "alternativa": false
   },
   "Uberlândia": null,
   "Uberaba": null
@@ -805,14 +904,14 @@
    "encontrou_voos": false
   },
   "google": {
-   "quando": "2026-12-08T22:14-03:00",
+   "quando": "2026-12-08T22:29-03:00",
    "fontes": {
-    "google": false
+    "google": true
    },
-   "encontrou_voos": false
+   "encontrou_voos": true
   }
  },
- "atualizado_em": "2026-12-08T22:21-03:00",
+ "atualizado_em": "2026-12-08T22:29-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
