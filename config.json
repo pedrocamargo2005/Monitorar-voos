@@ -6,6 +6,7 @@
   "preco_maximo_total": 1400,
   "max_conexoes": 1,
   "ida_chegada_max_madrugada": "02:00",
+  "ida_alternativa": {"data": "2027-05-27", "ate": "09:00"},
   "volta_tarde_inicio": "12:00",
   "volta_tarde_fim": "18:00",
   "aceitar_volta_fora_da_tarde": true,

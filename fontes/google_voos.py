@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 from . import base
 from .google_tfs import url as url_tfs
-from regras import mapa_aeroportos, ida_valida, volta_valida
+from regras import mapa_aeroportos, ida_valida, volta_valida, ida_alternativa_valida, ida_cedo
 
 NOME = "google"
 ROTULO = "Google Voos"
@@ -50,8 +50,8 @@ async () => {
 
 def link_oferta(ida, volta, cfg):
     """Abre no Google a busca de ida e volta exatamente com os aeroportos da oferta."""
-    return url_tfs([(cfg["data_ida"], [ida["origem"]], [ida["destino"]]),
-                    (cfg["data_volta"], [volta["origem"]], [volta["destino"]])], ida_e_volta=True)
+    return url_tfs([(ida.get("data") or cfg["data_ida"], [ida["origem"]], [ida["destino"]]),
+                    (volta.get("data") or cfg["data_volta"], [volta["origem"]], [volta["destino"]])], ida_e_volta=True)
 
 
 def _conexoes(txt):
@@ -113,10 +113,60 @@ def _ler_pagina(page, url, data, rotulo, log, tentativas=2):
     return None  # None = falhou; [] = página sem voos
 
 
+def _ler_lote(page, paginas, cache, pausa, validade, agora, log, segunda_passada=True):
+    """
+    Lê uma lista de páginas (chave, rótulo, data, de, para). Faz uma 2ª passada nas que
+    falharam e, se ainda assim falhar, usa a última leitura boa guardada em `cache`.
+    Devolve ({chave: voos}, frescas, reaproveitadas, falhas).
+    """
+    inicio = time.time()
+    lidas, pendentes = {}, list(paginas)
+    for passada in (1, 2):
+        if passada == 2:
+            if not segunda_passada or not pendentes or time.time() - inicio > 6 * 60:
+                break
+            log(f"    Nova passada nas {len(pendentes)} páginas que falharam, depois de 45 s")
+            time.sleep(45)
+        falhou = []
+        for n, pag in enumerate(pendentes):
+            chave, rotulo, data, de, para = pag
+            if n or passada == 1:
+                time.sleep(pausa)
+            voos = _ler_pagina(page, url_tfs([(data, de, para)]), data, rotulo, log,
+                               tentativas=2 if passada == 1 else 1)
+            if voos is None:
+                falhou.append(pag)
+            else:
+                lidas[chave] = voos
+        pendentes = falhou
+
+    resultado, frescas, reaproveitadas, falhas = {}, [], [], []
+    for chave, rotulo, data, de, para in paginas:
+        voos = lidas.get(chave)
+        if voos is not None:
+            cache[chave] = {"quando": agora.isoformat(timespec="minutes"), "voos": voos}
+            frescas.append(rotulo)
+        else:
+            antigo = cache.get(chave)
+            if antigo and antigo.get("voos") and agora - datetime.fromisoformat(antigo["quando"]) <= validade:
+                voos = antigo["voos"]
+                reaproveitadas.append(f"{rotulo} (de {antigo['quando'][11:16]})")
+                log(f"    {rotulo}: usando a leitura das {antigo['quando'][11:16]}")
+            else:
+                falhas.append(rotulo)
+                continue
+        resultado[chave] = voos
+    return resultado, frescas, reaproveitadas, falhas
+
+
 def pesquisar(ctx, cfg, origens, log, cache):
     """
-    Devolve (ofertas, detalhes). `cache` é um dicionário guardado no estado.json com a
-    última leitura boa de cada página; ele é atualizado aqui.
+    Devolve (ofertas, detalhes). `cache` é a última leitura boa de cada página
+    (arquivo cache_google.json); ele é atualizado aqui.
+
+    1ª etapa: ida na noite do dia 26 e volta no dia 30, para todas as cidades.
+    2ª etapa: para as cidades que ficaram sem ida válida, pesquisa a ida no dia 27
+    (alternativa marcada com ⚠️), para nenhuma cidade ficar sem preço.
     """
     page = ctx.new_page()
     pausa = cfg["pausa_entre_pesquisas_segundos"]
@@ -134,61 +184,47 @@ def pesquisar(ctx, cfg, origens, log, cache):
         paginas.append((f"ida:{g}", f"ida {'/'.join(aeros)}", cfg["data_ida"], aeros, destinos))
     for g, aeros in grupos.items():
         paginas.append((f"volta:{g}", f"volta {'/'.join(aeros)}", cfg["data_volta"], destinos, aeros))
+    lidas, frescas, reaproveitadas, falhas = _ler_lote(page, paginas, cache, pausa, validade, agora, log)
 
     trechos = {"ida": [], "volta": []}
-    frescas, reaproveitadas, falhas = [], [], []
-    inicio = time.time()
-    lidas = {}
-    pendentes = list(paginas)
-    # 1ª passada em todas as páginas; 2ª passada só nas que falharam, depois de uma pausa
-    for passada in (1, 2):
-        if passada == 2:
-            if not pendentes or time.time() - inicio > 6 * 60:
-                break
-            log(f"    Nova passada nas {len(pendentes)} páginas que falharam, depois de 45 s")
-            time.sleep(45)
-        falhou = []
-        for n, pag in enumerate(pendentes):
-            chave, rotulo, data, de, para = pag
-            if n:
-                time.sleep(pausa)
-            voos = _ler_pagina(page, url_tfs([(data, de, para)]), data, rotulo, log,
-                               tentativas=2 if passada == 1 else 1)
-            if voos is None:
-                falhou.append(pag)
-            else:
-                lidas[chave] = voos
-        pendentes = falhou
-
-    for chave, rotulo, data, de, para in paginas:
-        voos = lidas.get(chave)
-        if voos is not None:
-            cache[chave] = {"quando": agora.isoformat(timespec="minutes"), "voos": voos}
-            frescas.append(rotulo)
-        else:
-            antigo = cache.get(chave)
-            if antigo and antigo.get("voos") and agora - datetime.fromisoformat(antigo["quando"]) <= validade:
-                voos = antigo["voos"]
-                reaproveitadas.append(f"{rotulo} (de {antigo['quando'][11:16]})")
-                log(f"    {rotulo}: usando a leitura das {antigo['quando'][11:16]}")
-            else:
-                falhas.append(rotulo)
-                continue
+    for chave, voos in lidas.items():
         trechos[chave.split(":")[0]] += voos
+    idas = [v for v in trechos["ida"] if ida_valida(v, mapa.get(v["origem"]), cfg)]
+    voltas = [v for v in trechos["volta"] if volta_valida(v, cfg) and v["destino"] in mapa]
+
+    # 2ª etapa: cidades sem ida válida na noite do dia 26
+    alt = cfg.get("ida_alternativa") or {}
+    idas_alt = []
+    com_ida = {mapa[v["origem"]]["nome"] for v in idas}
+    sem_ida = [o for o in origens if o["nome"] not in com_ida]
+    lidas_ida = {c.split(":")[1] for c in lidas if c.startswith("ida:")}
+    # só vale para cidades cuja página de ida foi lida (senão não dá para saber se têm voo)
+    sem_ida = [o for o in sem_ida if o.get("grupo_google", o["nome"]) in lidas_ida]
+    if alt.get("data") and sem_ida:
+        log(f"    Sem voo na noite do dia {cfg['data_ida'][8:10]}: {', '.join(o['nome'] for o in sem_ida)}. "
+            f"Pesquisando a ida no dia {alt['data'][8:10]}.")
+        por_grupo = {}
+        for o in sem_ida:
+            por_grupo.setdefault(o.get("grupo_google", o["nome"]), []).extend(o["aeroportos"])
+        pags_alt = [(f"ida_alt:{'/'.join(a)}", f"ida dia {alt['data'][8:10]} {'/'.join(a)}", alt["data"], a, destinos)
+                    for a in por_grupo.values()]
+        lidas_alt, f2, r2, x2 = _ler_lote(page, pags_alt, cache, pausa, validade, agora, log, segunda_passada=False)
+        frescas += f2
+        reaproveitadas += r2
+        falhas += x2
+        for voos in lidas_alt.values():
+            idas_alt += [v for v in voos if ida_alternativa_valida(v, mapa.get(v["origem"]), cfg)]
     page.close()
 
     if not frescas:
         raise RuntimeError("o Google não deixou ler nenhuma página nesta rodada "
                            f"({len(falhas)} falharam, {len(reaproveitadas)} reaproveitadas)")
 
-    idas = [v for v in trechos["ida"] if ida_valida(v, mapa.get(v["origem"]), cfg)]
-    voltas = [v for v in trechos["volta"] if volta_valida(v, cfg) and v["destino"] in mapa]
-
-    def top(lista, campo):
+    def top(lista, campo, n=6):
         por = {}
         for v in sorted(lista, key=lambda v: v["preco"]):
             c = mapa[v[campo]]["nome"]
-            if len(por.setdefault(c, [])) < 6:
+            if len(por.setdefault(c, [])) < n:
                 por[c].append(v)
         return [v for vs in por.values() for v in vs]
 
@@ -198,12 +234,22 @@ def pesquisar(ctx, cfg, origens, log, cache):
         res = top(lista, "destino")
         return res + [v for v in top(tarde, "destino") if v not in res]
 
+    # ida alternativa: os mais baratos entre os primeiros voos do dia; se a cidade não tiver
+    # nenhum voo cedo, os mais baratos do dia todo
+    def top_alt(lista):
+        cedo = [v for v in lista if ida_cedo(v, cfg)]
+        cidades_cedo = {mapa[v["origem"]]["nome"] for v in cedo}
+        tarde_demais = [v for v in lista if mapa[v["origem"]]["nome"] not in cidades_cedo]
+        return top(cedo, "origem") + top(tarde_demais, "origem", 3)
+
     ofertas = []
-    for i in top(idas, "origem"):
-        for v in top_volta(voltas):
+    melhores_voltas = top_volta(voltas)
+    for i in top(idas, "origem") + top_alt(idas_alt):
+        for v in melhores_voltas:
             ofertas.append(base.oferta("google", i, v, i["preco"] + v["preco"], link_oferta(i, v, cfg)))
     detalhes = {"paginas_lidas_agora": frescas, "paginas_reaproveitadas": reaproveitadas,
-                "paginas_com_falha": falhas, "idas_validas": len(idas), "voltas_validas": len(voltas)}
+                "paginas_com_falha": falhas, "idas_validas": len(idas), "idas_dia_alternativo": len(idas_alt),
+                "voltas_validas": len(voltas)}
     if falhas or reaproveitadas:
         log(f"    Resumo Google: {len(frescas)} páginas lidas agora, {len(reaproveitadas)} reaproveitadas, "
             f"{len(falhas)} sem leitura")

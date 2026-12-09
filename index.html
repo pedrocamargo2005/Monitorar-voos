@@ -114,7 +114,7 @@
   section { margin-top: 38px; }
   h2 { font-family: var(--cond); font-weight: 700; font-size: 1.75rem; line-height: 1.1; margin: 0 0 4px; color: var(--mar-escuro); }
   .explica { margin: 0 0 10px; font-size: .95rem; color: var(--tinta-2); }
-  .lista { list-style: none; margin: 0; padding: 0; background: var(--papel); border-radius: 14px; }
+  .lista { list-style: none; margin: 0; padding: 0; background: var(--papel); border-radius: 14px; overflow: hidden; }
   .lista li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 16px; border-top: 1px solid var(--ceu); }
   .lista li:first-child { border-top: 0; }
   .lista .nome { font-weight: 600; }
@@ -122,6 +122,8 @@
   .lista .valor.vazio { color: var(--linha); }
   .lista .nota { grid-column: 1 / -1; font-size: .9rem; color: var(--tinta-2); }
   .lista .nota.erro { color: var(--alto); }
+  .lista .alerta-cidade { color: var(--alto); font-weight: 500; }
+  .lista li.atencao { box-shadow: inset 4px 0 0 var(--sol); }
   .lista .vencedor .valor { color: var(--mar); }
   .lista .vencedor .nome::after { content: "mais barato"; margin-left: 8px; font-size: .8rem; font-weight: 600;
                                    padding: 2px 8px; border-radius: 999px; background: var(--ceu); color: var(--mar); }
@@ -160,7 +162,7 @@
 
   <section>
     <h2>Por cidade de partida</h2>
-    <p class="explica">Preço mais baixo saindo de cada cidade, com volta à tarde sempre que existir.</p>
+    <p class="explica">Preço mais baixo saindo de cada cidade. Se não houver voo na noite do dia 26, aparece a ida nos primeiros voos do dia 27, marcada com ⚠️.</p>
     <ul class="lista" id="cidades"></ul>
   </section>
 
@@ -177,6 +179,7 @@
   <footer>
     O robô pesquisa no Google Voos a cada 30 minutos (de hora em hora à noite) e na MaxMilhas quatro vezes por dia.
     Esta página só mostra o que ele encontrou. Preços por pessoa, ida e volta somadas; confira no site antes de comprar.
+    ⚠️ marca o que está fora do horário ou da cidade que você pediu.
   </footer>
 </main>
 
@@ -216,6 +219,7 @@ function diaPorExtenso(data) {
   return d.toLocaleDateString("pt-BR", {weekday: "long", day: "numeric", month: "long", timeZone: "America/Sao_Paulo"});
 }
 const artigo = data => [0, 6].includes(new Date(data + "T12:00:00-03:00").getDay()) ? "no" : "na";
+const diaCurto = data => "no dia " + data.slice(8, 10) + "/" + data.slice(5, 7);
 const conexoes = n => n === 0 ? "voo direto" : n === 1 ? "1 conexão" : n + " conexões";
 
 function trecho(rotulo, v, data) {
@@ -261,8 +265,8 @@ function desenharDestaque() {
     return;
   }
   const marcas = [];
-  if (!of.tarde) marcas.push(`Volta fora da tarde (sai ${esc(of.volta.saida)})`);
-  if (!of.mesma_cidade) marcas.push(`Ida por ${esc(of.cidade_ida)}, volta para ${esc(of.cidade_volta)}`);
+  if (!of.tarde) marcas.push(`⚠️ Volta fora da tarde (sai ${esc(of.volta.saida)})`);
+  if (!of.mesma_cidade) marcas.push(`⚠️ Ida por ${esc(of.cidade_ida)}, volta para ${esc(of.cidade_volta)}`);
   const u = linkSeguro(of.link);
   const diff = of.total - pub.limite;
   el.innerHTML = `
@@ -307,13 +311,13 @@ function desenharFontes() {
   document.getElementById("fontes").innerHTML = fontes.map((f, i) => {
     const x = EST.fontes[f], m = melhorDe(f);
     const ok = (x.status || "").startsWith("ok");
-    const partes = [ok || !x.ultima_tentativa ? `Lido ${quando(x.ultima_leitura)}` : `Sem leitura nova (${x.status}). Último preço lido ${quando(x.ultima_leitura)}`];
-    if (m && !m.tarde) partes.push("volta fora da tarde");
+    const partes = [!x.ultima_leitura ? "Ainda sem leitura" : ok ? `Lido ${quando(x.ultima_leitura)}` : `Sem leitura nova (${x.status}). Último preço lido ${quando(x.ultima_leitura)}`];
+    if (m && !m.tarde) partes.push("⚠️ volta fora da tarde");
     if (m && m.obs) partes.push(m.obs);
     return `<li class="${precos[i] === menor && isFinite(menor) && fontes.length > 1 ? "vencedor" : ""}">
       <span class="nome">${esc(nomeFonte(f))}</span>
       <span class="valor ${m ? "" : "vazio"}">${m ? reais(m.total) : "—"}</span>
-      <span class="nota ${ok ? "" : "erro"}">${esc(partes.join("; "))}</span></li>`;
+      <span class="nota ${ok || !x.ultima_tentativa ? "" : "erro"}">${esc(partes.join("; "))}</span></li>`;
   }).join("");
 }
 
@@ -322,12 +326,16 @@ function desenharCidades() {
   document.getElementById("cidades").innerHTML = Object.keys(mo).map(c => {
     const o = mo[c];
     if (!o) return `<li><span class="nome">${esc(c)}</span><span class="valor vazio">—</span>
-      <span class="nota">Nenhum voo no horário que você pediu</span></li>`;
-    const notas = [nomeFonte(o.fonte)];
-    if (!o.tarde) notas.push("volta fora da tarde");
-    if (!o.mesma_cidade) notas.push("volta para " + o.cidade_volta);
-    return `<li><span class="nome">${esc(c)}</span><span class="valor">${reais(o.total)}</span>
-      <span class="nota">${esc(notas.join(", "))}</span></li>`;
+      <span class="nota">Ainda sem leitura de voos para esta cidade. O robô tenta de novo na próxima rodada.</span></li>`;
+    const alertas = [];
+    if (o.alternativa) alertas.push(`ida ${diaCurto(o.ida.data)} às ${o.ida.saida}, fora do horário pedido`);
+    if (!o.tarde) alertas.push(`volta às ${o.volta.saida}, fora da tarde`);
+    if (!o.mesma_cidade) alertas.push("volta para " + o.cidade_volta);
+    const voos = `Ida ${o.ida.saida} ${o.ida.origem}–${o.ida.destino}, volta ${o.volta.saida} ${o.volta.origem}–${o.volta.destino}. ${nomeFonte(o.fonte)}`;
+    const u = linkSeguro(o.link);
+    return `<li class="${alertas.length ? "atencao" : ""}"><span class="nome">${esc(c)}</span><span class="valor">${reais(o.total)}</span>
+      ${alertas.length ? `<span class="nota alerta-cidade">⚠️ ${esc(alertas.join("; "))}</span>` : ""}
+      <span class="nota">${esc(voos)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">Ver oferta</a>` : ""}</span></li>`;
   }).join("");
 }
 

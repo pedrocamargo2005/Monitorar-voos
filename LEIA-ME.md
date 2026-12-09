@@ -18,6 +18,7 @@ Ele **nunca compra nada**: só pesquisa e avisa.
 | Saindo de São Paulo, Campinas, Uberlândia ou Uberaba | ida a partir das 22h30 |
 | Conexões | no máximo 1 |
 | Ida que chega de madrugada | aceita até 02h (depois disso é ignorada) |
+| Cidade sem voo na noite do dia 26 | o robô pesquisa a ida no dia 27, nos primeiros voos (até 09h; se não houver, o mais barato do dia), com volta no dia 30 de preferência à tarde. Aparece com ⚠️ |
 | Limite | R$ 1.400 ida + volta, por pessoa |
 | Ir por uma cidade e voltar por outra | pode, vem indicado no aviso |
 
@@ -27,6 +28,9 @@ Para mudar qualquer regra: abra o `config.json` no GitHub, clique no lápis ✏�
 Observação: no Google, as cidades são pesquisadas em 3 grupos (campo `"grupo_google"`):
 Rio Preto + Ribeirão, São Paulo + Campinas (GRU, CGH e VCP) e Uberlândia + Uberaba.
 Cada grupo é uma página só, o que reduz o número de acessos ao Google.
+
+Assim nenhuma cidade fica sem preço no site. Para mudar o dia ou o horário limite dessa
+alternativa, edite `"ida_alternativa": {"data": "2027-05-27", "ate": "09:00"}` no `config.json`.
 
 ## De onde vêm os preços (pasta `fontes/`)
 
@@ -65,7 +69,8 @@ Você recebe mensagem quando:
 1. **Achar ida + volta até o limite**: site, voos, total, link e o preço no outro site.
    Quando quem achou foi o Google, a MaxMilhas roda logo em seguida e chega uma segunda
    mensagem com a comparação. A mesma passagem não é avisada de novo, a não ser que o preço caia.
-2. **Resumo diário** por volta das 21h, com o melhor preço do momento.
+   Se a passagem barata for a alternativa (ida no dia 27), o aviso vem com ⚠️ dizendo isso.
+2. **Resumo diário** por volta das 21h, com o melhor preço do momento e o melhor de cada cidade.
 3. **Uma fonte ficar mais de 24h sem funcionar** (um aviso só por vez; se ela voltar e cair de novo, avisa de novo).
 
 

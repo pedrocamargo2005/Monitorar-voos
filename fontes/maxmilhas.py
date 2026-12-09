@@ -18,9 +18,9 @@ ROTULO = "MaxMilhas"
 COMPANHIAS = {"G3": "Gol", "LA": "LATAM", "JJ": "LATAM", "AD": "Azul"}
 
 
-def url_busca(origem, cfg):
+def url_busca(origem, cfg, data_ida=None):
     return (f"https://www.maxmilhas.com.br/busca-passagens-aereas/RT/{origem}/"
-            f"{cfg['destino']['codigo_busca']}/{cfg['data_ida']}/{cfg['data_volta']}/1/0/0/EC")
+            f"{cfg['destino']['codigo_busca']}/{data_ida or cfg['data_ida']}/{cfg['data_volta']}/1/0/0/EC")
 
 
 def _hora(dt_txt, dias=0):
@@ -37,7 +37,7 @@ def _trecho(b, data, link):
                     b.get("totalStops", 0), None, link)
 
 
-def _ler_ofertas(dados, cfg, link):
+def _ler_ofertas(dados, cfg, link, data_ida):
     saida = []
     for o in dados.get("offers") or []:
         # Cada oferta é uma tarifa com várias opções de voo: todas as opções de ida
@@ -52,7 +52,7 @@ def _ler_ofertas(dados, cfg, link):
         desconto = precos.get("totalDiscounts") or 0
         for bi in idas:
             for bv in voltas:
-                of = base.oferta(NOME, _trecho(bi, cfg["data_ida"], link),
+                of = base.oferta(NOME, _trecho(bi, data_ida, link),
                                  _trecho(bv, cfg["data_volta"], link), total, link)
                 if desconto:
                     of["obs"] = f"preço no PIX; sem PIX R$ {int(round(total + desconto)):,}".replace(",", ".")
@@ -60,22 +60,36 @@ def _ler_ofertas(dados, cfg, link):
     return saida
 
 
-def pesquisar(ctx, cfg, origens, log, prazo):
+def _codigos(origens):
     codigos = []
     for o in origens:
         if o["codigo_busca"] not in codigos:
             codigos.append(o["codigo_busca"])
     if "SAO" in codigos and "VCP" in codigos:
         codigos.remove("VCP")  # na MaxMilhas, "SAO" já inclui Campinas (VCP)
+    return codigos
+
+
+def pesquisar(ctx, cfg, origens, log, prazo, origens_alt=()):
+    """
+    origens: cidades pesquisadas com a ida na data normal (noite do dia 26).
+    origens_alt: cidades sem voo na noite do dia 26; para elas a ida é pesquisada no
+    dia alternativo (27), e as ofertas viram alternativas marcadas com ⚠️.
+    """
+    alt = (cfg.get("ida_alternativa") or {}).get("data")
+    buscas = [(c, cfg["data_ida"]) for c in _codigos(origens)]
+    if alt:
+        buscas += [(c, alt) for c in _codigos(origens_alt)]
 
     ofertas, lidas = [], 0
-    for n, cod in enumerate(codigos):
+    for n, (cod, data_ida) in enumerate(buscas):
+        rotulo = f"{cod} ida {data_ida[8:10]}/{data_ida[5:7]}"
         if time.time() > prazo - 90:
-            log(f"    MaxMilhas {cod}: pulada (tempo da rodada acabando)")
+            log(f"    MaxMilhas {rotulo}: pulada (tempo da rodada acabando)")
             break
         if n:
             time.sleep(cfg["pausa_entre_pesquisas_segundos"])
-        link = url_busca(cod, cfg)
+        link = url_busca(cod, cfg, data_ida)
         page = ctx.new_page()
         respostas = []
 
@@ -103,17 +117,17 @@ def pesquisar(ctx, cfg, origens, log, prazo):
                     break
             if not respostas:
                 base.checar_bloqueio(page)
-                base.salvar_print(page, f"maxmilhas_{cod}")
+                base.salvar_print(page, f"maxmilhas_{cod}_{data_ida}")
                 txt = page.evaluate("document.body ? document.body.innerText : ''")
                 m = re.search(r"(\d+) voos? encontrados?", txt)
-                log(f"    MaxMilhas {cod}: nenhuma resposta de ofertas"
+                log(f"    MaxMilhas {rotulo}: nenhuma resposta de ofertas"
                     + (f" (a página diz: {m.group(0)})" if m else ""))
                 continue
             diag = [len(d.get("offers") or []) for d in respostas]
-            log(f"    MaxMilhas {cod}: {len(respostas)} respostas do site, ofertas por resposta: {diag[:12]}")
+            log(f"    MaxMilhas {rotulo}: {len(respostas)} respostas do site, ofertas por resposta: {diag[:12]}")
             achadas = []
             for dados in respostas:
-                achadas += _ler_ofertas(dados, cfg, link)
+                achadas += _ler_ofertas(dados, cfg, link, data_ida)
             unicas = {}
             for of in achadas:
                 k = (of["ida"]["origem"], of["ida"]["saida"], of["ida"]["companhia"],
@@ -122,10 +136,10 @@ def pesquisar(ctx, cfg, origens, log, prazo):
                     unicas[k] = of
             ofertas += list(unicas.values())
             lidas += 1
-            log(f"    MaxMilhas {cod}: {len(unicas)} ofertas de ida e volta")
+            log(f"    MaxMilhas {rotulo}: {len(unicas)} ofertas de ida e volta")
         finally:
             page.close()
 
     if lidas == 0:
         raise RuntimeError("nenhuma busca da MaxMilhas devolveu ofertas")
-    return ofertas, {"buscas_lidas": lidas, "codigos": codigos}
+    return ofertas, {"buscas_lidas": lidas, "buscas": [f"{c} {d}" for c, d in buscas]}
