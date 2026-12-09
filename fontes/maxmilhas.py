@@ -40,20 +40,23 @@ def _trecho(b, data, link):
 def _ler_ofertas(dados, cfg, link):
     saida = []
     for o in dados.get("offers") or []:
-        bounds = sorted(o.get("bounds") or [], key=lambda b: b.get("number", 0))
-        if len(bounds) != 2:
-            _ler_ofertas.descartadas = getattr(_ler_ofertas, "descartadas", 0) + 1
-            continue
+        # Cada oferta é uma tarifa com várias opções de voo: todas as opções de ida
+        # (bound 0) combinam com todas as opções de volta (bound 1), pelo mesmo preço.
+        bounds = o.get("bounds") or []
+        idas = [b for b in bounds if b.get("number") == 0]
+        voltas = [b for b in bounds if b.get("number") == 1]
         precos = (o.get("priceDetails") or {}).get("totalPrices") or {}
         total = precos.get("total")
-        if not total:
+        if not total or not idas or not voltas:
             continue
-        of = base.oferta(NOME, _trecho(bounds[0], cfg["data_ida"], link),
-                         _trecho(bounds[1], cfg["data_volta"], link), total, link)
         desconto = precos.get("totalDiscounts") or 0
-        if desconto:
-            of["obs"] = f"preço no PIX; sem PIX R$ {int(round(total + desconto)):,}".replace(",", ".")
-        saida.append(of)
+        for bi in idas:
+            for bv in voltas:
+                of = base.oferta(NOME, _trecho(bi, cfg["data_ida"], link),
+                                 _trecho(bv, cfg["data_volta"], link), total, link)
+                if desconto:
+                    of["obs"] = f"preço no PIX; sem PIX R$ {int(round(total + desconto)):,}".replace(",", ".")
+                saida.append(of)
     return saida
 
 

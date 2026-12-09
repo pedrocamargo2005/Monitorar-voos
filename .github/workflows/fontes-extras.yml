@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # sempre a versão mais nova (com o estado salvo pela rodada anterior)
 
       - uses: actions/setup-python@v5
         with:
