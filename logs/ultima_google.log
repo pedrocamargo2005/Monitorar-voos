@@ -1,11 +1,85 @@
-Rodada google (agendado) em 09/12/2026 20:51 (Brasília)
+Rodada google (agendado) em 09/12/2026 22:05 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-  ✖ Google Voos: BLOQUEADA (página de verificação anti-robô ('tráfego incomum')). Seguindo para a próxima fonte.
+    ida SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 1)
+    ida SJP/RAO: 244 voos
+    ida GRU/CGH/VCP: 295 voos
+    ida UDI/UBA: 246 voos
+    volta SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Rio de Janeiro e mais 1 a São José do Rio Preto e mais 1 '
+    volta SJP/RAO: 241 voos
+    volta GRU/CGH/VCP: o Google respondeu 'Algo deu errado' (tentativa 1)
+    volta GRU/CGH/VCP: 292 voos
+    volta UDI/UBA: 215 voos
+    Sem voo na noite do dia 26: São José do Rio Preto, Uberlândia, Uberaba. Pesquisando a ida no dia 27.
+    ida dia 27 SJP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA1L, título 'de São José do Rio Preto a Rio de Janeiro e mais 1 | Google '
+    ida dia 27 SJP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA1L, título 'de São José do Rio Preto a Rio de Janeiro e mais 1 | Google '
+    ida dia 27 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
+    ida dia 27 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
+    ida dia 27 SJP: usando a leitura das 19:56
+    ida dia 27 UDI/UBA: usando a leitura das 19:56
+    Resumo Google: 6 páginas lidas agora, 2 reaproveitadas, 0 sem leitura
+    ⚠️ Alternativas com ida no dia 27: São José do Rio Preto R$ 1.598 (ida 08:10); São José do Rio Preto R$ 1.350 (ida 08:10); Uberlândia R$ 1.336 (ida 07:40); Uberlândia R$ 1.088 (ida 07:40)
+  ✔ Google Voos: 986 ofertas lidas, 290 dentro das regras; melhor R$ 1.480 (com volta à tarde: R$ 1.728)
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+⚠️ **ACHEI PASSAGEM ATÉ R$ 1.400, mas com a ida FORA do horário pedido** (ida no dia 27/05, sem voo na noite do dia 26/05)
 
-Resumo: Google Voos=bloqueada
+💰 **R$ 1.386** ida + volta — Google Voos  ⚠️ ida no dia 27/05 (fora do horário pedido); ida por Uberlândia, volta para São Paulo
+Ida 27/05: Gol UDI→GIG 07:40→15:40 (1 conexão) · R$ 497
+Volta 30/05: Gol GIG→GRU 15:25→16:35 (direto) · R$ 889
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA0dSVUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+💰 **R$ 1.297** ida + volta — Google Voos  ⚠️ ida no dia 27/05 (fora do horário pedido); volta FORA da tarde; ida por Uberlândia, volta para São Paulo
+Ida 27/05: Gol UDI→SDU 07:40→14:15 (1 conexão) · R$ 706
+Volta 30/05: Gol SDU→CGH 06:00→07:05 (direto) · R$ 591
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+💰 **R$ 1.375** ida + volta — Google Voos  ⚠️ ida no dia 27/05 (fora do horário pedido); volta FORA da tarde
+Ida 27/05: Gol UDI→GIG 07:40→15:40 (1 conexão) · R$ 497
+Volta 30/05: Gol SDU→UDI 06:00→11:40 (1 conexão) · R$ 878
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjdqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+**Preço em cada site:**
+• MaxMilhas: R$ 2.586 — lido 09/12 19:59
+
+Vou pesquisar agora na MaxMilhas para comparar e te mando o resultado.
+
+Preço por 1 adulto. Confira no site antes de comprar.
+------------------------
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+📋 **Resumo diário — passagens para o Rio**
+
+Melhor com volta à tarde:
+💰 **R$ 1.728** ida + volta — Google Voos  ⚠️ ida por São Paulo, volta para Uberlândia
+Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto) · R$ 889
+Volta 30/05: Gol GIG→UDI 14:05→23:25 (1 conexão) · R$ 839
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+Melhor de todas:
+💰 **R$ 1.480** ida + volta — Google Voos  ⚠️ volta FORA da tarde
+Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto) · R$ 889
+Volta 30/05: Gol SDU→CGH 06:00→07:05 (direto) · R$ 591
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+**Por fonte:**
+• Google Voos: R$ 1.728 — lido 09/12 22:05
+• MaxMilhas: R$ 2.586 — lido 09/12 19:59
+
+**Por cidade de partida:**
+• São José do Rio Preto: R$ 1.598 (Google Voos) ⚠️ ida dia 27/05 às 08:10, volta para Uberlândia
+• Ribeirão Preto: R$ 1.985 (Google Voos) ⚠️ volta para Uberlândia
+• São Paulo: R$ 1.728 (Google Voos) ⚠️ volta para Uberlândia
+• Campinas: R$ 2.027 (Google Voos) ⚠️ volta para Uberlândia
+• Uberlândia: R$ 1.336 (Google Voos) ⚠️ ida dia 27/05 às 07:40
+• Uberaba: sem leitura de voos agora
+
+Limite: R$ 1.400. ⚠️ = fora do horário ou da cidade que você pediu.
+------------------------
+
+Resumo: Google Voos=ok
 Melhor agora:
-💰 **R$ 1.729** ida + volta — Google Voos  ⚠️ ida por São Paulo, volta para Uberlândia
-Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto) · R$ 890
+💰 **R$ 1.728** ida + volta — Google Voos  ⚠️ ida por São Paulo, volta para Uberlândia
+Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto) · R$ 889
 Volta 30/05: Gol GIG→UDI 14:05→23:25 (1 conexão) · R$ 839
 <https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
