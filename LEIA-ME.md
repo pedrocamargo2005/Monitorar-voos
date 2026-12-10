@@ -20,7 +20,7 @@ Ele **nunca compra nada**: só pesquisa e avisa.
 | Ida que chega de madrugada | aceita até 02h (depois disso é ignorada) |
 | Cidade sem voo na noite do dia 26 | o robô pesquisa a ida no dia 27, nos primeiros voos (até 09h; se não houver, o mais barato do dia), com volta no dia 30 de preferência à tarde. Aparece com ⚠️ |
 | Limite | R$ 1.400 ida + volta, por pessoa |
-| Ir por uma cidade e voltar por outra | pode, vem indicado no aviso |
+| Ir por uma cidade e voltar por outra | o robô sempre mostra primeiro a volta para a mesma cidade de onde você saiu; voltar por outra cidade só aparece quando não há essa opção, e vem com ⚠️ |
 
 Para mudar qualquer regra: abra o `config.json` no GitHub, clique no lápis ✏️, altere e clique em
 **Commit changes**. O robô roda na hora com as regras novas.
@@ -30,15 +30,15 @@ Rio Preto + Ribeirão, São Paulo + Campinas (GRU, CGH e VCP) e Uberlândia + Ub
 Cada grupo é uma página só, o que reduz o número de acessos ao Google.
 
 ### Melhores dias (datas flexíveis)
-Além de 26/05 e 30/05, o robô compara **idas de 25 a 28/05 e voltas de 29/05 a 01/06** (a Maratona do
-Rio 2027 vai de 27 a 30/05). Volta no dia 29 só a partir das 14h. Para não ser bloqueado, ele faz
+Além de 26/05 e 30/05, o robô compara **idas de 26 a 28/05, com volta sempre no dia 30/05** (a Maratona do
+Rio 2027 vai de 27 a 30/05). A ida nunca sai antes do horário da sua cidade na noite do dia 26 (20h ou 22h30); nos dias 27 e 28 vale qualquer horário. Para não ser bloqueado, ele faz
 isso em rodízio:
 - **Google:** a cada rodada lê 2 páginas de outras datas (as que estão há mais tempo sem leitura);
   cada leitura vale por 36 horas. Em poucas horas o quadro fica completo.
 - **MaxMilhas:** confere, em cada rodada, até 6 dos pares de dias mais baratos que o Google achou.
 - Se o Google acusar "tráfego incomum", o robô para de pesquisar nele por 90 minutos.
 
-No site aparece o quadro **Melhores dias** (preço de cada combinação ida × volta), e no Discord
+No site aparece o quadro **Melhores dias** (preço para cada dia de ida, com volta no dia 30), e no Discord
 chega aviso com ⚠️ quando outras datas ficarem até o limite. As datas ficam em
 `"datas_flexiveis"` no `config.json`.
 

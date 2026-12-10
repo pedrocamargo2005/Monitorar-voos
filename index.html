@@ -181,7 +181,7 @@
 
   <section id="secao-dias">
     <h2>Melhores dias</h2>
-    <p class="explica">Ida e volta mais barata para cada combinação de dias, voltando para a mesma região. Toque num preço para ver os voos.</p>
+    <p class="explica">Ida e volta mais barata para cada dia de ida, sempre voltando no dia 30 para a mesma cidade. Toque num preço para ver os voos.</p>
     <div id="dias"></div>
   </section>
 
@@ -193,7 +193,7 @@
 
   <section>
     <h2>Por cidade de partida</h2>
-    <p class="explica">Preço mais baixo saindo de cada cidade. Se não houver voo na noite do dia 26, aparece a ida nos primeiros voos do dia 27, marcada com ⚠️.</p>
+    <p class="explica">Preço mais baixo saindo de cada cidade. Se não houver voo na noite do dia 26, aparece a ida mais barata nos dias 27 ou 28, marcada com ⚠️.</p>
     <ul class="lista" id="cidades"></ul>
   </section>
 
@@ -406,7 +406,7 @@ function desenharDias() {
   html += `</tbody></table>
     <div class="legenda-quadro"><span><i style="background:var(--mar)"></i>mais barato</span>
       <span><i style="background:var(--bom-fundo)"></i>até o seu limite</span>
-      <span><i style="outline:2px dashed var(--mar);outline-offset:-2px"></i>seus dias (26 e 30)</span>
+      <span><i style="outline:2px dashed var(--mar);outline-offset:-2px"></i>seu dia (26)</span>
       <span>valores em R$, aeroporto de saída embaixo</span></div>
     <div id="detalhe-dia"></div>`;
   el.innerHTML = html;

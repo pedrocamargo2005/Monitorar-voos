@@ -195,8 +195,8 @@ def recalcular_melhores(estado, momento):
     for o in todas:
         c = o["cidade_ida"]
         atual = por_origem.get(c)
-        # prefere volta à tarde; entre iguais, a mais barata
-        if atual is None or (o["tarde"], -o["total"]) > (atual["tarde"], -atual["total"]):
+        # prefere voltar para a mesma cidade; depois volta à tarde; depois a mais barata
+        if atual is None or (o["mesma_cidade"], o["tarde"], -o["total"]) > (atual["mesma_cidade"], atual["tarde"], -atual["total"]):
             por_origem[c] = o
     # Cidades sem voo dentro das regras: usa a melhor alternativa (ida no dia 27), marcada com ⚠️
     alts = []

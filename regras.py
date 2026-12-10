@@ -4,7 +4,8 @@ Regras da viagem: decide se uma oferta serve e a marca (tarde, outra cidade, lim
 Há dois tipos de oferta:
 - dentro das regras: ida na noite do dia 26 (horário mínimo de cada cidade) e volta no dia 30;
 - alternativa (⚠️): qualquer outra combinação das datas flexíveis do config.json
-  ("datas_flexiveis": idas de 25 a 28/05, voltas de 29/05 a 01/06), em qualquer horário.
+  ("datas_flexiveis": idas de 26 a 28/05, volta só no dia 30). A ida NUNCA sai antes
+  do horário da cidade na noite do dia 26; nos dias 27 e 28 vale qualquer horário.
   Serve para achar os dias mais baratos e para nenhuma cidade ficar sem preço.
 """
 
@@ -56,6 +57,11 @@ def ida_flexivel_valida(v, cidade, cfg):
     if not v or not v.get("saida") or cidade is None:
         return False
     if v.get("data") not in datas_ida(cfg) or v["conexoes"] > cfg["max_conexoes"]:
+        return False
+    # Nunca antes do horário combinado: não dá para sair antes da noite do dia principal
+    if v["data"] < cfg["data_ida"]:
+        return False
+    if v["data"] == cfg["data_ida"] and _h(v["saida"]) < cidade["ida_a_partir_de"]:
         return False
     if "+" in (v.get("chegada") or "") and _h(v["chegada"]) > cfg["ida_chegada_max_madrugada"]:
         return False
@@ -135,14 +141,18 @@ def classificar(of, cfg):
     return r
 
 
+def _preferencia(o):
+    # 1º voltar para a mesma cidade de onde saiu; 2º o menor preço; 3º volta à tarde
+    return (not o["mesma_cidade"], o["total"], not o["tarde"])
+
+
 def melhor_alternativa(ofertas):
-    """A mais barata; no empate, volta à tarde e mesma cidade primeiro."""
-    return sorted(ofertas, key=lambda o: (o["total"], not o["tarde"], not o["mesma_cidade"]))
+    return sorted(ofertas, key=_preferencia)
 
 
 def ordenar(ofertas):
-    """Mais barata primeiro; em caso de empate, volta à tarde e mesma cidade primeiro."""
-    return sorted(ofertas, key=lambda o: (o["total"], not o["tarde"], not o["mesma_cidade"]))
+    """Voltando para a mesma cidade primeiro; depois a mais barata; depois volta à tarde."""
+    return sorted(ofertas, key=_preferencia)
 
 
 def chave(of):

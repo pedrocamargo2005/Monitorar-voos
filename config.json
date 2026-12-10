@@ -8,9 +8,9 @@
   "ida_chegada_max_madrugada": "02:00",
   "ida_alternativa": {"data": "2027-05-27", "ate": "09:00"},
   "datas_flexiveis": {
-    "idas": ["2027-05-25", "2027-05-26", "2027-05-27", "2027-05-28"],
-    "voltas": ["2027-05-29", "2027-05-30", "2027-05-31", "2027-06-01"],
-    "volta_a_partir_de": {"2027-05-29": "14:00"},
+    "idas": ["2027-05-26", "2027-05-27", "2027-05-28"],
+    "voltas": ["2027-05-30"],
+    "volta_a_partir_de": {},
     "google_paginas_por_rodada": 2,
     "maxmilhas_buscas_por_rodada": 6,
     "validade_horas": 36
@@ -24,7 +24,7 @@
     {"nome": "São José do Rio Preto", "codigo_busca": "SJP", "aeroportos": ["SJP"],        "regiao": "Rio Preto",  "ida_a_partir_de": "20:00", "grupo_google": "A"},
     {"nome": "Ribeirão Preto",        "codigo_busca": "RAO", "aeroportos": ["RAO"],        "regiao": "Ribeirão",   "ida_a_partir_de": "20:00", "grupo_google": "A"},
     {"nome": "São Paulo",             "codigo_busca": "SAO", "aeroportos": ["GRU", "CGH"], "regiao": "SP",         "ida_a_partir_de": "22:30", "grupo_google": "B"},
-    {"nome": "Campinas",              "codigo_busca": "VCP", "aeroportos": ["VCP"],        "regiao": "SP",         "ida_a_partir_de": "22:30", "grupo_google": "B"},
+    {"nome": "Campinas",              "codigo_busca": "VCP", "aeroportos": ["VCP"],        "regiao": "Campinas",         "ida_a_partir_de": "22:30", "grupo_google": "B"},
     {"nome": "Uberlândia",            "codigo_busca": "UDI", "aeroportos": ["UDI"],        "regiao": "Uberlândia", "ida_a_partir_de": "22:30", "grupo_google": "C"},
     {"nome": "Uberaba",               "codigo_busca": "UBA", "aeroportos": ["UBA"],        "regiao": "Uberaba",    "ida_a_partir_de": "22:30", "grupo_google": "C"}
   ],
