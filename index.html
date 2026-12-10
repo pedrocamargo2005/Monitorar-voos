@@ -110,6 +110,31 @@
 
   .alternativa { margin: 14px 2px 0; font-size: 1rem; color: var(--tinta-2); }
 
+  /* Quadro de melhores dias */
+  .quadro { width: 100%; border-collapse: separate; border-spacing: 4px; margin: 0 -4px; table-layout: fixed; }
+  .quadro th { font-size: .8rem; font-weight: 600; color: var(--tinta-2); padding: 2px 0; text-align: center; }
+  .quadro th.canto { text-align: left; font-weight: 500; }
+  .quadro th.lin { text-align: left; }
+  .quadro th small { display: block; font-weight: 500; }
+  .quadro td { padding: 0; }
+  .quadro button { width: 100%; min-height: 52px; border: 0; border-radius: 9px; background: var(--papel);
+                   font: inherit; color: var(--tinta); cursor: pointer; padding: 6px 2px; line-height: 1.1; }
+  .quadro button b { display: block; font-family: var(--cond); font-weight: 700; font-size: 1.12rem; }
+  .quadro button span { display: block; font-size: .72rem; color: var(--tinta-2); margin-top: 2px; }
+  .quadro button.vazio { color: var(--linha); cursor: default; }
+  .quadro button.limite-ok { background: var(--bom-fundo); }
+  .quadro button.limite-ok b { color: var(--bom); }
+  .quadro button.campeao { background: var(--mar); color: #fff; }
+  .quadro button.campeao b, .quadro button.campeao span { color: #fff; }
+  .quadro button.pedido { outline: 2px dashed var(--mar); outline-offset: -2px; }
+  .quadro button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--sol); }
+  .legenda-quadro { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: .85rem; color: var(--tinta-2); }
+  .legenda-quadro i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  .detalhe-dia { margin-top: 12px; background: var(--papel); border-radius: 14px; padding: 14px 16px; font-size: .98rem; }
+  .detalhe-dia h3 { margin: 0 0 6px; font-family: var(--cond); font-size: 1.4rem; color: var(--mar-escuro); }
+  .detalhe-dia p { margin: 4px 0; }
+  .detalhe-dia .atencao-txt { color: var(--alto); }
+
   /* Seções */
   section { margin-top: 38px; }
   h2 { font-family: var(--cond); font-weight: 700; font-size: 1.75rem; line-height: 1.1; margin: 0 0 4px; color: var(--mar-escuro); }
@@ -153,6 +178,12 @@
   </header>
 
   <div id="destaque"></div>
+
+  <section id="secao-dias">
+    <h2>Melhores dias</h2>
+    <p class="explica">Ida e volta mais barata para cada combinação de dias, voltando para a mesma região. Toque num preço para ver os voos.</p>
+    <div id="dias"></div>
+  </section>
 
   <section>
     <h2>Onde está mais barato</h2>
@@ -220,6 +251,7 @@ function diaPorExtenso(data) {
 }
 const artigo = data => [0, 6].includes(new Date(data + "T12:00:00-03:00").getDay()) ? "no" : "na";
 const diaCurto = data => "no dia " + data.slice(8, 10) + "/" + data.slice(5, 7);
+const diaMes = d => d ? d.slice(8, 10) + "/" + d.slice(5, 7) : "";
 const conexoes = n => n === 0 ? "voo direto" : n === 1 ? "1 conexão" : n + " conexões";
 
 function trecho(rotulo, v, data) {
@@ -287,6 +319,10 @@ function desenharDestaque() {
         : `<strong>${reais(-diff)} abaixo</strong> do seu limite de ${reais(pub.limite)}. Vale conferir agora.`}</p>
       ${regua(of.total, pub.limite)}
     </div>
+    ${EST.melhores_dias && EST.melhores_dias.melhor && EST.melhores_dias.melhor.total < of.total
+      ? `<p class="alternativa">⚠️ Mudando os dias, sai por <b>${reais(EST.melhores_dias.melhor.total)}</b>
+         (ida ${diaMes(EST.melhores_dias.melhor.ida.data)}, volta ${diaMes(EST.melhores_dias.melhor.volta.data)}).
+         <a href="#secao-dias">Ver os melhores dias</a></p>` : ""}
     ${m.geral && m.volta_tarde && m.geral.total < m.volta_tarde.total
       ? `<p class="alternativa">Se a volta puder ser fora da tarde, sai por <b>${reais(m.geral.total)}</b> ${esc(naFonte(m.geral.fonte))},
          com volta às ${esc(m.geral.volta.saida)}.${linkSeguro(m.geral.link) ? ` <a href="${esc(m.geral.link)}" target="_blank" rel="noopener">Ver essa oferta</a>` : ""}</p>`
@@ -339,18 +375,79 @@ function desenharCidades() {
   }).join("");
 }
 
+const DIAS_SEMANA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+const diaSemana = d => DIAS_SEMANA[new Date(d + "T12:00:00-03:00").getDay()];
+let parEscolhido = null;
+
+function desenharDias() {
+  const el = document.getElementById("dias");
+  const md = EST.melhores_dias;
+  if (!md || !md.grade || !Object.keys(md.grade).length) {
+    el.innerHTML = `<div class="recado info">O robô ainda está pesquisando as outras datas. O quadro se completa em algumas horas.</div>`;
+    return;
+  }
+  const pub = EST.publico || {};
+  const precos = Object.values(md.grade).map(o => o.total);
+  const menor = Math.min(...precos);
+  let html = `<table class="quadro"><thead><tr><th class="canto">ida ↓<br>volta →</th>` +
+    md.voltas.map(v => `<th>${diaSemana(v)}<small>${diaMes(v)}</small></th>`).join("") + `</tr></thead><tbody>`;
+  for (const i of md.idas) {
+    html += `<tr><th class="lin">${diaSemana(i)}<small>${diaMes(i)}</small></th>`;
+    for (const v of md.voltas) {
+      const par = i + "|" + v, o = md.grade[par];
+      const pedido = i === pub.data_ida && v === pub.data_volta;
+      if (!o) { html += `<td><button type="button" class="vazio ${pedido ? "pedido" : ""}" disabled aria-label="Sem leitura">—</button></td>`; continue; }
+      const cls = [o.total === menor ? "campeao" : "", o.total <= pub.limite ? "limite-ok" : "", pedido ? "pedido" : ""].join(" ");
+      html += `<td><button type="button" class="${cls}" data-par="${par}" aria-pressed="${par === parEscolhido}"
+        aria-label="Ida ${diaMes(i)}, volta ${diaMes(v)}: ${reais(o.total)}"><b>${reais(o.total).replace("R$\u00a0", "")}</b><span>${esc(o.ida.origem)}</span></button></td>`;
+    }
+    html += `</tr>`;
+  }
+  html += `</tbody></table>
+    <div class="legenda-quadro"><span><i style="background:var(--mar)"></i>mais barato</span>
+      <span><i style="background:var(--bom-fundo)"></i>até o seu limite</span>
+      <span><i style="outline:2px dashed var(--mar);outline-offset:-2px"></i>seus dias (26 e 30)</span>
+      <span>valores em R$, aeroporto de saída embaixo</span></div>
+    <div id="detalhe-dia"></div>`;
+  el.innerHTML = html;
+  el.querySelectorAll("button[data-par]").forEach(b => b.addEventListener("click", () => { parEscolhido = b.dataset.par; desenharDias(); }));
+  const escolhido = md.grade[parEscolhido] ? parEscolhido : Object.keys(md.grade).find(p => md.grade[p].total === menor);
+  mostrarDia(escolhido);
+}
+
+function mostrarDia(par) {
+  const o = EST.melhores_dias.grade[par];
+  const el = document.getElementById("detalhe-dia");
+  if (!o || !el) return;
+  const [i, v] = par.split("|");
+  const avisos = [];
+  if (o.alternativa && !o.outras_datas) avisos.push(`ida às ${o.ida.saida}, fora do horário pedido`);
+  if (!o.tarde) avisos.push(`volta às ${o.volta.saida}, fora da tarde`);
+  if (!o.mesma_cidade) avisos.push(`volta para ${o.cidade_volta}`);
+  const u = linkSeguro(o.link);
+  el.innerHTML = `<div class="detalhe-dia">
+    <h3>${reais(o.total)}, ida ${diaMes(i)}, volta ${diaMes(v)}</h3>
+    <p>Ida ${diaSemana(i)} ${diaMes(i)}: ${esc(o.ida.companhia)}, ${esc(o.ida.origem)}–${esc(o.ida.destino)}, sai ${esc(o.ida.saida)} e chega ${esc(o.ida.chegada.replace("+1", " do dia seguinte"))}, ${conexoes(o.ida.conexoes)}.</p>
+    <p>Volta ${diaSemana(v)} ${diaMes(v)}: ${esc(o.volta.companhia)}, ${esc(o.volta.origem)}–${esc(o.volta.destino)}, sai ${esc(o.volta.saida)} e chega ${esc(o.volta.chegada)}, ${conexoes(o.volta.conexoes)}.</p>
+    ${avisos.length ? `<p class="atencao-txt">⚠️ ${esc(avisos.join("; "))}</p>` : ""}
+    <p>${esc(nomeFonte(o.fonte))}${o.obs ? ", " + esc(o.obs) : ""}${u ? `. <a href="${esc(u)}" target="_blank" rel="noopener">Ver oferta</a>` : ""}</p>
+  </div>`;
+}
+
 function desenharGrafico() {
   const caixa = document.getElementById("caixa-grafico");
   const regs = (HIST && HIST.registros) || [];
   const corte = periodo === "24h" ? Date.now() - 864e5 : periodo === "7d" ? Date.now() - 7 * 864e5 : 0;
   const series = {};
-  for (const [q, fonte, total, totalTarde] of regs) {
+  for (const [q, fonte, total, totalTarde, totalFlex] of regs) {
     const t = new Date(q).getTime();
     const v = totalTarde ?? total;
-    if (t < corte || v == null || !NOMES[fonte]) continue;
-    (series[fonte] = series[fonte] || []).push({x: t, y: v});
+    if (t < corte || !NOMES[fonte]) continue;
+    if (v != null) (series[fonte] = series[fonte] || []).push({x: t, y: v});
+    if (totalFlex != null) (series.flex = series.flex || []).push({x: t, y: totalFlex});
   }
-  const fontes = Object.keys(NOMES).filter(f => series[f]);
+  if (series.flex) series.flex.sort((a, b) => a.x - b.x);
+  const fontes = Object.keys(NOMES).filter(f => series[f]).concat(series.flex ? ["flex"] : []);
   if (grafico) { grafico.destroy(); grafico = null; }
   if (!fontes.length || !window.Chart) {
     caixa.innerHTML = `<p>${!window.Chart ? "Não foi possível carregar o gráfico agora." : "Ainda não há leituras neste período."}</p>`;
@@ -358,7 +455,9 @@ function desenharGrafico() {
   }
   caixa.innerHTML = '<canvas id="grafico" aria-label="Gráfico do menor preço por leitura"></canvas>';
   const datasets = fontes.map(f => ({
-    label: NOMES[f], data: series[f], borderColor: CORES[f], backgroundColor: CORES[f],
+    label: f === "flex" ? "Mudando os dias" : NOMES[f], data: series[f],
+    borderColor: f === "flex" ? "#1d7a4f" : CORES[f], backgroundColor: f === "flex" ? "#1d7a4f" : CORES[f],
+    borderDash: f === "flex" ? [2, 3] : [],
     borderWidth: 2.5, pointRadius: series[f].length < 25 ? 3 : 0, pointHoverRadius: 5, tension: .25,
   }));
   const xs = datasets.flatMap(d => d.data.map(p => p.x));
@@ -401,7 +500,7 @@ async function carregar() {
   const p = EST.publico || {};
   document.getElementById("viagem").textContent =
     `Ida ${artigo(p.data_ida)} ${diaPorExtenso(p.data_ida)}, à noite. Volta ${artigo(p.data_volta)} ${diaPorExtenso(p.data_volta)}, à tarde. Limite de ${reais(p.limite)} ida e volta.`;
-  desenharEstadoRobo(); desenharDestaque(); desenharFontes(); desenharCidades(); desenharGrafico();
+  desenharEstadoRobo(); desenharDestaque(); desenharDias(); desenharFontes(); desenharCidades(); desenharGrafico();
 }
 carregar();
 setInterval(carregar, 5 * 60 * 1000);

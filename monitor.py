@@ -32,6 +32,7 @@ CFG = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
 ESTADO_ARQ = RAIZ / "estado.json"
 HIST_ARQ = RAIZ / "historico.json"
 CACHE_ARQ = RAIZ / "cache_google.json"
+CACHE_MM_ARQ = RAIZ / "cache_maxmilhas.json"
 LOG_DIR = RAIZ / "logs"
 FUSO = ZoneInfo("America/Sao_Paulo")
 
@@ -89,8 +90,10 @@ def _dm(data):
 def descrever_oferta(of, com_link=True):
     obs = []
     if of.get("alternativa"):
-        obs.append(f"ida no dia {_dm(of['ida']['data'])}" + ("" if of.get("ida_cedo") else f" às {of['ida']['saida']}")
-                   + " (fora do horário pedido)")
+        if of.get("outras_datas"):
+            obs.append(f"OUTRAS DATAS: ida {_dm(of['ida']['data'])}, volta {_dm(of['volta']['data'])}")
+        else:
+            obs.append(f"ida às {of['ida']['saida']} (fora do horário pedido)")
     if not of["tarde"]:
         obs.append("volta FORA da tarde")
     if not of["mesma_cidade"]:
@@ -114,7 +117,7 @@ def resumo_por_cidade(estado):
             continue
         marcas = []
         if o.get("alternativa"):
-            marcas.append(f"ida dia {_dm(o['ida']['data'])} às {o['ida']['saida']}")
+            marcas.append(f"ida {_dm(o['ida']['data'])} às {o['ida']['saida']}, volta {_dm(o['volta']['data'])}")
         if not o["tarde"]:
             marcas.append(f"volta às {o['volta']['saida']}")
         if not o["mesma_cidade"]:
@@ -143,16 +146,18 @@ def info_fonte(estado, nome):
 
 def origens_extras(estado):
     """
-    Devolve (cidades com ida na noite do dia 26, cidades pesquisadas no dia alternativo).
-    Usa a última leitura do Google para saber quais cidades têm voo à noite.
+    Devolve (cidades com ida na noite do dia 26, pares de dias sugeridos).
+    Usa a última leitura do Google: as cidades que têm voo à noite são pesquisadas nas
+    datas principais, e os dias mais baratos que o Google achou são conferidos na MaxMilhas.
     """
     g = estado["fontes"].get("google", {})
     cidades = set(g.get("cidades_com_ida_valida") or [])
     if CFG.get("fontes_extras_origens") == "todas" or not cidades:
-        return CFG["origens"], []
-    normais = [o for o in CFG["origens"] if o["nome"] in cidades]
-    alternativas = [o for o in CFG["origens"] if o["nome"] not in cidades]
-    return normais, alternativas
+        normais = CFG["origens"]
+    else:
+        normais = [o for o in CFG["origens"] if o["nome"] in cidades]
+    pares = [tuple(p[:3]) for p in (g.get("melhores_pares") or [])]
+    return normais, pares
 
 
 def melhor_preco_por_fonte(estado, exceto=None):
@@ -206,6 +211,21 @@ def recalcular_melhores(estado, momento):
                 por_origem[o["nome"]] = da_cidade[0]
     estado["melhor_por_origem"] = {o["nome"]: por_origem.get(o["nome"]) for o in CFG["origens"]}
 
+    # Quadro dos melhores dias: para cada par (ida, volta), a oferta mais barata entre as fontes
+    grade = {}
+    for nome, f in estado["fontes"].items():
+        lida = f.get("ultima_leitura")
+        if not lida or datetime.fromisoformat(lida) < limite_idade:
+            continue
+        for par, o in (f.get("grade") or {}).items():
+            if o and (par not in grade or o["total"] < grade[par]["total"]):
+                grade[par] = o
+    melhores = sorted(grade.values(), key=lambda o: o["total"])
+    estado["melhores_dias"] = {
+        "idas": regras.datas_ida(CFG), "voltas": regras.datas_volta(CFG),
+        "grade": grade, "melhor": melhores[0] if melhores else None,
+    }
+
 
 def guardar_ofertas(ofertas):
     """As 8 mais baratas + a melhor de cada cidade (geral e com volta à tarde)."""
@@ -232,7 +252,31 @@ def guardar_alternativas(alts):
     return escolhidas
 
 
-def rodar_fonte(nome, nav, estado, origens, prazo, momento, origens_alt=()):
+def montar_grade(ofertas):
+    """Melhor oferta para cada par de datas (prefere voltar para a mesma cidade/região)."""
+    grade = {}
+    for o in ofertas:
+        par = f"{o['ida']['data']}|{o['volta']['data']}"
+        atual = grade.get(par)
+        if atual is None or (not o["mesma_cidade"], o["total"]) < (not atual["mesma_cidade"], atual["total"]):
+            grade[par] = o
+    return grade
+
+
+def melhores_pares(ofertas, n=10):
+    """Os pares (cidade, ida, volta) mais baratos, voltando para a mesma cidade/região."""
+    vistos, pares = set(), []
+    for o in sorted(ofertas, key=lambda o: o["total"]):
+        k = (o["cidade_ida"], o["ida"]["data"], o["volta"]["data"])
+        if o["mesma_cidade"] and k not in vistos:
+            vistos.add(k)
+            pares.append([*k, o["total"]])
+        if len(pares) >= n:
+            break
+    return pares
+
+
+def rodar_fonte(nome, nav, estado, origens, prazo, momento, pares=()):
     f = info_fonte(estado, nome)
     f["ultima_tentativa"] = iso(momento)
     f["primeira_tentativa"] = f["primeira_tentativa"] or iso(momento)
@@ -245,7 +289,9 @@ def rodar_fonte(nome, nav, estado, origens, prazo, momento, origens_alt=()):
             brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, cache)
             salvar_json(CACHE_ARQ, cache, compacto=True)
         else:
-            brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, prazo, origens_alt)
+            cache_mm = ler_json(CACHE_MM_ARQ, {})
+            brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, prazo, pares, cache_mm)
+            salvar_json(CACHE_MM_ARQ, cache_mm, compacto=True)
         ofertas, alternativas = [], []
         for o in brutas:
             c = regras.classificar(o, CFG)
@@ -259,6 +305,8 @@ def rodar_fonte(nome, nav, estado, origens, prazo, momento, origens_alt=()):
             "ultimo_erro": None, "alerta_sem_funcionar_enviado": False,
             "ofertas": guardar_ofertas(ofertas),
             "alternativas": guardar_alternativas(alternativas),
+            "grade": montar_grade(ofertas + alternativas),
+            "melhores_pares": melhores_pares(ofertas + alternativas),
             "melhor": ofertas[0] if ofertas else None,
             "melhor_tarde": tarde[0] if tarde else None,
             "total_ofertas_lidas": len(brutas), "total_ofertas_validas": len(ofertas),
@@ -267,13 +315,19 @@ def rodar_fonte(nome, nav, estado, origens, prazo, momento, origens_alt=()):
         if nome == "google":
             f["cidades_com_ida_valida"] = sorted({o["cidade_ida"] for o in ofertas})
         if alternativas:
-            log(f"    ⚠️ Alternativas com ida no dia {alternativas[0]['ida']['data'][8:10]}: " + "; ".join(
-                f"{o['cidade_ida']} {reais(o['total'])} (ida {o['ida']['saida']})"
-                for o in sorted(guardar_alternativas(alternativas), key=lambda o: o['cidade_ida'])))
+            top = regras.melhor_alternativa(alternativas)[:3]
+            log("    ⚠️ Mais baratas mudando datas/horários: " + "; ".join(
+                f"{o['cidade_ida']} {reais(o['total'])} (ida {_dm(o['ida']['data'])} {o['ida']['saida']}, "
+                f"volta {_dm(o['volta']['data'])} {o['volta']['saida']})" for o in top))
         log(f"  ✔ {ROTULOS[nome]}: {len(brutas)} ofertas lidas, {len(ofertas)} dentro das regras; "
             f"melhor {reais(f['melhor']['total']) if f['melhor'] else '—'} "
             f"(com volta à tarde: {reais(f['melhor_tarde']['total']) if f['melhor_tarde'] else '—'})")
-        return ofertas + regras.melhor_alternativa(alternativas)
+        # para os avisos: as regras + a melhor alternativa de cada cidade em cada par de datas
+        melhores_alt = {}
+        for o in regras.melhor_alternativa(alternativas):
+            k = (o["cidade_ida"], o["ida"]["data"], o["volta"]["data"])
+            melhores_alt.setdefault(k, o)
+        return ofertas + list(melhores_alt.values())
     except base.FonteBloqueada as e:
         f.update({"status": "bloqueada", "ultimo_erro": f"{iso(momento)} — {e}"})
         log(f"  ✖ {ROTULOS[nome]}: BLOQUEADA ({e}). Seguindo para a próxima fonte.")
@@ -287,6 +341,19 @@ def rodar_fonte(nome, nav, estado, origens, prazo, momento, origens_alt=()):
         except Exception:  # noqa: BLE001
             pass
     return None
+
+
+def pausar_google(estado, momento):
+    """Se o Google bloqueou há pouco (tráfego incomum), dá um tempo para não piorar."""
+    f = estado["fontes"].get("google") or {}
+    if f.get("status") != "bloqueada" or not f.get("ultima_tentativa"):
+        return False
+    espera = timedelta(minutes=CFG.get("google_pausa_apos_bloqueio_minutos", 90))
+    if momento - datetime.fromisoformat(f["ultima_tentativa"]) < espera:
+        log(f"\n⏸ Google Voos bloqueou a última busca ({f['ultima_tentativa'][11:16]}); "
+            f"pausa de {int(espera.total_seconds() // 60)} min para não insistir.")
+        return True
+    return False
 
 
 def main():
@@ -326,10 +393,12 @@ def main():
             if time.time() > prazo - 60:
                 log(f"  ⏱ {ROTULOS[nome]}: pulada nesta rodada (tempo máximo atingido)")
                 continue
-            origens, origens_alt = (CFG["origens"], []) if nome == "google" else origens_extras(estado)
+            origens, pares = (CFG["origens"], []) if nome == "google" else origens_extras(estado)
+            if nome == "google" and pausar_google(estado, momento):
+                continue
             log(f"\n▶ {ROTULOS[nome]} — origens: {', '.join(o['nome'] for o in origens)}"
-                + (f"; ida no dia alternativo: {', '.join(o['nome'] for o in origens_alt)}" if origens_alt else ""))
-            resultados[nome] = rodar_fonte(nome, nav, estado, origens, prazo, momento, origens_alt)
+                + (f"; conferindo também os dias mais baratos do Google" if pares else ""))
+            resultados[nome] = rodar_fonte(nome, nav, estado, origens, prazo, momento, pares)
             if nome != fontes[-1]:
                 time.sleep(CFG["pausa_entre_pesquisas_segundos"])
         nav.close()
@@ -338,11 +407,13 @@ def main():
     for nome, ofertas in resultados.items():
         if ofertas is None:
             continue
+        flex = [o for o in ofertas if o.get("alternativa")]
         ofertas = [o for o in ofertas if not o.get("alternativa")]
         tarde = [o for o in ofertas if o["tarde"]]
         hist["registros"].append([iso(momento), nome,
                                   ofertas[0]["total"] if ofertas else None,
-                                  tarde[0]["total"] if tarde else None])
+                                  tarde[0]["total"] if tarde else None,
+                                  min(o["total"] for o in ofertas + flex) if ofertas + flex else None])
 
     recalcular_melhores(estado, momento)
     encontrou = any(not x.get("alternativa") for o in resultados.values() if o for x in o)
@@ -368,8 +439,8 @@ def main():
     if novos:
         novos.sort(key=lambda o: (bool(o.get("alternativa")), not o["tarde"], o["total"]))
         if all(o.get("alternativa") for o in novos):
-            partes = [f"⚠️ **ACHEI PASSAGEM ATÉ {reais(limite)}, mas com a ida FORA do horário pedido** "
-                      f"(ida no dia {_dm(novos[0]['ida']['data'])}, sem voo na noite do dia {_dm(CFG['data_ida'])})"]
+            partes = [f"⚠️ **ACHEI PASSAGEM ATÉ {reais(limite)}, mas em OUTRAS DATAS ou horários** "
+                      f"(fora da ida {_dm(CFG['data_ida'])} à noite / volta {_dm(CFG['data_volta'])})"]
         else:
             partes = [f"✈️ **ACHEI PASSAGEM ATÉ {reais(limite)}** para o Rio ({CFG['data_ida'][8:10]} a "
                       f"{CFG['data_volta'][8:10]}/{CFG['data_volta'][5:7]})"]
@@ -404,6 +475,9 @@ def main():
             txt.append("Nenhuma combinação dentro das regras foi encontrada nas últimas leituras.")
         txt.append("**Por fonte:**\n" + melhor_preco_por_fonte(estado))
         txt.append("**Por cidade de partida:**\n" + resumo_por_cidade(estado))
+        md = (estado.get("melhores_dias") or {}).get("melhor")
+        if md:
+            txt.append("**Dia mais barato para ir e voltar** ⚠️\n" + descrever_oferta(md))
         txt.append(f"Limite: {reais(limite)}. ⚠️ = fora do horário ou da cidade que você pediu.")
         if discord.enviar("\n\n".join(txt), CFG, log) or not os.getenv("DISCORD_WEBHOOK_URL"):
             estado["ultimo_resumo"] = hoje

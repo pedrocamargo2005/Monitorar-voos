@@ -18,9 +18,9 @@ ROTULO = "MaxMilhas"
 COMPANHIAS = {"G3": "Gol", "LA": "LATAM", "JJ": "LATAM", "AD": "Azul"}
 
 
-def url_busca(origem, cfg, data_ida=None):
+def url_busca(origem, cfg, data_ida=None, data_volta=None):
     return (f"https://www.maxmilhas.com.br/busca-passagens-aereas/RT/{origem}/"
-            f"{cfg['destino']['codigo_busca']}/{data_ida or cfg['data_ida']}/{cfg['data_volta']}/1/0/0/EC")
+            f"{cfg['destino']['codigo_busca']}/{data_ida or cfg['data_ida']}/{data_volta or cfg['data_volta']}/1/0/0/EC")
 
 
 def _hora(dt_txt, dias=0):
@@ -37,7 +37,7 @@ def _trecho(b, data, link):
                     b.get("totalStops", 0), None, link)
 
 
-def _ler_ofertas(dados, cfg, link, data_ida):
+def _ler_ofertas(dados, cfg, link, data_ida, data_volta):
     saida = []
     for o in dados.get("offers") or []:
         # Cada oferta é uma tarifa com várias opções de voo: todas as opções de ida
@@ -53,7 +53,7 @@ def _ler_ofertas(dados, cfg, link, data_ida):
         for bi in idas:
             for bv in voltas:
                 of = base.oferta(NOME, _trecho(bi, data_ida, link),
-                                 _trecho(bv, cfg["data_volta"], link), total, link)
+                                 _trecho(bv, data_volta, link), total, link)
                 if desconto:
                     of["obs"] = f"preço no PIX; sem PIX R$ {int(round(total + desconto)):,}".replace(",", ".")
                 saida.append(of)
@@ -70,26 +70,46 @@ def _codigos(origens):
     return codigos
 
 
-def pesquisar(ctx, cfg, origens, log, prazo, origens_alt=()):
+def pesquisar(ctx, cfg, origens, log, prazo, pares_sugeridos=(), cache=None):
     """
-    origens: cidades pesquisadas com a ida na data normal (noite do dia 26).
-    origens_alt: cidades sem voo na noite do dia 26; para elas a ida é pesquisada no
-    dia alternativo (27), e as ofertas viram alternativas marcadas com ⚠️.
+    origens: cidades pesquisadas nas datas principais (ida 26, volta 30).
+    pares_sugeridos: [(cidade, ida, volta)] com os dias mais baratos que o Google achou;
+      a MaxMilhas confere esses dias também (até "maxmilhas_buscas_por_rodada").
+    cache: leituras anteriores por busca (arquivo cache_maxmilhas.json), reaproveitadas
+      por "validade_horas", para o quadro de melhores dias ficar completo.
     """
-    alt = (cfg.get("ida_alternativa") or {}).get("data")
-    buscas = [(c, cfg["data_ida"]) for c in _codigos(origens)]
-    if alt:
-        buscas += [(c, alt) for c in _codigos(origens_alt)]
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
+    flex = cfg.get("datas_flexiveis") or {}
+    validade = timedelta(hours=flex.get("validade_horas", 36))
+    cache = cache if cache is not None else {}
+    codigo_da_cidade = {o["nome"]: o["codigo_busca"] for o in cfg["origens"]}
+    if codigo_da_cidade.get("Campinas") == "VCP" and "São Paulo" in codigo_da_cidade:
+        codigo_da_cidade["Campinas"] = codigo_da_cidade["São Paulo"]  # "SAO" já inclui Viracopos
+
+    buscas = [(c, cfg["data_ida"], cfg["data_volta"]) for c in _codigos(origens)]
+    extras = []
+    for cidade, ida, volta in pares_sugeridos:
+        b = (codigo_da_cidade.get(cidade), ida, volta)
+        if b[0] and b not in buscas and b not in extras:
+            antigo = cache.get("|".join(b))
+            # não repete uma busca feita há menos de 12 h
+            if antigo and agora - datetime.fromisoformat(antigo["quando"]) < timedelta(hours=12):
+                continue
+            extras.append(b)
+    buscas += extras[:int(flex.get("maxmilhas_buscas_por_rodada", 6))]
 
     ofertas, lidas = [], 0
-    for n, (cod, data_ida) in enumerate(buscas):
-        rotulo = f"{cod} ida {data_ida[8:10]}/{data_ida[5:7]}"
+    feitas = set()
+    for n, (cod, data_ida, data_volta) in enumerate(buscas):
+        rotulo = f"{cod} {data_ida[8:10]}/{data_ida[5:7]}–{data_volta[8:10]}/{data_volta[5:7]}"
         if time.time() > prazo - 90:
             log(f"    MaxMilhas {rotulo}: pulada (tempo da rodada acabando)")
             break
         if n:
             time.sleep(cfg["pausa_entre_pesquisas_segundos"])
-        link = url_busca(cod, cfg, data_ida)
+        link = url_busca(cod, cfg, data_ida, data_volta)
         page = ctx.new_page()
         respostas = []
 
@@ -127,7 +147,7 @@ def pesquisar(ctx, cfg, origens, log, prazo, origens_alt=()):
                     break
             if not respostas:
                 base.checar_bloqueio(page)
-                base.salvar_print(page, f"maxmilhas_{cod}_{data_ida}")
+                base.salvar_print(page, f"maxmilhas_{cod}_{data_ida}_{data_volta}")
                 txt = page.evaluate("document.body ? document.body.innerText : ''")
                 m = re.search(r"(\d+) voos? encontrados?", txt)
                 log(f"    MaxMilhas {rotulo}: nenhuma resposta de ofertas"
@@ -138,14 +158,18 @@ def pesquisar(ctx, cfg, origens, log, prazo, origens_alt=()):
             log(f"    MaxMilhas {rotulo}: {len(respostas)} respostas do site, ofertas por resposta: {diag[:12]}")
             achadas = []
             for dados in respostas:
-                achadas += _ler_ofertas(dados, cfg, link, data_ida)
+                achadas += _ler_ofertas(dados, cfg, link, data_ida, data_volta)
             unicas = {}
             for of in achadas:
                 k = (of["ida"]["origem"], of["ida"]["saida"], of["ida"]["companhia"],
                      of["volta"]["destino"], of["volta"]["saida"], of["volta"]["companhia"])
                 if k not in unicas or unicas[k]["total"] > of["total"]:
                     unicas[k] = of
-            ofertas += list(unicas.values())
+            novas = sorted(unicas.values(), key=lambda o: o["total"])
+            ofertas += novas
+            cache["|".join((cod, data_ida, data_volta))] = {"quando": agora.isoformat(timespec="minutes"),
+                                                             "ofertas": novas[:40]}
+            feitas.add("|".join((cod, data_ida, data_volta)))
             lidas += 1
             log(f"    MaxMilhas {rotulo}: {len(unicas)} ofertas de ida e volta")
         finally:
@@ -153,4 +177,14 @@ def pesquisar(ctx, cfg, origens, log, prazo, origens_alt=()):
 
     if lidas == 0:
         raise RuntimeError("nenhuma busca da MaxMilhas devolveu ofertas")
-    return ofertas, {"buscas_lidas": lidas, "buscas": [f"{c} {d}" for c, d in buscas]}
+    # leituras anteriores ainda válidas (outras datas e cidades)
+    reaproveitadas = 0
+    for k, antigo in list(cache.items()):
+        if agora - datetime.fromisoformat(antigo["quando"]) > validade:
+            del cache[k]
+            continue
+        if k not in feitas:
+            ofertas += antigo["ofertas"]
+            reaproveitadas += 1
+    return ofertas, {"buscas_lidas": lidas, "buscas_reaproveitadas": reaproveitadas,
+                     "buscas": [f"{c} {i}/{v}" for c, i, v in buscas]}

@@ -7,6 +7,14 @@
   "max_conexoes": 1,
   "ida_chegada_max_madrugada": "02:00",
   "ida_alternativa": {"data": "2027-05-27", "ate": "09:00"},
+  "datas_flexiveis": {
+    "idas": ["2027-05-25", "2027-05-26", "2027-05-27", "2027-05-28"],
+    "voltas": ["2027-05-29", "2027-05-30", "2027-05-31", "2027-06-01"],
+    "volta_a_partir_de": {"2027-05-29": "14:00"},
+    "google_paginas_por_rodada": 2,
+    "maxmilhas_buscas_por_rodada": 6,
+    "validade_horas": 36
+  },
   "volta_tarde_inicio": "12:00",
   "volta_tarde_fim": "18:00",
   "aceitar_volta_fora_da_tarde": true,

@@ -29,6 +29,21 @@ Observação: no Google, as cidades são pesquisadas em 3 grupos (campo `"grupo_
 Rio Preto + Ribeirão, São Paulo + Campinas (GRU, CGH e VCP) e Uberlândia + Uberaba.
 Cada grupo é uma página só, o que reduz o número de acessos ao Google.
 
+### Melhores dias (datas flexíveis)
+Além de 26/05 e 30/05, o robô compara **idas de 25 a 28/05 e voltas de 29/05 a 01/06** (a Maratona do
+Rio 2027 vai de 27 a 30/05). Volta no dia 29 só a partir das 14h. Para não ser bloqueado, ele faz
+isso em rodízio:
+- **Google:** a cada rodada lê 2 páginas de outras datas (as que estão há mais tempo sem leitura);
+  cada leitura vale por 36 horas. Em poucas horas o quadro fica completo.
+- **MaxMilhas:** confere, em cada rodada, até 6 dos pares de dias mais baratos que o Google achou.
+- Se o Google acusar "tráfego incomum", o robô para de pesquisar nele por 90 minutos.
+
+No site aparece o quadro **Melhores dias** (preço de cada combinação ida × volta), e no Discord
+chega aviso com ⚠️ quando outras datas ficarem até o limite. As datas ficam em
+`"datas_flexiveis"` no `config.json`.
+
+A Momondo foi testada (09/12/2026), mas pede CAPTCHA, como o Kayak; por isso não entrou.
+
 Assim nenhuma cidade fica sem preço no site. Para mudar o dia ou o horário limite dessa
 alternativa, edite `"ida_alternativa": {"data": "2027-05-27", "ate": "09:00"}` no `config.json`.
 

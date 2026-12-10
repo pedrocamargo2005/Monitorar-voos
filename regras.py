@@ -1,11 +1,11 @@
 """
-Regras da viagem: decide se uma oferta serve e a marca (tarde, outra cidade, limite).
+Regras da viagem: decide se uma oferta serve e a marca (tarde, outra cidade, limite, datas).
 
 Há dois tipos de oferta:
-- dentro das regras: ida na noite do dia 26 (horário mínimo de cada cidade);
-- alternativa (⚠️): para cidades sem voo na noite do dia 26, ida no dia 27
-  (de preferência nos primeiros voos, até "ida_alternativa.ate"). Alternativas
-  aparecem no site e no resumo diário, mas não disparam o aviso de "achei passagem".
+- dentro das regras: ida na noite do dia 26 (horário mínimo de cada cidade) e volta no dia 30;
+- alternativa (⚠️): qualquer outra combinação das datas flexíveis do config.json
+  ("datas_flexiveis": idas de 25 a 28/05, voltas de 29/05 a 01/06), em qualquer horário.
+  Serve para achar os dias mais baratos e para nenhuma cidade ficar sem preço.
 """
 
 
@@ -22,8 +22,25 @@ def _h(txt):
     return (txt or "")[:5]
 
 
+def datas_ida(cfg):
+    flex = (cfg.get("datas_flexiveis") or {}).get("idas") or []
+    return sorted(set(flex) | {cfg["data_ida"]})
+
+
+def datas_volta(cfg):
+    flex = (cfg.get("datas_flexiveis") or {}).get("voltas") or []
+    return sorted(set(flex) | {cfg["data_volta"]})
+
+
+def _chega_no_rio(v, cfg):
+    return v.get("destino", "") in cfg["destino"]["aeroportos"] or not v.get("destino")
+
+
 def ida_valida(v, cidade, cfg):
+    """Ida dentro das regras: noite do dia principal, a partir do horário da cidade."""
     if not v or not v.get("saida") or cidade is None:
+        return False
+    if v.get("data", cfg["data_ida"]) != cfg["data_ida"]:
         return False
     if v["conexoes"] > cfg["max_conexoes"]:
         return False
@@ -31,7 +48,23 @@ def ida_valida(v, cidade, cfg):
         return False
     if "+" in (v.get("chegada") or "") and _h(v["chegada"]) > cfg["ida_chegada_max_madrugada"]:
         return False
-    return v.get("destino", "") in cfg["destino"]["aeroportos"] or not v.get("destino")
+    return _chega_no_rio(v, cfg)
+
+
+def ida_flexivel_valida(v, cidade, cfg):
+    """Ida em qualquer data flexível e qualquer horário (até 1 conexão, chegando no Rio)."""
+    if not v or not v.get("saida") or cidade is None:
+        return False
+    if v.get("data") not in datas_ida(cfg) or v["conexoes"] > cfg["max_conexoes"]:
+        return False
+    if "+" in (v.get("chegada") or "") and _h(v["chegada"]) > cfg["ida_chegada_max_madrugada"]:
+        return False
+    return _chega_no_rio(v, cfg)
+
+
+# compatibilidade com a versão anterior
+def ida_alternativa_valida(v, cidade, cfg):
+    return ida_flexivel_valida(v, cidade, cfg)
 
 
 def volta_valida(v, cfg):
@@ -41,6 +74,12 @@ def volta_valida(v, cfg):
         return False
     if "+" in (v.get("chegada") or ""):
         return False
+    data = v.get("data") or cfg["data_volta"]
+    if data not in datas_volta(cfg):
+        return False
+    minimo = ((cfg.get("datas_flexiveis") or {}).get("volta_a_partir_de") or {}).get(data)
+    if minimo and _h(v["saida"]) < minimo:
+        return False
     return True
 
 
@@ -48,67 +87,57 @@ def volta_tarde(v, cfg):
     return cfg["volta_tarde_inicio"] <= _h(v["saida"]) <= cfg["volta_tarde_fim"]
 
 
-def ida_alternativa_valida(v, cidade, cfg):
-    """Ida no dia alternativo (27), qualquer horário; até 1 conexão; chegando no Rio."""
-    alt = cfg.get("ida_alternativa") or {}
-    if not v or not v.get("saida") or cidade is None or v.get("data") != alt.get("data"):
-        return False
-    if v["conexoes"] > cfg["max_conexoes"] or "+" in (v.get("chegada") or ""):
-        return False
-    return v.get("destino", "") in cfg["destino"]["aeroportos"] or not v.get("destino")
-
-
 def ida_cedo(v, cfg):
     return _h(v["saida"]) <= (cfg.get("ida_alternativa") or {}).get("ate", "09:00")
 
 
-def classificar_alternativa(of, cfg):
-    mapa = mapa_aeroportos(cfg)
-    cid_ida = mapa.get(of["ida"].get("origem"))
-    cid_volta = mapa.get(of["volta"].get("destino"))
-    if not ida_alternativa_valida(of["ida"], cid_ida, cfg) or not volta_valida(of["volta"], cfg) or cid_volta is None:
-        return None
+def _base(of, cid_ida, cid_volta, cfg):
     of = dict(of)
     of.update({
         "cidade_ida": cid_ida["nome"], "cidade_volta": cid_volta["nome"],
-        "tarde": volta_tarde(of["volta"], cfg), "mesma_cidade": cid_ida["regiao"] == cid_volta["regiao"],
+        "tarde": volta_tarde(of["volta"], cfg),
+        "mesma_cidade": cid_ida["regiao"] == cid_volta["regiao"],
         "dentro_do_limite": of["total"] <= cfg["preco_maximo_total"],
-        "alternativa": True, "ida_cedo": ida_cedo(of["ida"], cfg),
     })
     return of
-
-
-def melhor_alternativa(ofertas):
-    """Primeiros voos do dia 27 primeiro; depois volta à tarde; depois o menor preço."""
-    return sorted(ofertas, key=lambda o: (not o.get("ida_cedo"), not o["tarde"], o["total"], not o["mesma_cidade"]))
 
 
 def classificar(of, cfg):
-    """Devolve a oferta completada com as marcações, ou None se não cumpre as regras."""
-    alt = cfg.get("ida_alternativa") or {}
-    if alt and of["ida"].get("data") == alt.get("data"):
-        return classificar_alternativa(of, cfg)
+    """Devolve a oferta completada com as marcações, ou None se não serve de jeito nenhum."""
     mapa = mapa_aeroportos(cfg)
-    cid_ida = mapa.get(of["ida"].get("origem"))
-    cid_volta = mapa.get(of["volta"].get("destino"))
-    if not ida_valida(of["ida"], cid_ida, cfg) or not volta_valida(of["volta"], cfg):
-        return None
-    if cid_volta is None:
-        return None
-    tarde = volta_tarde(of["volta"], cfg)
-    if not tarde and not cfg["aceitar_volta_fora_da_tarde"]:
+    ida, volta = of["ida"], of["volta"]
+    ida.setdefault("data", cfg["data_ida"])
+    volta.setdefault("data", cfg["data_volta"])
+    cid_ida = mapa.get(ida.get("origem"))
+    cid_volta = mapa.get(volta.get("destino"))
+    if cid_ida is None or cid_volta is None or not volta_valida(volta, cfg):
         return None
     mesma = cid_ida["regiao"] == cid_volta["regiao"]
-    if not mesma and not cfg["aceitar_volta_para_outra_cidade"]:
+
+    # 1) dentro das regras (datas principais, horário da noite)
+    datas_principais = ida["data"] == cfg["data_ida"] and volta["data"] == cfg["data_volta"]
+    if datas_principais and ida_valida(ida, cid_ida, cfg):
+        tarde = volta_tarde(volta, cfg)
+        if (tarde or cfg["aceitar_volta_fora_da_tarde"]) and (mesma or cfg["aceitar_volta_para_outra_cidade"]):
+            r = _base(of, cid_ida, cid_volta, cfg)
+            r["alternativa"] = False
+            return r
+
+    # 2) alternativa: outras datas e/ou outros horários
+    if not ida_flexivel_valida(ida, cid_ida, cfg):
         return None
-    of = dict(of)
-    of.update({
-        "cidade_ida": cid_ida["nome"], "cidade_volta": cid_volta["nome"],
-        "tarde": tarde, "mesma_cidade": mesma,
-        "dentro_do_limite": of["total"] <= cfg["preco_maximo_total"],
-        "alternativa": False,
+    r = _base(of, cid_ida, cid_volta, cfg)
+    r.update({
+        "alternativa": True,
+        "outras_datas": not datas_principais,
+        "ida_cedo": ida_cedo(ida, cfg),
     })
-    return of
+    return r
+
+
+def melhor_alternativa(ofertas):
+    """A mais barata; no empate, volta à tarde e mesma cidade primeiro."""
+    return sorted(ofertas, key=lambda o: (o["total"], not o["tarde"], not o["mesma_cidade"]))
 
 
 def ordenar(ofertas):
@@ -119,4 +148,4 @@ def ordenar(ofertas):
 def chave(of):
     i, v = of["ida"], of["volta"]
     return (f"{of['fonte']}|{i.get('data', '')} {i['companhia']} {i['origem']}-{i['destino']} {i['saida']}|"
-            f"{v['companhia']} {v['origem']}-{v['destino']} {v['saida']}")
+            f"{v.get('data', '')} {v['companhia']} {v['origem']}-{v['destino']} {v['saida']}")

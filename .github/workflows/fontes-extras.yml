@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "monitor-voos"
           git config user.email "monitor-voos@users.noreply.github.com"
-          for f in estado.json historico.json cache_google.json logs; do [ -e "$f" ] && git add "$f" || true; done
+          for f in estado.json historico.json cache_google.json cache_maxmilhas.json logs; do [ -e "$f" ] && git add "$f" || true; done
           git commit -m "MaxMilhas: $(TZ=America/Sao_Paulo date +'%d/%m %H:%M')" || echo "sem mudanças"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
 
