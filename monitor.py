@@ -157,6 +157,12 @@ def origens_extras(estado):
     else:
         normais = [o for o in CFG["origens"] if o["nome"] in cidades]
     pares = [tuple(p[:3]) for p in (g.get("melhores_pares") or [])]
+    # cidades sem voo na noite do dia 26: confere os outros dias de ida, para não ficarem sem preço
+    for o in CFG["origens"]:
+        if o not in normais:
+            for d in regras.datas_ida(CFG):
+                if d != CFG["data_ida"]:
+                    pares.append((o["nome"], d, CFG["data_volta"]))
     return normais, pares
 
 
@@ -178,8 +184,27 @@ def melhor_preco_por_fonte(estado, exceto=None):
     return "\n".join(linhas)
 
 
+def revalidar(lista):
+    """Passa as ofertas guardadas de novo pelas regras atuais (o config.json pode ter mudado)."""
+    saida = []
+    for o in lista or []:
+        c = regras.classificar(o, CFG)
+        if c:
+            saida.append(c)
+    return saida
+
+
 def recalcular_melhores(estado, momento):
     limite_idade = momento - timedelta(hours=26)
+    for f in estado["fontes"].values():
+        ofs = revalidar((f.get("ofertas") or []) + (f.get("alternativas") or []))
+        f["ofertas"] = [o for o in ofs if not o.get("alternativa")]
+        f["alternativas"] = [o for o in ofs if o.get("alternativa")]
+        f["grade"] = {p: c for p, c in ((p, (revalidar([o]) or [None])[0]) for p, o in (f.get("grade") or {}).items()) if c}
+        regra = regras.ordenar(f["ofertas"])
+        tarde = [o for o in regra if o["tarde"]]
+        f["melhor"] = regra[0] if regra else None
+        f["melhor_tarde"] = tarde[0] if tarde else None
     todas = []
     for nome, f in estado["fontes"].items():
         lida = f.get("ultima_leitura")

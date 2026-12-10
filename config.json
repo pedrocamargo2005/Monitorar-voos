@@ -11,7 +11,7 @@
     "idas": ["2027-05-26", "2027-05-27", "2027-05-28"],
     "voltas": ["2027-05-30"],
     "volta_a_partir_de": {},
-    "google_paginas_por_rodada": 2,
+    "google_paginas_por_rodada": 3,
     "maxmilhas_buscas_por_rodada": 6,
     "validade_horas": 36
   },
