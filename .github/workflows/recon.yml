@@ -1,4 +1,4 @@
-name: Teste Momondo (temporario)
+name: Teste MaxMilhas (temporario)
 on:
   push:
     branches: [recon]

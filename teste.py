@@ -1,18 +1,22 @@
 import time, json
 from playwright.sync_api import sync_playwright
-URLS = {
- "momondo_SAO": "https://www.momondo.com.br/flight-search/SAO-RIO/2027-05-26/2027-05-30?sort=price_a",
- "momondo_SJP_flex": "https://www.momondo.com.br/flight-search/SJP-RIO/2027-05-26-flexible-3days/2027-05-30-flexible-3days?sort=price_a",
-}
+url = "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC"
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True)
-    for nome, url in URLS.items():
-        ctx = b.new_context(locale="pt-BR", timezone_id="America/Sao_Paulo", viewport={"width":1366,"height":900})
-        pg = ctx.new_page(); jsons=[]
-        pg.on("response", lambda r: jsons.append((r.url[:120], r.status)) if "json" in (r.headers.get("content-type") or "") else None)
-        r = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
-        time.sleep(40)
-        txt = pg.evaluate("document.body ? document.body.innerText : ''")
-        print(json.dumps({"nome": nome, "status": r.status if r else None, "titulo": pg.title()[:100], "url": pg.url[:150],
-                          "texto": txt[:1500], "json": jsons[:15]}, ensure_ascii=False), flush=True)
-        ctx.close()
+    ctx = b.new_context(locale="pt-BR", timezone_id="America/Sao_Paulo", viewport={"width":1366,"height":900})
+    pg = ctx.new_page(); caps=[]
+    def on(r):
+        if "maxmilhas" in r.url and "json" in (r.headers.get("content-type") or ""):
+            try: caps.append((r.url, r.text()))
+            except Exception: pass
+    pg.on("response", on)
+    pg.goto(url, wait_until="domcontentloaded", timeout=60000); time.sleep(60)
+    for u, t in caps:
+        if "/offers/" in u:
+            try: d = json.loads(t)
+            except Exception: d = None
+            keys = list(d.keys()) if isinstance(d, dict) else type(d).__name__
+            o = (d.get("offers") or [None])[0] if isinstance(d, dict) else None
+            print(json.dumps({"url": u[-60:], "len": len(t), "keys": keys,
+                              "offer_keys": list(o.keys()) if isinstance(o, dict) else None,
+                              "amostra": t[:2500]}, ensure_ascii=False), flush=True)
