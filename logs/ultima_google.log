@@ -1,23 +1,52 @@
-Rodada google (agendado) em 10/12/2026 23:37 (Brasília)
+Rodada google (agendado) em 11/12/2026 01:26 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-    ida 26/05 SJP/RAO: 250 voos
-    ida 26/05 GRU/CGH/VCP: 295 voos
+    ida 26/05 SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 1)
+    ida 26/05 SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 2)
+    ida 26/05 GRU/CGH/VCP: 286 voos
+    ida 26/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
+    ida 26/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
+    volta 30/05 SJP/RAO: 236 voos
+    volta 30/05 GRU/CGH/VCP: 292 voos
+    volta 30/05 UDI/UBA: 192 voos
+    ida 27/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
+    ida 27/05 UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 2)
+    ida 28/05 GRU/CGH/VCP: 295 voos
+    ida 28/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
+    ida 28/05 UDI/UBA: 213 voos
+    Nova passada nas 3 páginas que falharam, depois de 45 s
+    ida 26/05 SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 1)
     ida 26/05 UDI/UBA: 252 voos
-    volta 30/05 SJP/RAO: 235 voos
-    volta 30/05 GRU/CGH/VCP: o Google respondeu 'Algo deu errado' (tentativa 1)
-    volta 30/05 GRU/CGH/VCP: 294 voos
-    volta 30/05 UDI/UBA: 193 voos
-    ida 27/05 SJP/RAO: 212 voos
-    ida 28/05 SJP/RAO: 230 voos
-    ida 27/05 GRU/CGH/VCP: 294 voos
-    Resumo Google: 9 páginas lidas agora, 0 reaproveitadas, 0 sem leitura; outras datas: 6 de 6 páginas com leitura válida
-    ⚠️ Mais baratas mudando datas/horários: São Paulo R$ 813 (ida 28/05 16:30, volta 30/05 06:00); São Paulo R$ 813 (ida 28/05 17:20, volta 30/05 06:00); São Paulo R$ 813 (ida 28/05 18:55, volta 30/05 06:00)
-  ✔ Google Voos: 1216 ofertas lidas, 160 dentro das regras; melhor R$ 1.479 (com volta à tarde: R$ 1.778)
+    ida 27/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
+    ida 26/05 SJP/RAO: usando a leitura das 23:37
+    Resumo Google: 7 páginas lidas agora, 1 reaproveitadas, 1 sem leitura; outras datas: 6 de 6 páginas com leitura válida
+    ⚠️ Mais baratas mudando datas/horários: São Paulo R$ 1.000 (ida 28/05 18:40, volta 30/05 06:00); São Paulo R$ 1.000 (ida 28/05 22:30, volta 30/05 06:00); São Paulo R$ 1.033 (ida 28/05 20:15, volta 30/05 06:00)
+  ✔ Google Voos: 1216 ofertas lidas, 160 dentro das regras; melhor R$ 1.688 (com volta à tarde: R$ 1.967)
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+⚠️ **ACHEI PASSAGEM ATÉ R$ 1.400, mas em OUTRAS DATAS ou horários** (fora da ida 26/05 à noite / volta 30/05)
+
+💰 **R$ 1.000** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
+Ida 28/05: Gol GRU→GIG 18:40→19:45 (direto) · R$ 303
+Volta 30/05: Gol SDU→CGH 06:00→07:05 (direto) · R$ 697
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+💰 **R$ 1.154** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
+Ida 28/05: LATAM VCP→SDU 11:20→16:30 (1 conexão) · R$ 254
+Volta 30/05: Gol SDU→VCP 06:05→10:25 (1 conexão) · R$ 900
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNWQ1ByBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+**Preço em cada site:**
+• MaxMilhas: R$ 2.586 — lido 10/12 23:54
+
+Vou pesquisar agora na MaxMilhas para comparar e te mando o resultado.
+
+Preço por 1 adulto. Confira no site antes de comprar.
+------------------------
 
 Resumo: Google Voos=ok
 Melhor agora:
-💰 **R$ 1.778** ida + volta — Google Voos
-Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto) · R$ 889
-Volta 30/05: Gol GIG→GRU 15:25→16:35 (direto) · R$ 889
+💰 **R$ 1.967** ida + volta — Google Voos
+Ida 26/05: LATAM GRU→GIG 23:05→00:05+1 (direto) · R$ 991
+Volta 30/05: LATAM GIG→GRU 15:05→16:15 (direto) · R$ 976
 <https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA0dSVUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
