@@ -52,8 +52,8 @@
   "maxmilhas|2027-05-28 LATAM UDI-SDU 10:05|2027-05-30 Gol SDU-UDI 07:55": 1261,
   "google|2027-05-28 Gol GRU-GIG 18:40|2027-05-30 Gol SDU-CGH 06:00": 1000,
   "google|2027-05-28 LATAM VCP-SDU 11:20|2027-05-30 Gol SDU-VCP 06:05": 1154,
-  "maxmilhas|2027-05-27 Azul GRU-SDU 12:05|2027-05-30 Azul SDU-CGH 06:10": 1075,
-  "maxmilhas|2027-05-28 LATAM RAO-SDU 16:45|2027-05-30 LATAM GIG-RAO 05:50": 1351,
+  "maxmilhas|2027-05-27 Azul GRU-SDU 12:05|2027-05-30 Azul SDU-CGH 06:10": 1051,
+  "maxmilhas|2027-05-28 LATAM RAO-SDU 16:45|2027-05-30 LATAM GIG-RAO 05:50": 1344,
   "google|2027-05-28 Azul CGH-SDU 13:50|2027-05-30 Gol SDU-CGH 06:00": 874,
   "maxmilhas|2027-05-27 Gol VCP-GIG 18:45|2027-05-30 Gol GIG-VCP 07:30": 1076,
   "maxmilhas|2027-05-28 Gol UDI-SDU 13:55|2027-05-30 Gol SDU-UDI 07:55": 1253,
@@ -72,7 +72,8 @@
   "google|2027-05-28 Gol CGH-SDU 17:35|2027-05-30 Gol SDU-SJP 06:00": 1015,
   "google|2027-05-27 Gol VCP-SDU 17:50|2027-05-30 Gol SDU-SJP 06:00": 1181,
   "google|2027-05-27 Gol CGH-SDU 20:55|2027-05-30 Gol SDU-SJP 06:00": 1364,
-  "google|2027-05-27 Gol CGH-SDU 20:55|2027-05-30 Gol SDU-CGH 06:00": 1222
+  "google|2027-05-27 Gol CGH-SDU 20:55|2027-05-30 Gol SDU-CGH 06:00": 1222,
+  "maxmilhas|2027-05-28 LATAM UDI-GIG 10:05|2027-05-30 Gol GIG-UDI 08:25": 1219
  },
  "ultimo_resumo": "2026-12-11",
  "fontes": {
@@ -1191,11 +1192,11 @@
   "maxmilhas": {
    "rotulo": "MaxMilhas",
    "status": "ok",
-   "ultima_ok": "2026-12-12T01:30-03:00",
-   "ultima_tentativa": "2026-12-12T01:30-03:00",
+   "ultima_ok": "2026-12-12T03:21-03:00",
+   "ultima_tentativa": "2026-12-12T03:21-03:00",
    "primeira_tentativa": "2026-12-08T20:57-03:00",
    "ultimo_erro": null,
-   "ultima_leitura": "2026-12-12T01:30-03:00",
+   "ultima_leitura": "2026-12-12T03:21-03:00",
    "melhor": {
     "fonte": "maxmilhas",
     "ida": {
@@ -1222,9 +1223,8 @@
      "preco": null,
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
     },
-    "total": 2072,
+    "total": 2073,
     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-    "obs": "preço no PIX; sem PIX R$ 2.397",
     "cidade_ida": "Ribeirão Preto",
     "cidade_volta": "Ribeirão Preto",
     "tarde": false,
@@ -1232,42 +1232,7 @@
     "dentro_do_limite": false,
     "alternativa": false
    },
-   "melhor_tarde": {
-    "fonte": "maxmilhas",
-    "ida": {
-     "fonte": "maxmilhas",
-     "companhia": "Azul",
-     "origem": "VCP",
-     "destino": "GIG",
-     "data": "2027-05-26",
-     "saida": "23:20",
-     "chegada": "00:25+1",
-     "conexoes": 0,
-     "preco": null,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-    },
-    "volta": {
-     "fonte": "maxmilhas",
-     "companhia": "Azul",
-     "origem": "GIG",
-     "destino": "VCP",
-     "data": "2027-05-30",
-     "saida": "13:20",
-     "chegada": "14:35",
-     "conexoes": 0,
-     "preco": null,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-    },
-    "total": 2613,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-    "obs": "preço no PIX; sem PIX R$ 2.747",
-    "cidade_ida": "Campinas",
-    "cidade_volta": "Campinas",
-    "tarde": true,
-    "mesma_cidade": true,
-    "dentro_do_limite": false,
-    "alternativa": false
-   },
+   "melhor_tarde": null,
    "ofertas": [
     {
      "fonte": "maxmilhas",
@@ -1295,9 +1260,8 @@
       "preco": null,
       "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
      },
-     "total": 2072,
+     "total": 2073,
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.397",
      "cidade_ida": "Ribeirão Preto",
      "cidade_volta": "Ribeirão Preto",
      "tarde": false,
@@ -1331,124 +1295,35 @@
       "preco": null,
       "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
      },
-     "total": 2072,
+     "total": 2073,
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.397",
      "cidade_ida": "Ribeirão Preto",
      "cidade_volta": "Ribeirão Preto",
      "tarde": false,
      "mesma_cidade": true,
      "dentro_do_limite": false,
      "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "RAO",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "20:25",
-      "chegada": "00:05+1",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "SDU",
-      "destino": "RAO",
-      "data": "2027-05-30",
-      "saida": "07:20",
-      "chegada": "16:00",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2100,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.426",
-     "cidade_ida": "Ribeirão Preto",
-     "cidade_volta": "Ribeirão Preto",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "RAO",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "20:25",
-      "chegada": "00:05+1",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "RAO",
-      "data": "2027-05-30",
-      "saida": "07:25",
-      "chegada": "16:00",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2136,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.462",
-     "cidade_ida": "Ribeirão Preto",
-     "cidade_volta": "Ribeirão Preto",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "RAO",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "20:25",
-      "chegada": "00:05+1",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "SDU",
-      "destino": "RAO",
-      "data": "2027-05-30",
-      "saida": "09:40",
-      "chegada": "16:00",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2266,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.618",
-     "cidade_ida": "Ribeirão Preto",
-     "cidade_volta": "Ribeirão Preto",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
+    }
+   ],
+   "alerta_sem_funcionar_enviado": false,
+   "total_ofertas_lidas": 2144,
+   "total_ofertas_validas": 2,
+   "detalhes": {
+    "buscas_lidas": 8,
+    "buscas_reaproveitadas": 4,
+    "buscas": [
+     "RAO 2027-05-26/2027-05-30",
+     "SAO 2027-05-26/2027-05-30",
+     "UDI 2027-05-28/2027-05-30",
+     "SAO 2027-05-27/2027-05-30",
+     "SJP 2027-05-28/2027-05-30",
+     "RAO 2027-05-28/2027-05-30",
+     "UDI 2027-05-27/2027-05-30",
+     "SJP 2027-05-27/2027-05-30"
+    ]
+   },
+   "duracao_segundos": 479,
+   "alternativas": [
     {
      "fonte": "maxmilhas",
      "ida": {
@@ -1456,12 +1331,12 @@
       "companhia": "Azul",
       "origem": "VCP",
       "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:20",
-      "chegada": "00:25+1",
+      "data": "2027-05-27",
+      "saida": "18:55",
+      "chegada": "20:00",
       "conexoes": 0,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
      },
      "volta": {
       "fonte": "maxmilhas",
@@ -1473,209 +1348,14 @@
       "chegada": "14:35",
       "conexoes": 0,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
      },
-     "total": 2613,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.747",
+     "total": 1857,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC",
+     "obs": "preço no PIX; sem PIX R$ 1.951",
      "cidade_ida": "Campinas",
      "cidade_volta": "Campinas",
      "tarde": true,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "VCP",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:20",
-      "chegada": "00:25+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "GIG",
-      "destino": "VCP",
-      "data": "2027-05-30",
-      "saida": "05:45",
-      "chegada": "07:00",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2613,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.747",
-     "cidade_ida": "Campinas",
-     "cidade_volta": "Campinas",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "VCP",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:20",
-      "chegada": "00:25+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "GIG",
-      "destino": "VCP",
-      "data": "2027-05-30",
-      "saida": "09:40",
-      "chegada": "10:55",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2613,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.747",
-     "cidade_ida": "Campinas",
-     "cidade_volta": "Campinas",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "RAO",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "20:25",
-      "chegada": "00:05+1",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "RAO",
-      "data": "2027-05-30",
-      "saida": "15:05",
-      "chegada": "19:45",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2977,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 3.131",
-     "cidade_ida": "Ribeirão Preto",
-     "cidade_volta": "Ribeirão Preto",
-     "tarde": true,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    }
-   ],
-   "alerta_sem_funcionar_enviado": false,
-   "total_ofertas_lidas": 927,
-   "total_ofertas_validas": 34,
-   "detalhes": {
-    "buscas_lidas": 3,
-    "buscas_reaproveitadas": 9,
-    "buscas": [
-     "RAO 2027-05-26/2027-05-30",
-     "SAO 2027-05-26/2027-05-30",
-     "RAO 2027-05-27/2027-05-30"
-    ]
-   },
-   "duracao_segundos": 90,
-   "alternativas": [
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "Gol",
-      "origem": "UDI",
-      "destino": "SDU",
-      "data": "2027-05-28",
-      "saida": "13:55",
-      "chegada": "17:15",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "Gol",
-      "origem": "SDU",
-      "destino": "UDI",
-      "data": "2027-05-30",
-      "saida": "07:55",
-      "chegada": "11:40",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "total": 1253,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-     "cidade_ida": "Uberlândia",
-     "cidade_volta": "Uberlândia",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "RAO",
-      "destino": "GIG",
-      "data": "2027-05-28",
-      "saida": "20:25",
-      "chegada": "00:05+1",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "RAO",
-      "data": "2027-05-30",
-      "saida": "05:50",
-      "chegada": "09:35",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "total": 1458,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-     "cidade_ida": "Ribeirão Preto",
-     "cidade_volta": "Ribeirão Preto",
-     "tarde": false,
      "mesma_cidade": true,
      "dentro_do_limite": false,
      "alternativa": true,
@@ -1690,31 +1370,70 @@
       "origem": "VCP",
       "destino": "GIG",
       "data": "2027-05-27",
-      "saida": "18:45",
-      "chegada": "19:55",
+      "saida": "09:25",
+      "chegada": "10:30",
       "conexoes": 0,
       "preco": null,
       "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
      },
      "volta": {
       "fonte": "maxmilhas",
-      "companhia": "Gol",
-      "origem": "GIG",
-      "destino": "VCP",
+      "companhia": "Azul",
+      "origem": "SDU",
+      "destino": "CGH",
       "data": "2027-05-30",
-      "saida": "07:30",
-      "chegada": "08:45",
+      "saida": "06:10",
+      "chegada": "07:20",
       "conexoes": 0,
       "preco": null,
       "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
      },
-     "total": 1076,
+     "total": 1683,
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC",
+     "obs": "preço no PIX; sem PIX R$ 1.941",
      "cidade_ida": "Campinas",
-     "cidade_volta": "Campinas",
+     "cidade_volta": "São Paulo",
+     "tarde": false,
+     "mesma_cidade": false,
+     "dentro_do_limite": false,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "maxmilhas",
+     "ida": {
+      "fonte": "maxmilhas",
+      "companhia": "Azul",
+      "origem": "SJP",
+      "destino": "GIG",
+      "data": "2027-05-27",
+      "saida": "16:35",
+      "chegada": "00:35+1",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC"
+     },
+     "volta": {
+      "fonte": "maxmilhas",
+      "companhia": "LATAM",
+      "origem": "GIG",
+      "destino": "SJP",
+      "data": "2027-05-30",
+      "saida": "05:50",
+      "chegada": "09:54",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC"
+     },
+     "total": 1657,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC",
+     "obs": "preço no PIX; sem PIX R$ 1.914",
+     "cidade_ida": "São José do Rio Preto",
+     "cidade_volta": "São José do Rio Preto",
      "tarde": false,
      "mesma_cidade": true,
-     "dentro_do_limite": true,
+     "dentro_do_limite": false,
      "alternativa": true,
      "outras_datas": true,
      "ida_cedo": false
@@ -1760,44 +1479,6 @@
      "fonte": "maxmilhas",
      "ida": {
       "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "SJP",
-      "destino": "GIG",
-      "data": "2027-05-27",
-      "saida": "10:45",
-      "chegada": "16:20",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "GIG",
-      "destino": "SJP",
-      "data": "2027-05-30",
-      "saida": "05:45",
-      "chegada": "12:35",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "total": 2657,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-27/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.794",
-     "cidade_ida": "São José do Rio Preto",
-     "cidade_volta": "São José do Rio Preto",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
       "companhia": "LATAM",
       "origem": "GRU",
       "destino": "GIG",
@@ -1824,6 +1505,81 @@
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
      "cidade_ida": "São Paulo",
      "cidade_volta": "São Paulo",
+     "tarde": false,
+     "mesma_cidade": true,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "maxmilhas",
+     "ida": {
+      "fonte": "maxmilhas",
+      "companhia": "LATAM",
+      "origem": "UDI",
+      "destino": "GIG",
+      "data": "2027-05-28",
+      "saida": "10:05",
+      "chegada": "17:45",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "volta": {
+      "fonte": "maxmilhas",
+      "companhia": "Gol",
+      "origem": "GIG",
+      "destino": "UDI",
+      "data": "2027-05-30",
+      "saida": "08:25",
+      "chegada": "11:40",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "total": 1219,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "cidade_ida": "Uberlândia",
+     "cidade_volta": "Uberlândia",
+     "tarde": false,
+     "mesma_cidade": true,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "maxmilhas",
+     "ida": {
+      "fonte": "maxmilhas",
+      "companhia": "LATAM",
+      "origem": "RAO",
+      "destino": "SDU",
+      "data": "2027-05-28",
+      "saida": "16:45",
+      "chegada": "21:25",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "volta": {
+      "fonte": "maxmilhas",
+      "companhia": "LATAM",
+      "origem": "GIG",
+      "destino": "RAO",
+      "data": "2027-05-30",
+      "saida": "05:50",
+      "chegada": "09:35",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "total": 1344,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "obs": "preço no PIX; sem PIX R$ 1.551",
+     "cidade_ida": "Ribeirão Preto",
+     "cidade_volta": "Ribeirão Preto",
      "tarde": false,
      "mesma_cidade": true,
      "dentro_do_limite": true,
@@ -1859,52 +1615,14 @@
       "preco": null,
       "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
      },
-     "total": 2072,
+     "total": 2073,
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.397",
      "cidade_ida": "Ribeirão Preto",
      "cidade_volta": "Ribeirão Preto",
      "tarde": false,
      "mesma_cidade": true,
      "dentro_do_limite": false,
      "alternativa": false
-    },
-    "2027-05-27|2027-05-30": {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "Gol",
-      "origem": "VCP",
-      "destino": "GIG",
-      "data": "2027-05-27",
-      "saida": "18:45",
-      "chegada": "19:55",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "Gol",
-      "origem": "GIG",
-      "destino": "VCP",
-      "data": "2027-05-30",
-      "saida": "07:30",
-      "chegada": "08:45",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
-     },
-     "total": 1076,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC",
-     "cidade_ida": "Campinas",
-     "cidade_volta": "Campinas",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
     },
     "2027-05-28|2027-05-30": {
      "fonte": "maxmilhas",
@@ -1942,6 +1660,44 @@
      "alternativa": true,
      "outras_datas": true,
      "ida_cedo": false
+    },
+    "2027-05-27|2027-05-30": {
+     "fonte": "maxmilhas",
+     "ida": {
+      "fonte": "maxmilhas",
+      "companhia": "Azul",
+      "origem": "GRU",
+      "destino": "SDU",
+      "data": "2027-05-27",
+      "saida": "12:05",
+      "chegada": "13:10",
+      "conexoes": 0,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
+     },
+     "volta": {
+      "fonte": "maxmilhas",
+      "companhia": "Azul",
+      "origem": "SDU",
+      "destino": "CGH",
+      "data": "2027-05-30",
+      "saida": "06:10",
+      "chegada": "07:20",
+      "conexoes": 0,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
+     },
+     "total": 1051,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC",
+     "obs": "preço no PIX; sem PIX R$ 1.205",
+     "cidade_ida": "São Paulo",
+     "cidade_volta": "São Paulo",
+     "tarde": false,
+     "mesma_cidade": true,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
     }
    },
    "melhores_pares": [
@@ -1952,28 +1708,40 @@
      864
     ],
     [
-     "Campinas",
+     "São Paulo",
      "2027-05-27",
      "2027-05-30",
-     1076
+     1051
     ],
     [
      "Uberlândia",
      "2027-05-28",
      "2027-05-30",
-     1253
+     1219
     ],
     [
      "Ribeirão Preto",
      "2027-05-28",
      "2027-05-30",
-     1458
+     1344
     ],
     [
      "Uberlândia",
      "2027-05-27",
      "2027-05-30",
-     1503
+     1485
+    ],
+    [
+     "São José do Rio Preto",
+     "2027-05-27",
+     "2027-05-30",
+     1657
+    ],
+    [
+     "Campinas",
+     "2027-05-27",
+     "2027-05-30",
+     1857
     ],
     [
      "Uberaba",
@@ -1982,28 +1750,16 @@
      1886
     ],
     [
-     "Ribeirão Preto",
-     "2027-05-26",
+     "São José do Rio Preto",
+     "2027-05-28",
      "2027-05-30",
-     2072
+     1901
     ],
     [
      "Ribeirão Preto",
-     "2027-05-27",
-     "2027-05-30",
-     2074
-    ],
-    [
-     "Uberaba",
-     "2027-05-27",
-     "2027-05-30",
-     2607
-    ],
-    [
-     "Campinas",
      "2027-05-26",
      "2027-05-30",
-     2613
+     2073
     ]
    ]
   }
@@ -2079,7 +1835,7 @@
    "dentro_do_limite": false,
    "alternativa": false
   },
-  "calculado_em": "2026-12-12T03:17-03:00"
+  "calculado_em": "2026-12-12T03:21-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": {
@@ -2301,7 +2057,7 @@
  },
  "ultima_busca": {
   "extras": {
-   "quando": "2026-12-12T01:30-03:00",
+   "quando": "2026-12-12T03:21-03:00",
    "fontes": {
     "maxmilhas": true
    },
@@ -2315,7 +2071,7 @@
    "encontrou_voos": true
   }
  },
- "atualizado_em": "2026-12-12T03:17-03:00",
+ "atualizado_em": "2026-12-12T03:21-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
@@ -2411,32 +2167,33 @@
     "fonte": "maxmilhas",
     "ida": {
      "fonte": "maxmilhas",
-     "companhia": "Gol",
-     "origem": "VCP",
-     "destino": "GIG",
+     "companhia": "Azul",
+     "origem": "GRU",
+     "destino": "SDU",
      "data": "2027-05-27",
-     "saida": "18:45",
-     "chegada": "19:55",
+     "saida": "12:05",
+     "chegada": "13:10",
      "conexoes": 0,
      "preco": null,
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
     },
     "volta": {
      "fonte": "maxmilhas",
-     "companhia": "Gol",
-     "origem": "GIG",
-     "destino": "VCP",
+     "companhia": "Azul",
+     "origem": "SDU",
+     "destino": "CGH",
      "data": "2027-05-30",
-     "saida": "07:30",
-     "chegada": "08:45",
+     "saida": "06:10",
+     "chegada": "07:20",
      "conexoes": 0,
      "preco": null,
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
     },
-    "total": 1076,
+    "total": 1051,
     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC",
-    "cidade_ida": "Campinas",
-    "cidade_volta": "Campinas",
+    "obs": "preço no PIX; sem PIX R$ 1.205",
+    "cidade_ida": "São Paulo",
+    "cidade_volta": "São Paulo",
     "tarde": false,
     "mesma_cidade": true,
     "dentro_do_limite": true,

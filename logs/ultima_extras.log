@@ -1,32 +1,51 @@
-Rodada extras (comparacao) em 12/12/2026 01:30 (Brasília)
+Rodada extras (comparacao) em 12/12/2026 03:21 (Brasília)
 
 ▶ MaxMilhas — origens: Ribeirão Preto, São Paulo, Campinas; conferindo também os dias mais baratos do Google
-    MaxMilhas RAO 26/05–30/05: 2 respostas do site, ofertas por resposta: [0, 92]
-    MaxMilhas RAO 26/05–30/05: 72 ofertas de ida e volta
-    MaxMilhas SAO 26/05–30/05: 1 respostas do site, ofertas por resposta: [62]
-    MaxMilhas SAO 26/05–30/05: 572 ofertas de ida e volta
-    MaxMilhas RAO 27/05–30/05: 4 respostas do site, ofertas por resposta: [0, 32, 2, 89]
-    MaxMilhas RAO 27/05–30/05: 148 ofertas de ida e volta
-    ⚠️ Mais baratas mudando datas/horários: São Paulo R$ 864 (ida 28/05 20:15, volta 30/05 06:10); São Paulo R$ 864 (ida 28/05 23:05, volta 30/05 06:10); Campinas R$ 1.076 (ida 27/05 18:45, volta 30/05 07:30)
-  ✔ MaxMilhas: 927 ofertas lidas, 34 dentro das regras; melhor R$ 2.072 (com volta à tarde: R$ 2.613)
+    MaxMilhas RAO 26/05–30/05: 12 ofertas lidas direto da página
+    MaxMilhas SAO 26/05–30/05: 3 ofertas lidas direto da página
+    MaxMilhas UDI 28/05–30/05: 5 ofertas lidas direto da página
+    MaxMilhas SAO 27/05–30/05: 2 respostas do site, ofertas por resposta: [144, 150]
+    MaxMilhas SAO 27/05–30/05: 1412 ofertas de ida e volta
+    MaxMilhas SJP 28/05–30/05: 1 respostas do site, ofertas por resposta: [57]
+    MaxMilhas SJP 28/05–30/05: 90 ofertas de ida e volta
+    MaxMilhas RAO 28/05–30/05: 3 respostas do site, ofertas por resposta: [0, 114, 72]
+    MaxMilhas RAO 28/05–30/05: 156 ofertas de ida e volta
+    MaxMilhas UDI 27/05–30/05: 3 respostas do site, ofertas por resposta: [22, 65, 9]
+    MaxMilhas UDI 27/05–30/05: 236 ofertas de ida e volta
+    MaxMilhas SJP 27/05–30/05: 3 respostas do site, ofertas por resposta: [46, 17, 38]
+    MaxMilhas SJP 27/05–30/05: 162 ofertas de ida e volta
+    ⚠️ Mais baratas mudando datas/horários: São Paulo R$ 864 (ida 28/05 20:15, volta 30/05 06:10); São Paulo R$ 864 (ida 28/05 23:05, volta 30/05 06:10); São Paulo R$ 1.051 (ida 27/05 12:05, volta 30/05 06:10)
+  ✔ MaxMilhas: 2144 ofertas lidas, 2 dentro das regras; melhor R$ 2.073 (com volta à tarde: —)
 Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
 ---- texto do aviso ----
-🔎 **Comparação com a MaxMilhas** (pedida porque o Google achou preço até o limite)
+⚠️ **ACHEI PASSAGEM ATÉ R$ 1.400, mas em OUTRAS DATAS ou horários** (fora da ida 26/05 à noite / volta 30/05)
 
-Oferta do Google:
-💰 **R$ 2.408** ida + volta — Google Voos
-Ida 26/05: LATAM RAO→GIG 20:25→00:05+1 (1 conexão) · R$ 993
-Volta 30/05: Azul SDU→RAO 13:45→19:20 (1 conexão) · R$ 1.415
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNSQU9yBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1JBT0ABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+💰 **R$ 1.051** ida + volta — MaxMilhas  ⚠️ OUTRAS DATAS: ida 27/05, volta 30/05; volta FORA da tarde
+Ida 27/05: Azul GRU→SDU 12:05→13:10 (direto)
+Volta 30/05: Azul SDU→CGH 06:10→07:20 (direto)
+(preço no PIX; sem PIX R$ 1.205)
+<https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC>
 
-**Melhor preço em cada fonte:**
-• Google Voos: R$ 2.408 — lido 12/12 01:23
-• MaxMilhas: R$ 2.613 — lido 12/12 01:30
+💰 **R$ 1.219** ida + volta — MaxMilhas  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
+Ida 28/05: LATAM UDI→GIG 10:05→17:45 (1 conexão)
+Volta 30/05: Gol GIG→UDI 08:25→11:40 (1 conexão)
+<https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC>
+
+💰 **R$ 1.344** ida + volta — MaxMilhas  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
+Ida 28/05: LATAM RAO→SDU 16:45→21:25 (1 conexão)
+Volta 30/05: LATAM GIG→RAO 05:50→09:35 (1 conexão)
+(preço no PIX; sem PIX R$ 1.551)
+<https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC>
+
+**Preço em cada site:**
+• Google Voos: R$ 2.071 — lido 12/12 03:17
+
+Preço por 1 adulto. Confira no site antes de comprar.
 ------------------------
 
 Resumo: MaxMilhas=ok
 Melhor agora:
-💰 **R$ 2.408** ida + volta — Google Voos
-Ida 26/05: LATAM RAO→GIG 20:25→00:05+1 (1 conexão) · R$ 993
-Volta 30/05: Azul SDU→RAO 13:45→19:20 (1 conexão) · R$ 1.415
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNSQU9yBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1JBT0ABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+💰 **R$ 2.071** ida + volta — Google Voos
+Ida 26/05: Gol GRU→GIG 22:30→23:30 (direto) · R$ 1.205
+Volta 30/05: Gol SDU→CGH 13:30→14:35 (direto) · R$ 866
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
