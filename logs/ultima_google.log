@@ -1,21 +1,16 @@
-Rodada google (agendado) em 14/12/2026 17:45 (Brasília)
+Rodada google (agendado) em 14/12/2026 18:50 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-    ida 26/05 SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 1)
-    ida 26/05 SJP/RAO: 253 voos
-    ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de São Paulo e mais 2 a Rio de Janeiro e mais 1 | Google Voo'
-    ida 26/05 GRU/CGH/VCP: 286 voos
-    ida 26/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
+    ida 26/05 SJP/RAO: 254 voos
+    ida 26/05 GRU/CGH/VCP: 295 voos
     ida 26/05 UDI/UBA: 247 voos
-    volta 30/05 SJP/RAO: 232 voos
-    volta 30/05 GRU/CGH/VCP: o Google respondeu 'Algo deu errado' (tentativa 1)
-    volta 30/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de Rio de Janeiro e mais 1 a São Paulo e mais 2 | Google Voo'
-    volta 30/05 UDI/UBA: 199 voos
-    ida 28/05 UDI/UBA: 204 voos
-    ida 27/05 SJP/RAO: 222 voos
-    ida 28/05 GRU/CGH/VCP: 290 voos
-    Nova passada nas 1 páginas que falharam, depois de 45 s
+    volta 30/05 SJP/RAO: 230 voos
     volta 30/05 GRU/CGH/VCP: 292 voos
+    volta 30/05 UDI/UBA: 196 voos
+    ida 27/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de São Paulo e mais 2 a Rio de Janeiro e mais 1 | Google Voo'
+    ida 27/05 GRU/CGH/VCP: 290 voos
+    ida 27/05 UDI/UBA: 218 voos
+    ida 28/05 SJP/RAO: 230 voos
     Resumo Google: 9 páginas lidas agora, 0 reaproveitadas, 0 sem leitura; outras datas: 6 de 6 páginas com leitura válida
     ⚠️ Mais baratas mudando datas/horários: São Paulo R$ 998 (ida 28/05 18:40, volta 30/05 06:00); São Paulo R$ 998 (ida 28/05 22:30, volta 30/05 06:00); São Paulo R$ 1.015 (ida 28/05 18:40, volta 30/05 10:35)
   ✔ Google Voos: 1216 ofertas lidas, 160 dentro das regras; melhor R$ 1.661 (com volta à tarde: R$ 1.729)
@@ -23,18 +18,18 @@ Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
 ---- texto do aviso ----
 ⚠️ **ACHEI PASSAGEM ATÉ R$ 1.400, mas em OUTRAS DATAS ou horários** (fora da ida 26/05 à noite / volta 30/05)
 
-💰 **R$ 998** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
-Ida 28/05: Gol GRU→GIG 18:40→19:45 (direto) · R$ 303
-Volta 30/05: Gol SDU→CGH 06:00→07:05 (direto) · R$ 695
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA0NHSEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+💰 **R$ 1.199** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
+Ida 28/05: LATAM SJP→SDU 10:35→22:10 (1 conexão) · R$ 414
+Volta 30/05: Gol SDU→SJP 06:00→11:05 (1 conexão) · R$ 785
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNTSlByBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1NKUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
 
-💰 **R$ 1.392** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
-Ida 28/05: LATAM RAO→SDU 16:45→22:25 (1 conexão) · R$ 346
-Volta 30/05: LATAM GIG→RAO 04:05→16:00 (1 conexão) · R$ 1.046
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNSQU9yBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1JBT0ABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+💰 **R$ 1.385** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
+Ida 28/05: LATAM RAO→SDU 16:45→22:25 (1 conexão) · R$ 341
+Volta 30/05: LATAM SDU→RAO 09:40→19:45 (1 conexão) · R$ 1.044
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNSQU9yBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1JBT0ABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
 
 **Preço em cada site:**
-• MaxMilhas: R$ 2.263 — lido 14/12 15:03
+• MaxMilhas: sem preço válido (ok)
 
 Vou pesquisar agora na MaxMilhas para comparar e te mando o resultado.
 
