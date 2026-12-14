@@ -1069,11 +1069,11 @@
   "maxmilhas": {
    "rotulo": "MaxMilhas",
    "status": "ok",
-   "ultima_ok": "2026-12-13T22:09-03:00",
-   "ultima_tentativa": "2026-12-13T22:09-03:00",
+   "ultima_ok": "2026-12-13T23:57-03:00",
+   "ultima_tentativa": "2026-12-13T23:57-03:00",
    "primeira_tentativa": "2026-12-08T20:57-03:00",
    "ultimo_erro": null,
-   "ultima_leitura": "2026-12-13T22:09-03:00",
+   "ultima_leitura": "2026-12-13T23:57-03:00",
    "melhor": null,
    "melhor_tarde": null,
    "ofertas": [],
@@ -1087,41 +1087,41 @@
      "RAO 2027-05-26/2027-05-30"
     ]
    },
-   "duracao_segundos": 100,
+   "duracao_segundos": 99,
    "alternativas": [
     {
      "fonte": "maxmilhas",
      "ida": {
       "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
+      "companhia": "Azul",
+      "origem": "UBA",
+      "destino": "SDU",
       "data": "2027-05-28",
-      "saida": "17:20",
-      "chegada": "18:20",
-      "conexoes": 0,
+      "saida": "11:00",
+      "chegada": "18:40",
+      "conexoes": 1,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC"
      },
      "volta": {
       "fonte": "maxmilhas",
-      "companhia": "Gol",
-      "origem": "SDU",
-      "destino": "CGH",
+      "companhia": "LATAM",
+      "origem": "GIG",
+      "destino": "UBA",
       "data": "2027-05-30",
-      "saida": "06:00",
-      "chegada": "07:05",
-      "conexoes": 0,
+      "saida": "05:25",
+      "chegada": "09:40",
+      "conexoes": 1,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC"
      },
-     "total": 896,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
+     "total": 1860,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "cidade_ida": "Uberaba",
+     "cidade_volta": "Uberaba",
      "tarde": false,
      "mesma_cidade": true,
-     "dentro_do_limite": true,
+     "dentro_do_limite": false,
      "alternativa": true,
      "outras_datas": true,
      "ida_cedo": false
@@ -1168,35 +1168,35 @@
      "fonte": "maxmilhas",
      "ida": {
       "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "UBA",
-      "destino": "SDU",
+      "companhia": "LATAM",
+      "origem": "GRU",
+      "destino": "GIG",
       "data": "2027-05-28",
-      "saida": "11:00",
-      "chegada": "18:40",
-      "conexoes": 1,
+      "saida": "17:20",
+      "chegada": "18:20",
+      "conexoes": 0,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
      },
      "volta": {
       "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "UBA",
+      "companhia": "Gol",
+      "origem": "SDU",
+      "destino": "CGH",
       "data": "2027-05-30",
-      "saida": "05:25",
-      "chegada": "09:40",
-      "conexoes": 1,
+      "saida": "06:00",
+      "chegada": "07:05",
+      "conexoes": 0,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
      },
-     "total": 1860,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-     "cidade_ida": "Uberaba",
-     "cidade_volta": "Uberaba",
+     "total": 896,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "cidade_ida": "São Paulo",
+     "cidade_volta": "São Paulo",
      "tarde": false,
      "mesma_cidade": true,
-     "dentro_do_limite": false,
+     "dentro_do_limite": true,
      "alternativa": true,
      "outras_datas": true,
      "ida_cedo": false
@@ -1475,7 +1475,7 @@
    "dentro_do_limite": false,
    "alternativa": false
   },
-  "calculado_em": "2026-12-13T23:46-03:00"
+  "calculado_em": "2026-12-13T23:57-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": {
@@ -1701,7 +1701,7 @@
  },
  "ultima_busca": {
   "extras": {
-   "quando": "2026-12-13T22:09-03:00",
+   "quando": "2026-12-13T23:57-03:00",
    "fontes": {
     "maxmilhas": true
    },
@@ -1715,7 +1715,7 @@
    "encontrou_voos": true
   }
  },
- "atualizado_em": "2026-12-13T23:46-03:00",
+ "atualizado_em": "2026-12-13T23:57-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
