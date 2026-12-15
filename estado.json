@@ -117,7 +117,8 @@
   "google|2027-05-28 Gol UDI-SDU 13:55|2027-05-30 Gol SDU-SJP 06:00": 1225,
   "google|2027-05-28 LATAM UBA-GIG 10:20|2027-05-30 Gol SDU-SJP 06:00": 1236,
   "google|2027-05-27 LATAM UDI-GIG 15:30|2027-05-30 Gol SDU-SJP 06:00": 1395,
-  "maxmilhas|2027-05-28 Azul SJP-SDU 13:05|2027-05-30 Azul GIG-SJP 09:40": 1189
+  "maxmilhas|2027-05-28 Azul SJP-SDU 13:05|2027-05-30 Azul GIG-SJP 09:40": 1189,
+  "maxmilhas|2027-05-28 Gol CGH-SDU 13:50|2027-05-30 Gol GIG-VCP 07:30": 876
  },
  "ultimo_resumo": "2026-12-14",
  "fontes": {
@@ -1201,402 +1202,83 @@
   "maxmilhas": {
    "rotulo": "MaxMilhas",
    "status": "ok",
-   "ultima_ok": "2026-12-15T13:40-03:00",
-   "ultima_tentativa": "2026-12-15T13:40-03:00",
+   "ultima_ok": "2026-12-15T14:21-03:00",
+   "ultima_tentativa": "2026-12-15T14:21-03:00",
    "primeira_tentativa": "2026-12-08T20:57-03:00",
    "ultimo_erro": null,
-   "ultima_leitura": "2026-12-15T13:40-03:00",
-   "melhor": {
-    "fonte": "maxmilhas",
-    "ida": {
-     "fonte": "maxmilhas",
-     "companhia": "LATAM",
-     "origem": "GRU",
-     "destino": "GIG",
-     "data": "2027-05-26",
-     "saida": "23:05",
-     "chegada": "00:05+1",
-     "conexoes": 0,
-     "preco": null,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-    },
-    "volta": {
-     "fonte": "maxmilhas",
-     "companhia": "LATAM",
-     "origem": "GIG",
-     "destino": "GRU",
-     "data": "2027-05-30",
-     "saida": "17:35",
-     "chegada": "18:45",
-     "conexoes": 0,
-     "preco": null,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-    },
-    "total": 2383,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-    "obs": "preço no PIX; sem PIX R$ 2.505",
-    "cidade_ida": "São Paulo",
-    "cidade_volta": "São Paulo",
-    "tarde": true,
-    "mesma_cidade": true,
-    "dentro_do_limite": false,
-    "alternativa": false
-   },
-   "melhor_tarde": {
-    "fonte": "maxmilhas",
-    "ida": {
-     "fonte": "maxmilhas",
-     "companhia": "LATAM",
-     "origem": "GRU",
-     "destino": "GIG",
-     "data": "2027-05-26",
-     "saida": "23:05",
-     "chegada": "00:05+1",
-     "conexoes": 0,
-     "preco": null,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-    },
-    "volta": {
-     "fonte": "maxmilhas",
-     "companhia": "LATAM",
-     "origem": "GIG",
-     "destino": "GRU",
-     "data": "2027-05-30",
-     "saida": "17:35",
-     "chegada": "18:45",
-     "conexoes": 0,
-     "preco": null,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-    },
-    "total": 2383,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-    "obs": "preço no PIX; sem PIX R$ 2.505",
-    "cidade_ida": "São Paulo",
-    "cidade_volta": "São Paulo",
-    "tarde": true,
-    "mesma_cidade": true,
-    "dentro_do_limite": false,
-    "alternativa": false
-   },
-   "ofertas": [
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "GRU",
-      "data": "2027-05-30",
-      "saida": "17:35",
-      "chegada": "18:45",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2383,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.505",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": true,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "GRU",
-      "data": "2027-05-30",
-      "saida": "04:05",
-      "chegada": "05:25",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2383,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.505",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "GRU",
-      "data": "2027-05-30",
-      "saida": "05:25",
-      "chegada": "06:45",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2383,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.505",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "GRU",
-      "data": "2027-05-30",
-      "saida": "07:25",
-      "chegada": "08:45",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2383,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.505",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "GRU",
-      "data": "2027-05-30",
-      "saida": "11:25",
-      "chegada": "12:35",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2383,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.505",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "GRU",
-      "data": "2027-05-30",
-      "saida": "19:30",
-      "chegada": "20:45",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2383,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.505",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "GRU",
-      "data": "2027-05-30",
-      "saida": "21:20",
-      "chegada": "22:30",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2383,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.505",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "SDU",
-      "destino": "CGH",
-      "data": "2027-05-30",
-      "saida": "06:05",
-      "chegada": "07:15",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2390,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.511",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    }
-   ],
+   "ultima_leitura": "2026-12-15T14:21-03:00",
+   "melhor": null,
+   "melhor_tarde": null,
+   "ofertas": [],
    "alerta_sem_funcionar_enviado": false,
-   "total_ofertas_lidas": 1746,
-   "total_ofertas_validas": 29,
+   "total_ofertas_lidas": 228,
+   "total_ofertas_validas": 0,
    "detalhes": {
-    "buscas_lidas": 5,
-    "buscas_reaproveitadas": 10,
+    "buscas_lidas": 8,
+    "buscas_reaproveitadas": 7,
     "buscas": [
-     "SJP 2027-05-26/2027-05-30",
      "RAO 2027-05-26/2027-05-30",
      "SAO 2027-05-26/2027-05-30",
-     "UDI 2027-05-26/2027-05-30",
-     "UBA 2027-05-26/2027-05-30"
+     "SAO 2027-05-28/2027-05-30",
+     "SAO 2027-05-27/2027-05-30",
+     "UDI 2027-05-28/2027-05-30",
+     "UBA 2027-05-28/2027-05-30",
+     "UDI 2027-05-27/2027-05-30",
+     "UBA 2027-05-27/2027-05-30"
     ]
    },
-   "duracao_segundos": 232,
+   "duracao_segundos": 707,
    "alternativas": [
     {
      "fonte": "maxmilhas",
      "ida": {
       "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "CGH",
-      "destino": "SDU",
+      "companhia": "LATAM",
+      "origem": "RAO",
+      "destino": "GIG",
       "data": "2027-05-28",
-      "saida": "11:20",
-      "chegada": "12:20",
+      "saida": "20:25",
+      "chegada": "00:05+1",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "volta": {
+      "fonte": "maxmilhas",
+      "companhia": "LATAM",
+      "origem": "GIG",
+      "destino": "RAO",
+      "data": "2027-05-30",
+      "saida": "07:25",
+      "chegada": "16:00",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "total": 1639,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "cidade_ida": "Ribeirão Preto",
+     "cidade_volta": "Ribeirão Preto",
+     "tarde": false,
+     "mesma_cidade": true,
+     "dentro_do_limite": false,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "maxmilhas",
+     "ida": {
+      "fonte": "maxmilhas",
+      "companhia": "Azul",
+      "origem": "GRU",
+      "destino": "SDU",
+      "data": "2027-05-27",
+      "saida": "12:05",
+      "chegada": "13:10",
       "conexoes": 0,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
      },
      "volta": {
       "fonte": "maxmilhas",
@@ -1604,19 +1286,93 @@
       "origem": "SDU",
       "destino": "CGH",
       "data": "2027-05-30",
-      "saida": "07:15",
-      "chegada": "08:25",
+      "saida": "06:10",
+      "chegada": "07:20",
       "conexoes": 0,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
      },
-     "total": 797,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "total": 1097,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC",
      "cidade_ida": "São Paulo",
      "cidade_volta": "São Paulo",
      "tarde": false,
      "mesma_cidade": true,
      "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "maxmilhas",
+     "ida": {
+      "fonte": "maxmilhas",
+      "companhia": "Gol",
+      "origem": "CGH",
+      "destino": "SDU",
+      "data": "2027-05-28",
+      "saida": "13:50",
+      "chegada": "14:50",
+      "conexoes": 0,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "volta": {
+      "fonte": "maxmilhas",
+      "companhia": "Gol",
+      "origem": "GIG",
+      "destino": "VCP",
+      "data": "2027-05-30",
+      "saida": "07:30",
+      "chegada": "08:45",
+      "conexoes": 0,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "total": 876,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "cidade_ida": "São Paulo",
+     "cidade_volta": "Campinas",
+     "tarde": false,
+     "mesma_cidade": false,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "maxmilhas",
+     "ida": {
+      "fonte": "maxmilhas",
+      "companhia": "Azul",
+      "origem": "UBA",
+      "destino": "SDU",
+      "data": "2027-05-28",
+      "saida": "11:00",
+      "chegada": "18:40",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "volta": {
+      "fonte": "maxmilhas",
+      "companhia": "Azul",
+      "origem": "SDU",
+      "destino": "UBA",
+      "data": "2027-05-30",
+      "saida": "06:20",
+      "chegada": "10:30",
+      "conexoes": 1,
+      "preco": null,
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     },
+     "total": 2916,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "cidade_ida": "Uberaba",
+     "cidade_volta": "Uberaba",
+     "tarde": false,
+     "mesma_cidade": true,
+     "dentro_do_limite": false,
      "alternativa": true,
      "outras_datas": true,
      "ida_cedo": false
@@ -1663,127 +1419,15 @@
      "fonte": "maxmilhas",
      "ida": {
       "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "RAO",
-      "destino": "GIG",
-      "data": "2027-05-28",
-      "saida": "20:25",
-      "chegada": "00:05+1",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "RAO",
-      "data": "2027-05-30",
-      "saida": "07:25",
-      "chegada": "16:00",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "total": 1639,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/RAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-     "cidade_ida": "Ribeirão Preto",
-     "cidade_volta": "Ribeirão Preto",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "UBA",
-      "destino": "SDU",
-      "data": "2027-05-28",
-      "saida": "10:20",
-      "chegada": "16:35",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "UBA",
-      "data": "2027-05-30",
-      "saida": "04:05",
-      "chegada": "09:40",
-      "conexoes": 1,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "total": 1979,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UBA/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.077",
-     "cidade_ida": "Uberaba",
-     "cidade_volta": "Uberaba",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "VCP",
-      "destino": "SDU",
-      "data": "2027-05-28",
-      "saida": "17:20",
-      "chegada": "18:25",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "Azul",
-      "origem": "SDU",
-      "destino": "CGH",
-      "data": "2027-05-30",
-      "saida": "07:15",
-      "chegada": "08:25",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
-     },
-     "total": 811,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-     "cidade_ida": "Campinas",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": false,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
       "companhia": "Azul",
       "origem": "UDI",
-      "destino": "GIG",
-      "data": "2027-05-27",
-      "saida": "19:05",
-      "chegada": "00:35+1",
+      "destino": "SDU",
+      "data": "2027-05-28",
+      "saida": "11:15",
+      "chegada": "18:25",
       "conexoes": 1,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-27/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC"
      },
      "volta": {
       "fonte": "maxmilhas",
@@ -1795,11 +1439,11 @@
       "chegada": "11:40",
       "conexoes": 1,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-27/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC"
      },
-     "total": 1532,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-27/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 1.656",
+     "total": 1464,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/UDI/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "obs": "preço no PIX; sem PIX R$ 1.582",
      "cidade_ida": "Uberlândia",
      "cidade_volta": "Uberlândia",
      "tarde": false,
@@ -1811,72 +1455,37 @@
     }
    ],
    "grade": {
-    "2027-05-26|2027-05-30": {
-     "fonte": "maxmilhas",
-     "ida": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-26",
-      "saida": "23:05",
-      "chegada": "00:05+1",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "volta": {
-      "fonte": "maxmilhas",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "GRU",
-      "data": "2027-05-30",
-      "saida": "17:35",
-      "chegada": "18:45",
-      "conexoes": 0,
-      "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC"
-     },
-     "total": 2383,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-26/2027-05-30/1/0/0/EC",
-     "obs": "preço no PIX; sem PIX R$ 2.505",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": true,
-     "mesma_cidade": true,
-     "dentro_do_limite": false,
-     "alternativa": false
-    },
     "2027-05-28|2027-05-30": {
      "fonte": "maxmilhas",
      "ida": {
       "fonte": "maxmilhas",
       "companhia": "Azul",
-      "origem": "CGH",
+      "origem": "SJP",
       "destino": "SDU",
       "data": "2027-05-28",
-      "saida": "11:20",
-      "chegada": "12:20",
-      "conexoes": 0,
+      "saida": "13:05",
+      "chegada": "18:25",
+      "conexoes": 1,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-28/2027-05-30/1/0/0/EC"
      },
      "volta": {
       "fonte": "maxmilhas",
       "companhia": "Azul",
-      "origem": "SDU",
-      "destino": "CGH",
+      "origem": "GIG",
+      "destino": "SJP",
       "data": "2027-05-30",
-      "saida": "07:15",
-      "chegada": "08:25",
-      "conexoes": 0,
+      "saida": "09:40",
+      "chegada": "14:45",
+      "conexoes": 1,
       "preco": null,
-      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-28/2027-05-30/1/0/0/EC"
      },
-     "total": 797,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
+     "total": 1189,
+     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SJP/RIO/2027-05-28/2027-05-30/1/0/0/EC",
+     "obs": "preço no PIX; sem PIX R$ 1.286",
+     "cidade_ida": "São José do Rio Preto",
+     "cidade_volta": "São José do Rio Preto",
      "tarde": false,
      "mesma_cidade": true,
      "dentro_do_limite": true,
@@ -1904,13 +1513,13 @@
       "origem": "SDU",
       "destino": "CGH",
       "data": "2027-05-30",
-      "saida": "07:15",
-      "chegada": "08:25",
+      "saida": "06:10",
+      "chegada": "07:20",
       "conexoes": 0,
       "preco": null,
       "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
      },
-     "total": 1078,
+     "total": 1097,
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC",
      "cidade_ida": "São Paulo",
      "cidade_volta": "São Paulo",
@@ -1925,15 +1534,9 @@
    "melhores_pares": [
     [
      "São Paulo",
-     "2027-05-28",
-     "2027-05-30",
-     797
-    ],
-    [
-     "São Paulo",
      "2027-05-27",
      "2027-05-30",
-     1078
+     1097
     ],
     [
      "São José do Rio Preto",
@@ -1943,9 +1546,9 @@
     ],
     [
      "Uberlândia",
-     "2027-05-27",
+     "2027-05-28",
      "2027-05-30",
-     1532
+     1464
     ],
     [
      "Ribeirão Preto",
@@ -1955,15 +1558,9 @@
     ],
     [
      "Uberlândia",
-     "2027-05-28",
+     "2027-05-27",
      "2027-05-30",
-     1667
-    ],
-    [
-     "Uberaba",
-     "2027-05-28",
-     "2027-05-30",
-     1979
+     1666
     ],
     [
      "Ribeirão Preto",
@@ -1972,16 +1569,16 @@
      2215
     ],
     [
-     "São Paulo",
-     "2027-05-26",
+     "Uberaba",
+     "2027-05-28",
      "2027-05-30",
-     2383
+     2916
     ],
     [
      "Uberaba",
      "2027-05-27",
      "2027-05-30",
-     3788
+     3475
     ]
    ]
   }
@@ -2057,7 +1654,7 @@
    "dentro_do_limite": false,
    "alternativa": false
   },
-  "calculado_em": "2026-12-15T14:16-03:00"
+  "calculado_em": "2026-12-15T14:21-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": {
@@ -2280,11 +1877,11 @@
  },
  "ultima_busca": {
   "extras": {
-   "quando": "2026-12-15T13:40-03:00",
+   "quando": "2026-12-15T14:21-03:00",
    "fontes": {
     "maxmilhas": true
    },
-   "encontrou_voos": true
+   "encontrou_voos": false
   },
   "google": {
    "quando": "2026-12-15T14:16-03:00",
@@ -2294,7 +1891,7 @@
    "encontrou_voos": true
   }
  },
- "atualizado_em": "2026-12-15T14:16-03:00",
+ "atualizado_em": "2026-12-15T14:21-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
@@ -2350,35 +1947,35 @@
     "alternativa": false
    },
    "2027-05-28|2027-05-30": {
-    "fonte": "maxmilhas",
+    "fonte": "google",
     "ida": {
-     "fonte": "maxmilhas",
-     "companhia": "Azul",
-     "origem": "CGH",
+     "fonte": "google",
+     "companhia": "LATAM",
+     "origem": "VCP",
      "destino": "SDU",
      "data": "2027-05-28",
      "saida": "11:20",
-     "chegada": "12:20",
-     "conexoes": 0,
-     "preco": null,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     "chegada": "22:10",
+     "conexoes": 1,
+     "preco": 250,
+     "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjhqBwgBEgNHUlVqBwgBEgNDR0hqBwgBEgNWQ1ByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
     },
     "volta": {
-     "fonte": "maxmilhas",
-     "companhia": "Azul",
-     "origem": "SDU",
-     "destino": "CGH",
+     "fonte": "google",
+     "companhia": "Gol",
+     "origem": "GIG",
+     "destino": "VCP",
      "data": "2027-05-30",
-     "saida": "07:15",
-     "chegada": "08:25",
+     "saida": "07:30",
+     "chegada": "08:45",
      "conexoes": 0,
-     "preco": null,
-     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+     "preco": 584,
+     "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
     },
-    "total": 797,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-    "cidade_ida": "São Paulo",
-    "cidade_volta": "São Paulo",
+    "total": 834,
+    "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNWQ1ByBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+    "cidade_ida": "Campinas",
+    "cidade_volta": "Campinas",
     "tarde": false,
     "mesma_cidade": true,
     "dentro_do_limite": true,
@@ -2406,13 +2003,13 @@
      "origem": "SDU",
      "destino": "CGH",
      "data": "2027-05-30",
-     "saida": "07:15",
-     "chegada": "08:25",
+     "saida": "06:10",
+     "chegada": "07:20",
      "conexoes": 0,
      "preco": null,
      "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC"
     },
-    "total": 1078,
+    "total": 1097,
     "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-27/2027-05-30/1/0/0/EC",
     "cidade_ida": "São Paulo",
     "cidade_volta": "São Paulo",
@@ -2425,35 +2022,35 @@
    }
   },
   "melhor": {
-   "fonte": "maxmilhas",
+   "fonte": "google",
    "ida": {
-    "fonte": "maxmilhas",
-    "companhia": "Azul",
-    "origem": "CGH",
+    "fonte": "google",
+    "companhia": "LATAM",
+    "origem": "VCP",
     "destino": "SDU",
     "data": "2027-05-28",
     "saida": "11:20",
-    "chegada": "12:20",
-    "conexoes": 0,
-    "preco": null,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+    "chegada": "22:10",
+    "conexoes": 1,
+    "preco": 250,
+    "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjhqBwgBEgNHUlVqBwgBEgNDR0hqBwgBEgNWQ1ByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
    },
    "volta": {
-    "fonte": "maxmilhas",
-    "companhia": "Azul",
-    "origem": "SDU",
-    "destino": "CGH",
+    "fonte": "google",
+    "companhia": "Gol",
+    "origem": "GIG",
+    "destino": "VCP",
     "data": "2027-05-30",
-    "saida": "07:15",
-    "chegada": "08:25",
+    "saida": "07:30",
+    "chegada": "08:45",
     "conexoes": 0,
-    "preco": null,
-    "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC"
+    "preco": 584,
+    "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
    },
-   "total": 797,
-   "link": "https://www.maxmilhas.com.br/busca-passagens-aereas/RT/SAO/RIO/2027-05-28/2027-05-30/1/0/0/EC",
-   "cidade_ida": "São Paulo",
-   "cidade_volta": "São Paulo",
+   "total": 834,
+   "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNWQ1ByBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+   "cidade_ida": "Campinas",
+   "cidade_volta": "Campinas",
    "tarde": false,
    "mesma_cidade": true,
    "dentro_do_limite": true,
