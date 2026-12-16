@@ -1,30 +1,45 @@
-Rodada google (agendado) em 15/12/2026 19:59 (Brasília)
+Rodada google (agendado) em 15/12/2026 21:05 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-    ida 26/05 SJP/RAO: 238 voos
-    ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de São Paulo e mais 2 a Rio de Janeiro e mais 1 | Google Voo'
-    ida 26/05 GRU/CGH/VCP: o Google respondeu 'Algo deu errado' (tentativa 2)
-    ida 26/05 UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 1)
-    ida 26/05 UDI/UBA: 228 voos
-    volta 30/05 SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 1)
-    volta 30/05 SJP/RAO: 229 voos
-    volta 30/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de Rio de Janeiro e mais 1 a São Paulo e mais 2 | Google Voo'
-    volta 30/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de Rio de Janeiro e mais 1 a São Paulo e mais 2 | Google Voo'
-    volta 30/05 UDI/UBA: o Google respondeu 'Algo deu errado' (tentativa 1)
-    volta 30/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Rio de Janeiro e mais 1 a Uberlândia e mais 1 | Google Vo'
-    ida 27/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de São Paulo e mais 2 a Rio de Janeiro e mais 1 | Google Voo'
-    ida 27/05 GRU/CGH/VCP: o Google respondeu 'Algo deu errado' (tentativa 2)
-    ida 28/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de São Paulo e mais 2 a Rio de Janeiro e mais 1 | Google Voo'
-    ida 28/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de São Paulo e mais 2 a Rio de Janeiro e mais 1 | Google Voo'
-    ida 27/05 SJP/RAO: 225 voos
-    ida 26/05 GRU/CGH/VCP: usando a leitura das 17:08
-    volta 30/05 GRU/CGH/VCP: usando a leitura das 17:08
-    volta 30/05 UDI/UBA: usando a leitura das 18:38
-    Resumo Google: 4 páginas lidas agora, 3 reaproveitadas, 2 sem leitura; outras datas: 6 de 6 páginas com leitura válida
-    ⚠️ Mais baratas mudando datas/horários: Campinas R$ 834 (ida 28/05 11:20, volta 30/05 07:30); Campinas R$ 834 (ida 28/05 17:45, volta 30/05 07:30); Campinas R$ 839 (ida 28/05 17:50, volta 30/05 07:30)
-  ✔ Google Voos: 1216 ofertas lidas, 160 dentro das regras; melhor R$ 1.447 (com volta à tarde: R$ 1.729)
+  ✖ Google Voos: BLOQUEADA (página de verificação anti-robô ('tráfego incomum')). Seguindo para a próxima fonte.
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+📋 **Resumo diário — passagens para o Rio**
 
-Resumo: Google Voos=ok
+Melhor com volta à tarde:
+💰 **R$ 1.729** ida + volta — Google Voos
+Ida 26/05: Azul VCP→GIG 23:20→00:25+1 (direto) · R$ 863
+Volta 30/05: Azul GIG→VCP 13:20→14:35 (direto) · R$ 866
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNWQ1ByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+Melhor de todas:
+💰 **R$ 1.447** ida + volta — Google Voos  ⚠️ volta FORA da tarde
+Ida 26/05: Azul VCP→GIG 23:20→00:25+1 (direto) · R$ 863
+Volta 30/05: Gol GIG→VCP 07:30→08:45 (direto) · R$ 584
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNWQ1ByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+**Por fonte:**
+• Google Voos: R$ 1.729 — lido 15/12 19:59
+• MaxMilhas: sem preço válido (com erro)
+
+**Por cidade de partida:**
+• São José do Rio Preto: R$ 1.189 (MaxMilhas) ⚠️ ida 28/05 às 13:05, volta 30/05, volta às 09:40
+• Ribeirão Preto: R$ 2.659 (Google Voos)
+• São Paulo: R$ 1.919 (Google Voos)
+• Campinas: R$ 1.729 (Google Voos)
+• Uberlândia: R$ 1.322 (Google Voos) ⚠️ ida 28/05 às 10:05, volta 30/05, volta às 07:55
+• Uberaba: R$ 1.538 (Google Voos) ⚠️ ida 28/05 às 10:20, volta 30/05, volta às 04:05
+
+**Dia mais barato para ir e voltar** ⚠️
+💰 **R$ 834** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
+Ida 28/05: LATAM VCP→SDU 11:20→22:10 (1 conexão) · R$ 250
+Volta 30/05: Gol GIG→VCP 07:30→08:45 (direto) · R$ 584
+<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNWQ1ByBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+
+Limite: R$ 1.400. ⚠️ = fora do horário ou da cidade que você pediu.
+------------------------
+
+Resumo: Google Voos=bloqueada
 Melhor agora:
 💰 **R$ 1.729** ida + volta — Google Voos
 Ida 26/05: Azul VCP→GIG 23:20→00:25+1 (direto) · R$ 863
