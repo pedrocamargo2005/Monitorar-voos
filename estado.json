@@ -125,11 +125,11 @@
   "google": {
    "rotulo": "Google Voos",
    "status": "ok",
-   "ultima_ok": "2026-12-16T02:29-03:00",
-   "ultima_tentativa": "2026-12-16T02:29-03:00",
+   "ultima_ok": "2026-12-16T03:32-03:00",
+   "ultima_tentativa": "2026-12-16T03:32-03:00",
    "primeira_tentativa": "2026-12-08T21:04-03:00",
    "ultimo_erro": null,
-   "ultima_leitura": "2026-12-16T02:29-03:00",
+   "ultima_leitura": "2026-12-16T03:32-03:00",
    "melhor": {
     "fonte": "google",
     "ida": {
@@ -594,23 +594,24 @@
     "paginas_lidas_agora": [
      "ida 26/05 SJP/RAO",
      "ida 26/05 GRU/CGH/VCP",
-     "ida 26/05 UDI/UBA",
      "volta 30/05 SJP/RAO",
      "volta 30/05 GRU/CGH/VCP",
      "volta 30/05 UDI/UBA",
-     "ida 27/05 GRU/CGH/VCP",
-     "ida 28/05 GRU/CGH/VCP",
-     "ida 27/05 UDI/UBA"
+     "ida 28/05 UDI/UBA",
+     "ida 28/05 SJP/RAO",
+     "ida 27/05 SJP/RAO"
     ],
-    "paginas_reaproveitadas": [],
+    "paginas_reaproveitadas": [
+     "ida 26/05 UDI/UBA (de 02:29)"
+    ],
     "paginas_com_falha": [],
     "paginas_outras_datas_guardadas": 3,
     "paginas_outras_datas_total": 6,
     "idas_validas": 5,
-    "idas_todas_as_datas": 865,
-    "voltas": 370
+    "idas_todas_as_datas": 879,
+    "voltas": 372
    },
-   "duracao_segundos": 185,
+   "duracao_segundos": 392,
    "cidades_com_ida_valida": [
     "Campinas",
     "Ribeirão Preto",
@@ -622,34 +623,34 @@
      "ida": {
       "fonte": "google",
       "companhia": "LATAM",
-      "origem": "UBA",
-      "destino": "GIG",
+      "origem": "VCP",
+      "destino": "SDU",
       "data": "2027-05-28",
-      "saida": "10:20",
-      "chegada": "18:20",
+      "saida": "11:20",
+      "chegada": "22:10",
       "conexoes": 1,
-      "preco": 410,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+      "preco": 274,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjhqBwgBEgNHUlVqBwgBEgNDR0hqBwgBEgNWQ1ByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
      "volta": {
       "fonte": "google",
-      "companhia": "LATAM",
+      "companhia": "Gol",
       "origem": "GIG",
-      "destino": "UBA",
+      "destino": "VCP",
       "data": "2027-05-30",
-      "saida": "04:05",
-      "chegada": "09:40",
-      "conexoes": 1,
-      "preco": 1249,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+      "saida": "07:30",
+      "chegada": "08:45",
+      "conexoes": 0,
+      "preco": 637,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1659,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVQkFyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VCQUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
-     "cidade_ida": "Uberaba",
-     "cidade_volta": "Uberaba",
+     "total": 911,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNWQ1ByBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "Campinas",
+     "cidade_volta": "Campinas",
      "tarde": false,
      "mesma_cidade": true,
-     "dentro_do_limite": false,
+     "dentro_do_limite": true,
      "alternativa": true,
      "outras_datas": true,
      "ida_cedo": false
@@ -658,14 +659,51 @@
      "fonte": "google",
      "ida": {
       "fonte": "google",
-      "companhia": "LATAM",
-      "origem": "UBA",
+      "companhia": "Gol",
+      "origem": "UDI",
       "destino": "GIG",
       "data": "2027-05-28",
-      "saida": "10:20",
-      "chegada": "18:20",
+      "saida": "07:40",
+      "chegada": "18:00",
       "conexoes": 1,
-      "preco": 410,
+      "preco": 380,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "SDU",
+      "destino": "UDI",
+      "data": "2027-05-30",
+      "saida": "07:55",
+      "chegada": "11:40",
+      "conexoes": 1,
+      "preco": 983,
+      "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
+     },
+     "total": 1363,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "Uberlândia",
+     "cidade_volta": "Uberlândia",
+     "tarde": false,
+     "mesma_cidade": true,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": true
+    },
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "UDI",
+      "destino": "GIG",
+      "data": "2027-05-28",
+      "saida": "07:40",
+      "chegada": "18:00",
+      "conexoes": 1,
+      "preco": 380,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
      "volta": {
@@ -680,16 +718,16 @@
       "preco": 637,
       "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1047,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVQkFyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
-     "cidade_ida": "Uberaba",
+     "total": 1017,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "Uberlândia",
      "cidade_volta": "Campinas",
      "tarde": false,
      "mesma_cidade": false,
      "dentro_do_limite": true,
      "alternativa": true,
      "outras_datas": true,
-     "ida_cedo": false
+     "ida_cedo": true
     },
     {
      "fonte": "google",
@@ -770,34 +808,34 @@
      "ida": {
       "fonte": "google",
       "companhia": "LATAM",
-      "origem": "UDI",
-      "destino": "SDU",
+      "origem": "UBA",
+      "destino": "GIG",
       "data": "2027-05-28",
-      "saida": "10:05",
-      "chegada": "22:10",
+      "saida": "10:20",
+      "chegada": "18:20",
       "conexoes": 1,
-      "preco": 406,
+      "preco": 451,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
      "volta": {
       "fonte": "google",
-      "companhia": "Gol",
-      "origem": "SDU",
-      "destino": "UDI",
+      "companhia": "LATAM",
+      "origem": "GIG",
+      "destino": "UBA",
       "data": "2027-05-30",
-      "saida": "07:55",
-      "chegada": "11:40",
+      "saida": "04:05",
+      "chegada": "09:40",
       "conexoes": 1,
-      "preco": 983,
+      "preco": 1249,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1389,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVRElyBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
-     "cidade_ida": "Uberlândia",
-     "cidade_volta": "Uberlândia",
+     "total": 1700,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVQkFyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VCQUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "Uberaba",
+     "cidade_volta": "Uberaba",
      "tarde": false,
      "mesma_cidade": true,
-     "dentro_do_limite": true,
+     "dentro_do_limite": false,
      "alternativa": true,
      "outras_datas": true,
      "ida_cedo": false
@@ -807,13 +845,13 @@
      "ida": {
       "fonte": "google",
       "companhia": "LATAM",
-      "origem": "UDI",
-      "destino": "SDU",
+      "origem": "UBA",
+      "destino": "GIG",
       "data": "2027-05-28",
-      "saida": "10:05",
-      "chegada": "22:10",
+      "saida": "10:20",
+      "chegada": "18:20",
       "conexoes": 1,
-      "preco": 406,
+      "preco": 451,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
      "volta": {
@@ -828,9 +866,9 @@
       "preco": 637,
       "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1043,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVRElyBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
-     "cidade_ida": "Uberlândia",
+     "total": 1088,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVQkFyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "cidade_ida": "Uberaba",
      "cidade_volta": "Campinas",
      "tarde": false,
      "mesma_cidade": false,
@@ -850,7 +888,7 @@
       "saida": "16:45",
       "chegada": "22:25",
       "conexoes": 1,
-      "preco": 341,
+      "preco": 375,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNTSlBqBwgBEgNSQU9yBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
      "volta": {
@@ -865,7 +903,7 @@
       "preco": 1149,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNTSlByBwgBEgNSQU9AAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1490,
+     "total": 1524,
      "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNSQU9yBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1JBT0ABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
      "cidade_ida": "Ribeirão Preto",
      "cidade_volta": "Ribeirão Preto",
@@ -887,7 +925,7 @@
       "saida": "16:45",
       "chegada": "22:25",
       "conexoes": 1,
-      "preco": 341,
+      "preco": 375,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNTSlBqBwgBEgNSQU9yBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
      "volta": {
@@ -902,7 +940,7 @@
       "preco": 637,
       "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 978,
+     "total": 1012,
      "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNSQU9yBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
      "cidade_ida": "Ribeirão Preto",
      "cidade_volta": "Campinas",
@@ -918,50 +956,13 @@
      "ida": {
       "fonte": "google",
       "companhia": "LATAM",
-      "origem": "VCP",
-      "destino": "SDU",
-      "data": "2027-05-28",
-      "saida": "11:20",
-      "chegada": "22:10",
-      "conexoes": 1,
-      "preco": 274,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjhqBwgBEgNHUlVqBwgBEgNDR0hqBwgBEgNWQ1ByBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
-     },
-     "volta": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "GIG",
-      "destino": "VCP",
-      "data": "2027-05-30",
-      "saida": "07:30",
-      "chegada": "08:45",
-      "conexoes": 0,
-      "preco": 637,
-      "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
-     },
-     "total": 911,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNWQ1ByBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
-     "cidade_ida": "Campinas",
-     "cidade_volta": "Campinas",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "google",
-     "ida": {
-      "fonte": "google",
-      "companhia": "LATAM",
       "origem": "SJP",
-      "destino": "SDU",
+      "destino": "GIG",
       "data": "2027-05-28",
       "saida": "10:35",
-      "chegada": "22:10",
+      "chegada": "17:45",
       "conexoes": 1,
-      "preco": 456,
+      "preco": 520,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNTSlBqBwgBEgNSQU9yBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
      "volta": {
@@ -976,8 +977,8 @@
       "preco": 856,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNTSlByBwgBEgNSQU9AAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1312,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNTSlByBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1NKUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "total": 1376,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNTSlByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1NKUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
      "cidade_ida": "São José do Rio Preto",
      "cidade_volta": "São José do Rio Preto",
      "tarde": false,
@@ -993,12 +994,12 @@
       "fonte": "google",
       "companhia": "LATAM",
       "origem": "SJP",
-      "destino": "SDU",
+      "destino": "GIG",
       "data": "2027-05-28",
       "saida": "10:35",
-      "chegada": "22:10",
+      "chegada": "17:45",
       "conexoes": 1,
-      "preco": 456,
+      "preco": 520,
       "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNTSlBqBwgBEgNSQU9yBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
      "volta": {
@@ -1013,8 +1014,8 @@
       "preco": 637,
       "link": "https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
      },
-     "total": 1093,
-     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNTSlByBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+     "total": 1157,
+     "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNTSlByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
      "cidade_ida": "São José do Rio Preto",
      "cidade_volta": "Campinas",
      "tarde": false,
@@ -1156,16 +1157,16 @@
      1272
     ],
     [
-     "São José do Rio Preto",
-     "2027-05-28",
-     "2027-05-30",
-     1312
-    ],
-    [
      "Uberlândia",
      "2027-05-28",
      "2027-05-30",
-     1389
+     1363
+    ],
+    [
+     "São José do Rio Preto",
+     "2027-05-28",
+     "2027-05-30",
+     1376
     ],
     [
      "São Paulo",
@@ -1174,16 +1175,16 @@
      1443
     ],
     [
-     "Ribeirão Preto",
-     "2027-05-28",
-     "2027-05-30",
-     1490
-    ],
-    [
      "Campinas",
      "2027-05-26",
      "2027-05-30",
      1500
+    ],
+    [
+     "Ribeirão Preto",
+     "2027-05-28",
+     "2027-05-30",
+     1524
     ],
     [
      "São José do Rio Preto",
@@ -1654,7 +1655,7 @@
    "dentro_do_limite": false,
    "alternativa": false
   },
-  "calculado_em": "2026-12-16T02:29-03:00"
+  "calculado_em": "2026-12-16T03:32-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": {
@@ -1804,14 +1805,14 @@
    "fonte": "google",
    "ida": {
     "fonte": "google",
-    "companhia": "LATAM",
+    "companhia": "Gol",
     "origem": "UDI",
-    "destino": "SDU",
+    "destino": "GIG",
     "data": "2027-05-28",
-    "saida": "10:05",
-    "chegada": "22:10",
+    "saida": "07:40",
+    "chegada": "18:00",
     "conexoes": 1,
-    "preco": 406,
+    "preco": 380,
     "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
    },
    "volta": {
@@ -1826,8 +1827,8 @@
     "preco": 983,
     "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
    },
-   "total": 1389,
-   "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVRElyBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
+   "total": 1363,
+   "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVRElyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
    "cidade_ida": "Uberlândia",
    "cidade_volta": "Uberlândia",
    "tarde": false,
@@ -1835,7 +1836,7 @@
    "dentro_do_limite": true,
    "alternativa": true,
    "outras_datas": true,
-   "ida_cedo": false
+   "ida_cedo": true
   },
   "Uberaba": {
    "fonte": "google",
@@ -1848,7 +1849,7 @@
     "saida": "10:20",
     "chegada": "18:20",
     "conexoes": 1,
-    "preco": 410,
+    "preco": 451,
     "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqBwgBEgNVRElqBwgBEgNVQkFyBwgBEgNHSUdyBwgBEgNTRFVAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
    },
    "volta": {
@@ -1863,7 +1864,7 @@
     "preco": 1249,
     "link": "https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqBwgBEgNHSUdqBwgBEgNTRFVyBwgBEgNVRElyBwgBEgNVQkFAAUgBmAEC&hl=pt-BR&gl=BR&curr=BRL"
    },
-   "total": 1659,
+   "total": 1700,
    "link": "https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVQkFyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1VCQUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL",
    "cidade_ida": "Uberaba",
    "cidade_volta": "Uberaba",
@@ -1884,14 +1885,14 @@
    "encontrou_voos": false
   },
   "google": {
-   "quando": "2026-12-16T02:29-03:00",
+   "quando": "2026-12-16T03:32-03:00",
    "fontes": {
     "google": true
    },
    "encontrou_voos": true
   }
  },
- "atualizado_em": "2026-12-16T02:29-03:00",
+ "atualizado_em": "2026-12-16T03:32-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
