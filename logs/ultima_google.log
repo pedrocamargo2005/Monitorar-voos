@@ -1,14 +1,13 @@
-Rodada google (agendado) em 17/12/2026 22:29 (Brasília)
+Rodada google (agendado) em 17/12/2026 22:45 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
     ida 26/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 26/05 SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=CBwQAho5EgoyMDI3LTA1L, título 'de São Paulo e mais 2 a Rio de Janeiro e mais 1 | Google Voo'
-    ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 26/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 26/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Google Voos'
+    ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqB, título 'Google Voos'
+    ida 26/05 UDI/UBA: 230 voos
     volta 30/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    volta 30/05 SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    volta 30/05 SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 2)
     volta 30/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     volta 30/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     volta 30/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
@@ -16,22 +15,11 @@ Rodada google (agendado) em 17/12/2026 22:29 (Brasília)
     ida 27/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 27/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 27/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 27/05 SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Google Voos'
+    ida 27/05 SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 28/05 UDI/UBA: a página mudou de endereço durante a leitura (https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB); lendo de novo
     ida 28/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 28/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-  ✖ Google Voos: ERRO — o Google não deixou ler nenhuma página nesta rodada (9 falharam, 0 reaproveitadas)
-    Traceback (most recent call last):
-      File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 314, in rodar_fonte
-        brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, cache)
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      File "/home/runner/work/Monitorar-voos/Monitorar-voos/fontes/google_voos.py", line 241, in pesquisar
-        raise RuntimeError("o Google não deixou ler nenhuma página nesta rodada "
-    RuntimeError: o Google não deixou ler nenhuma página nesta rodada (9 falharam, 0 reaproveitadas)
-    
+    Resumo Google: 1 páginas lidas agora, 0 reaproveitadas, 8 sem leitura; outras datas: 3 de 6 páginas com leitura válida
+  ✔ Google Voos: 0 ofertas lidas, 0 dentro das regras; melhor — (com volta à tarde: —)
 
-Resumo: Google Voos=com erro
-Melhor agora:
-💰 **R$ 1.729** ida + volta — Google Voos
-Ida 26/05: Azul VCP→GIG 23:20→00:25+1 (direto) · R$ 863
-Volta 30/05: Azul GIG→VCP 13:20→14:35 (direto) · R$ 866
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNWQ1ByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
+Resumo: Google Voos=ok
