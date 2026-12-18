@@ -1,13 +1,11 @@
-Rodada extras (agendado) em 17/12/2026 18:40 (Brasília)
+Rodada extras (agendado) em 17/12/2026 22:59 (Brasília)
 
-▶ MaxMilhas — origens: São Paulo, Campinas; conferindo também os dias mais baratos do Google
+▶ MaxMilhas — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
+    MaxMilhas SJP 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas RAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas SAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas SAO 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas SAO 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas SJP 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas SJP 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas RAO 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas RAO 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas UDI 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas UBA 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
   ✖ MaxMilhas: ERRO — nenhuma busca da MaxMilhas devolveu ofertas
     Traceback (most recent call last):
       File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 318, in rodar_fonte
@@ -19,8 +17,3 @@ Rodada extras (agendado) em 17/12/2026 18:40 (Brasília)
     
 
 Resumo: MaxMilhas=com erro
-Melhor agora:
-💰 **R$ 1.729** ida + volta — Google Voos
-Ida 26/05: Azul VCP→GIG 23:20→00:25+1 (direto) · R$ 863
-Volta 30/05: Azul GIG→VCP 13:20→14:35 (direto) · R$ 866
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNWQ1ByBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA1ZDUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
