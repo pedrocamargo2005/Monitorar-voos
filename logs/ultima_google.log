@@ -1,5 +1,32 @@
-Rodada google (agendado) em 18/12/2026 05:36 (Brasília)
+Rodada google (agendado) em 18/12/2026 07:29 (Brasília)
 
-⏸ Google Voos bloqueou a última busca (04:50); pausa de 90 min para não insistir.
+▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
+    ida 26/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Google Voos'
+    ida 26/05 SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 2)
+    ida 26/05 GRU/CGH/VCP: o Google respondeu 'Algo deu errado' (tentativa 1)
+    ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 26/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Google Voos'
+    ida 26/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    volta 30/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Google Voos'
+    volta 30/05 SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    volta 30/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    volta 30/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    volta 30/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Google Voos'
+    volta 30/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 27/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 27/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 27/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 27/05 SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Google Voos'
+    ida 28/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 28/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+  ✖ Google Voos: ERRO — o Google não deixou ler nenhuma página nesta rodada (9 falharam, 0 reaproveitadas)
+    Traceback (most recent call last):
+      File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 314, in rodar_fonte
+        brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, cache)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/runner/work/Monitorar-voos/Monitorar-voos/fontes/google_voos.py", line 241, in pesquisar
+        raise RuntimeError("o Google não deixou ler nenhuma página nesta rodada "
+    RuntimeError: o Google não deixou ler nenhuma página nesta rodada (9 falharam, 0 reaproveitadas)
+    
 
-Resumo: 
+Resumo: Google Voos=com erro
