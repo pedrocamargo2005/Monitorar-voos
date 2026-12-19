@@ -1,4 +1,4 @@
-name: Teste MaxMilhas (temporario)
+name: Teste Google (temporario)
 on:
   push:
     branches: [recon]
