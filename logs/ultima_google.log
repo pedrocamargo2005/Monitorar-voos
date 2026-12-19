@@ -1,54 +1,33 @@
-Rodada google (agendado) em 19/12/2026 17:16 (Brasília)
+Rodada google (agendado) em 19/12/2026 18:53 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-    ida 26/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Google Voos'
-    ida 26/05 SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Google Voos'
-    ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqB, título 'Google Voos'
+    ida 26/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 26/05 SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 26/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 26/05 UDI/UBA: a página mudou de endereço durante a leitura (https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjZqB); lendo de novo
     ida 26/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 26/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=CBwQAhowEgoyMDI3LTA1L, título 'de Uberlândia e mais 1 a Rio de Janeiro e mais 1 | Google Vo'
-    volta 30/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Google Voos'
-    volta 30/05 SJP/RAO: 238 voos
+    ida 26/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjZqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    volta 30/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    volta 30/05 SJP/RAO: o Google respondeu 'Algo deu errado' (tentativa 2)
     volta 30/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     volta 30/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMzBqB, título 'Google Voos'
     volta 30/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     volta 30/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMzBqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 27/05 SJP/RAO: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 27/05 SJP/RAO: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 27/05 GRU/CGH/VCP: a página mudou de endereço durante a leitura (https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjdqB); lendo de novo
     ida 27/05 GRU/CGH/VCP: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 27/05 GRU/CGH/VCP: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjkSCjIwMjctMDUtMjdqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 28/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqB, título 'Google Voos'
+    ida 28/05 UDI/UBA: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 28/05 UDI/UBA: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights/search?tfs=GjASCjIwMjctMDUtMjhqB, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    Resumo Google: 1 páginas lidas agora, 0 reaproveitadas, 8 sem leitura; outras datas: 6 de 6 páginas com leitura válida
-    ⚠️ Mais baratas mudando datas/horários: São José do Rio Preto R$ 1.205 (ida 28/05 10:35, volta 30/05 06:00); São José do Rio Preto R$ 1.298 (ida 28/05 10:35, volta 30/05 06:00); São José do Rio Preto R$ 1.318 (ida 28/05 10:35, volta 30/05 06:00)
-  ✔ Google Voos: 396 ofertas lidas, 0 dentro das regras; melhor — (com volta à tarde: —)
-Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
----- texto do aviso ----
-⚠️ **ACHEI PASSAGEM ATÉ R$ 1.400, mas em OUTRAS DATAS ou horários** (fora da ida 26/05 à noite / volta 30/05)
+    volta 30/05 SJP/RAO: usando a leitura das 17:16
+  ✖ Google Voos: ERRO — o Google não deixou ler nenhuma página nesta rodada (8 falharam, 1 reaproveitadas)
+    Traceback (most recent call last):
+      File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 314, in rodar_fonte
+        brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, cache)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/runner/work/Monitorar-voos/Monitorar-voos/fontes/google_voos.py", line 241, in pesquisar
+        raise RuntimeError("o Google não deixou ler nenhuma página nesta rodada "
+    RuntimeError: o Google não deixou ler nenhuma página nesta rodada (8 falharam, 1 reaproveitadas)
+    
 
-💰 **R$ 1.101** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde; ida por São Paulo, volta para São José do Rio Preto
-Ida 28/05: Azul CGH→SDU 16:30→17:30 (direto) · R$ 323
-Volta 30/05: Gol SDU→SJP 06:00→11:05 (1 conexão) · R$ 778
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNDR0hyBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1NKUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
-
-💰 **R$ 1.156** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde; ida por Uberaba, volta para São José do Rio Preto
-Ida 28/05: LATAM UBA→SDU 10:20→22:25 (1 conexão) · R$ 378
-Volta 30/05: Gol SDU→SJP 06:00→11:05 (1 conexão) · R$ 778
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVQkFyBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1NKUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
-
-💰 **R$ 1.198** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde; ida por Uberlândia, volta para São José do Rio Preto
-Ida 28/05: LATAM UDI→SDU 10:05→22:10 (1 conexão) · R$ 420
-Volta 30/05: Gol SDU→SJP 06:00→11:05 (1 conexão) · R$ 778
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVRElyBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1NKUEABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
-
-**Preço em cada site:**
-• MaxMilhas: sem preço válido (com erro)
-
-Vou pesquisar agora na MaxMilhas para comparar e te mando o resultado.
-
-Preço por 1 adulto. Confira no site antes de comprar.
-------------------------
-
-Resumo: Google Voos=ok
+Resumo: Google Voos=com erro
