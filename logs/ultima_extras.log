@@ -1,13 +1,11 @@
-Rodada extras (agendado) em 18/12/2026 22:59 (Brasília)
+Rodada extras (agendado) em 19/12/2026 07:38 (Brasília)
 
-▶ MaxMilhas — origens: São Paulo, Campinas; conferindo também os dias mais baratos do Google
+▶ MaxMilhas — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
+    MaxMilhas SJP 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas RAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas SAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas UDI 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas SAO 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas UDI 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas SJP 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas SAO 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas RAO 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas UDI 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas UBA 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
   ✖ MaxMilhas: ERRO — nenhuma busca da MaxMilhas devolveu ofertas
     Traceback (most recent call last):
       File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 318, in rodar_fonte
@@ -17,40 +15,5 @@ Rodada extras (agendado) em 18/12/2026 22:59 (Brasília)
         raise RuntimeError("nenhuma busca da MaxMilhas devolveu ofertas")
     RuntimeError: nenhuma busca da MaxMilhas devolveu ofertas
     
-Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
----- texto do aviso ----
-📋 **Resumo diário — passagens para o Rio**
-
-Melhor com volta à tarde:
-💰 **R$ 1.579** ida + volta — Google Voos
-Ida 26/05: LATAM GRU→GIG 23:05→00:05+1 (direto) · R$ 845
-Volta 30/05: LATAM GIG→GRU 17:35→18:45 (direto) · R$ 734
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA0dSVUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
-
-**Por fonte:**
-• Google Voos: R$ 1.579 — lido 18/12 19:56
-• MaxMilhas: sem preço válido (com erro)
-
-**Por cidade de partida:**
-• São José do Rio Preto: R$ 1.274 (Google Voos) ⚠️ ida 28/05 às 10:35, volta 30/05, volta às 06:00
-• Ribeirão Preto: R$ 1.488 (Google Voos) ⚠️ ida 28/05 às 16:45, volta 30/05, volta às 07:20
-• São Paulo: R$ 1.579 (Google Voos)
-• Campinas: R$ 1.729 (Google Voos)
-• Uberlândia: R$ 982 (Google Voos) ⚠️ ida 28/05 às 10:05, volta 30/05, volta às 06:00
-• Uberaba: R$ 1.627 (Google Voos) ⚠️ ida 28/05 às 10:20, volta 30/05, volta às 04:05
-
-**Dia mais barato para ir e voltar** ⚠️
-💰 **R$ 982** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05; volta FORA da tarde
-Ida 28/05: LATAM UDI→SDU 10:05→22:10 (1 conexão) · R$ 420
-Volta 30/05: Gol SDU→UDI 06:00→11:40 (1 conexão) · R$ 562
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjhqBwgBEgNVRElyBwgBEgNTRFUaHhIKMjAyNy0wNS0zMGoHCAESA1NEVXIHCAESA1VESUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
-
-Limite: R$ 1.400. ⚠️ = fora do horário ou da cidade que você pediu.
-------------------------
 
 Resumo: MaxMilhas=com erro
-Melhor agora:
-💰 **R$ 1.579** ida + volta — Google Voos
-Ida 26/05: LATAM GRU→GIG 23:05→00:05+1 (direto) · R$ 845
-Volta 30/05: LATAM GIG→GRU 17:35→18:45 (direto) · R$ 734
-<https://www.google.com/travel/flights/search?tfs=Gh4SCjIwMjctMDUtMjZqBwgBEgNHUlVyBwgBEgNHSUcaHhIKMjAyNy0wNS0zMGoHCAESA0dJR3IHCAESA0dSVUABSAGYAQE&hl=pt-BR&gl=BR&curr=BRL>
