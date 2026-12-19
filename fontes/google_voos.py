@@ -14,11 +14,11 @@ Como funciona:
   última leitura boa daquele trecho (até "google_reaproveitar_leitura_horas" horas).
 """
 import time
+import urllib.parse
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from . import base
-from .google_tfs import url as url_tfs
 from regras import mapa_aeroportos, ida_valida, volta_valida, ida_flexivel_valida, datas_ida, datas_volta
 
 NOME = "google"
@@ -49,9 +49,12 @@ async () => {
 
 
 def link_oferta(ida, volta, cfg):
-    """Abre no Google a busca de ida e volta exatamente com os aeroportos da oferta."""
-    return url_tfs([(ida.get("data") or cfg["data_ida"], [ida["origem"]], [ida["destino"]]),
-                    (volta.get("data") or cfg["data_volta"], [volta["origem"]], [volta["destino"]])], ida_e_volta=True)
+    """Abre no Google a busca de ida e volta da cidade e das datas da oferta."""
+    mapa = mapa_aeroportos(cfg)
+    cidade = (mapa.get(ida["origem"]) or {}).get("nome", ida["origem"])
+    q = (f"Flights from {cidade} to {cfg['destino']['nome']} on {ida.get('data') or cfg['data_ida']} "
+         f"through {volta.get('data') or cfg['data_volta']}")
+    return "https://www.google.com/travel/flights?q=" + urllib.parse.quote(q) + "&curr=BRL&hl=pt-BR&gl=BR"
 
 
 def _conexoes(txt):
@@ -157,10 +160,10 @@ def _ler_lote(page, paginas, cache, pausa, validade, agora, log, segunda_passada
             time.sleep(45)
         falhou = []
         for n, pag in enumerate(pendentes):
-            chave, rotulo, data, de, para = pag
+            chave, rotulo, data, url = pag
             if n or passada == 1:
                 time.sleep(pausa)
-            voos = _ler_pagina(page, url_tfs([(data, de, para)]), data, rotulo, log,
+            voos = _ler_pagina(page, url, data, rotulo, log,
                                tentativas=2 if passada == 1 else 1)
             if voos is None:
                 falhou.append(pag)
@@ -169,7 +172,7 @@ def _ler_lote(page, paginas, cache, pausa, validade, agora, log, segunda_passada
         pendentes = falhou
 
     resultado, frescas, reaproveitadas, falhas = {}, [], [], []
-    for chave, rotulo, data, de, para in paginas:
+    for chave, rotulo, data, url in paginas:
         voos = lidas.get(chave)
         if voos is not None:
             cache[chave] = {"quando": agora.isoformat(timespec="minutes"), "voos": voos}
@@ -187,72 +190,71 @@ def _ler_lote(page, paginas, cache, pausa, validade, agora, log, segunda_passada
     return resultado, frescas, reaproveitadas, falhas
 
 
+def url_busca(origem, destino, data):
+    """Busca 'só ida' pelo nome da cidade (o Google interpreta e abre os resultados)."""
+    q = f"One way flights from {origem} to {destino} on {data}"
+    return "https://www.google.com/travel/flights?q=" + urllib.parse.quote(q) + "&curr=BRL&hl=pt-BR&gl=BR"
+
+
 def pesquisar(ctx, cfg, origens, log, cache):
     """
-    Devolve (ofertas, detalhes). `cache` é a última leitura boa de cada página
-    (arquivo cache_google.json); ele é atualizado aqui.
+    Devolve (ofertas, detalhes). `cache` guarda a última leitura boa de cada página
+    (arquivo cache_google.json) e é atualizado aqui.
 
-    - Toda rodada: ida no dia principal (26) e volta no dia principal (30), 6 páginas.
-    - Rodízio: mais algumas páginas das outras datas ("datas_flexiveis" no config.json),
-      sempre as que estão há mais tempo sem leitura. Cada leitura vale por
-      "validade_horas"; assim, em poucas horas o robô cobre todas as combinações de dias
-      sem pedir páginas demais ao Google de uma vez.
+    Desde 19/12/2026 o Google não aceita mais o endereço de busca montado à mão, então a
+    busca é feita pelo nome da cidade ("São Paulo" já inclui Guarulhos, Congonhas e
+    Viracopos). Como o Google recusa muitas páginas vindas do GitHub, tudo é feito em
+    rodízio: a cada rodada o robô lê só as páginas que estão há mais tempo sem leitura
+    ("google_paginas_por_rodada" das datas principais + as das outras datas) e usa as
+    leituras guardadas para o resto.
     """
     page = ctx.new_page()
     pausa = cfg["pausa_entre_pesquisas_segundos"]
     flex = cfg.get("datas_flexiveis") or {}
-    validade = timedelta(hours=cfg.get("google_reaproveitar_leitura_horas", 3))
+    validade = timedelta(hours=cfg.get("google_reaproveitar_leitura_horas", 6))
     validade_flex = timedelta(hours=flex.get("validade_horas", 36))
     agora = datetime.now(FUSO)
     mapa = mapa_aeroportos(cfg)
-    destinos = cfg["destino"]["aeroportos"]
+    rio = cfg["destino"]["nome"]
 
-    grupos = {}
-    for o in origens:
-        grupos.setdefault(o.get("grupo_google", o["nome"]), []).extend(o["aeroportos"])
+    # Cidades pesquisadas (Campinas vem junto na busca "São Paulo")
+    nomes = [o["nome"] for o in origens if not (o["nome"] == "Campinas" and any(x["nome"] == "São Paulo" for x in origens))]
 
-    # Páginas principais
-    paginas = []
-    for g, aeros in grupos.items():
-        paginas.append((f"ida:{g}", f"ida {cfg['data_ida'][8:10]}/{cfg['data_ida'][5:7]} {'/'.join(aeros)}",
-                        cfg["data_ida"], aeros, destinos))
-    for g, aeros in grupos.items():
-        paginas.append((f"volta:{g}", f"volta {cfg['data_volta'][8:10]}/{cfg['data_volta'][5:7]} {'/'.join(aeros)}",
-                        cfg["data_volta"], destinos, aeros))
+    def pag(tipo, d, cidade):
+        if tipo == "ida":
+            return (f"q_ida:{d}:{cidade}", f"ida {d[8:10]}/{d[5:7]} {cidade}", d, url_busca(cidade, rio, d))
+        return (f"q_volta:{d}:{cidade}", f"volta {d[8:10]}/{d[5:7]} {cidade}", d, url_busca(rio, cidade, d))
 
-    # Páginas das outras datas (rodízio: as mais antigas primeiro)
-    candidatas = []
-    for d in datas_ida(cfg):
-        if d != cfg["data_ida"]:
-            for g, aeros in grupos.items():
-                candidatas.append((f"flex_ida:{d}:{g}", f"ida {d[8:10]}/{d[5:7]} {'/'.join(aeros)}", d, aeros, destinos))
-    for d in datas_volta(cfg):
-        if d != cfg["data_volta"]:
-            for g, aeros in grupos.items():
-                candidatas.append((f"flex_volta:{d}:{g}", f"volta {d[8:10]}/{d[5:7]} {'/'.join(aeros)}", d, destinos, aeros))
-    idade = lambda c: (cache.get(c[0]) or {}).get("quando") or ""
-    candidatas.sort(key=idade)
+    principais = [pag("ida", cfg["data_ida"], c) for c in nomes] + [pag("volta", cfg["data_volta"], c) for c in nomes]
+    candidatas = [pag("ida", d, c) for d in datas_ida(cfg) if d != cfg["data_ida"] for c in nomes]
+    candidatas += [pag("volta", d, c) for d in datas_volta(cfg) if d != cfg["data_volta"] for c in nomes]
+    idade = lambda x: (cache.get(x[0]) or {}).get("quando") or ""
+    n_princ = int(cfg.get("google_paginas_principais_por_rodada", 4))
     n_flex = int(flex.get("google_paginas_por_rodada", 2))
-    rodizio = candidatas[:n_flex]
-
-    lidas, frescas, reaproveitadas, falhas = _ler_lote(page, paginas + rodizio, cache, pausa, validade, agora, log)
+    rodizio = sorted(principais, key=idade)[:n_princ] + sorted(candidatas, key=idade)[:n_flex]
+    paginas = rodizio
+    lidas, frescas, reaproveitadas, falhas = _ler_lote(page, paginas, cache, pausa, validade, agora, log,
+                                                       segunda_passada=False)
     page.close()
-    if not frescas:
-        raise RuntimeError("o Google não deixou ler nenhuma página nesta rodada "
-                           f"({len(falhas)} falharam, {len(reaproveitadas)} reaproveitadas)")
 
-    # Junta os trechos: principais (lidos agora ou reaproveitados) + outras datas guardadas
     trechos = {"ida": [], "volta": []}
-    for chave, voos in lidas.items():
-        trechos["ida" if "ida" in chave.split(":")[0] else "volta"] += voos
-    usadas_flex = 0
-    for c in candidatas:
+    usadas = 0
+    for c in principais + candidatas:
+        tipo = "ida" if c[0].startswith("q_ida") else "volta"
         if c[0] in lidas:
+            trechos[tipo] += lidas[c[0]]
             continue
         antigo = cache.get(c[0])
-        if antigo and antigo.get("voos") and agora - datetime.fromisoformat(antigo["quando"]) <= validade_flex:
-            trechos["ida" if c[0].startswith("flex_ida") else "volta"] += antigo["voos"]
-            usadas_flex += 1
+        lim = validade if c in principais else validade_flex
+        if antigo and antigo.get("voos") and agora - datetime.fromisoformat(antigo["quando"]) <= lim:
+            trechos[tipo] += antigo["voos"]
+            usadas += 1
+    if not frescas and not usadas:
+        raise RuntimeError("o Google não deixou ler nenhuma página nesta rodada e não há leituras guardadas válidas")
+    if not frescas:
+        log("    O Google recusou todas as páginas desta rodada; usando só as leituras guardadas.")
+    candidatas = principais + candidatas
+    usadas_flex = usadas
     for v in trechos["ida"] + trechos["volta"]:
         v.setdefault("data", cfg["data_ida"])
 
@@ -286,6 +288,5 @@ def pesquisar(ctx, cfg, origens, log, cache):
                 "paginas_outras_datas_total": len(candidatas),
                 "idas_validas": len(idas_noite), "idas_todas_as_datas": len(idas), "voltas": len(voltas)}
     log(f"    Resumo Google: {len(frescas)} páginas lidas agora, {len(reaproveitadas)} reaproveitadas, "
-        f"{len(falhas)} sem leitura; outras datas: {usadas_flex + sum(1 for c in rodizio if c[0] in lidas)}"
-        f" de {len(candidatas)} páginas com leitura válida")
+        f"{len(falhas)} sem leitura; páginas com leitura válida: {usadas + len(lidas)} de {len(candidatas)}")
     return ofertas, detalhes

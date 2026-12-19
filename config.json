@@ -32,7 +32,8 @@
   "fontes_extras": ["maxmilhas"],
   "fontes_extras_origens": "auto",
   "pausa_entre_pesquisas_segundos": 8,
-  "google_reaproveitar_leitura_horas": 3,
+  "google_reaproveitar_leitura_horas": 6,
+  "google_paginas_principais_por_rodada": 4,
   "tempo_maximo_rodada_minutos": 14,
 
   "discord_user_id": "",
