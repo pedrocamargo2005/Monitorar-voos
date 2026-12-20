@@ -1,4 +1,4 @@
-Rodada google (agendado) em 19/12/2026 21:16 (Brasília)
+Rodada google (agendado) em 19/12/2026 22:24 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
     volta 30/05 São José do Rio Preto: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
@@ -10,33 +10,14 @@ Rodada google (agendado) em 19/12/2026 21:16 (Brasília)
     volta 30/05 Uberlândia: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     volta 30/05 Uberlândia: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 27/05 Ribeirão Preto: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 27/05 Ribeirão Preto: o Google respondeu 'Algo deu errado' (tentativa 2)
-    ida 27/05 Uberaba: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Google Voos'
+    ida 27/05 Ribeirão Preto: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 27/05 Uberaba: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 27/05 Uberaba: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 28/05 São José do Rio Preto: a página mudou de endereço durante a leitura (https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U); lendo de novo
     ida 28/05 São José do Rio Preto: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 28/05 São José do Rio Preto: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     O Google recusou todas as páginas desta rodada; usando só as leituras guardadas.
     Resumo Google: 0 páginas lidas agora, 0 reaproveitadas, 7 sem leitura; páginas com leitura válida: 8 de 20
   ✔ Google Voos: 0 ofertas lidas, 0 dentro das regras; melhor — (com volta à tarde: —)
-Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
----- texto do aviso ----
-📋 **Resumo diário — passagens para o Rio**
-
-Nenhuma combinação dentro das regras foi encontrada nas últimas leituras.
-
-**Por fonte:**
-• Google Voos: sem preço válido (ok (parcial))
-• MaxMilhas: sem preço válido (com erro)
-
-**Por cidade de partida:**
-• São José do Rio Preto: sem leitura de voos agora
-• Ribeirão Preto: sem leitura de voos agora
-• São Paulo: sem leitura de voos agora
-• Campinas: sem leitura de voos agora
-• Uberlândia: sem leitura de voos agora
-• Uberaba: sem leitura de voos agora
-
-Limite: R$ 1.400. ⚠️ = fora do horário ou da cidade que você pediu.
-------------------------
 
 Resumo: Google Voos=ok
