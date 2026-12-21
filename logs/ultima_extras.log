@@ -1,11 +1,13 @@
-Rodada extras (agendado) em 20/12/2026 23:14 (Brasília)
+Rodada extras (comparacao) em 21/12/2026 04:00 (Brasília)
 
-▶ MaxMilhas — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
+▶ MaxMilhas — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba; conferindo também os dias mais baratos do Google
     MaxMilhas SJP 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas RAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas SAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas UDI 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas UBA 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas SJP 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas SJP 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
   ✖ MaxMilhas: ERRO — nenhuma busca da MaxMilhas devolveu ofertas
     Traceback (most recent call last):
       File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 318, in rodar_fonte
@@ -15,5 +17,13 @@ Rodada extras (agendado) em 20/12/2026 23:14 (Brasília)
         raise RuntimeError("nenhuma busca da MaxMilhas devolveu ofertas")
     RuntimeError: nenhuma busca da MaxMilhas devolveu ofertas
     
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+🔎 **Comparação com a MaxMilhas** (pedida porque o Google achou preço até o limite)
+
+**Melhor preço em cada fonte:**
+• Google Voos: sem preço válido (ok (parcial))
+• MaxMilhas: sem preço válido (com erro)
+------------------------
 
 Resumo: MaxMilhas=com erro
