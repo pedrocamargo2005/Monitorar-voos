@@ -1,19 +1,19 @@
-Rodada google (agendado) em 23/12/2026 22:50 (Brasília)
+Rodada google (agendado) em 23/12/2026 23:37 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
     ida 26/05 Uberlândia: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 26/05 Uberlândia: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     volta 30/05 Uberlândia: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    volta 30/05 Uberlândia: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    volta 30/05 Uberlândia: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Google Voos'
     ida 26/05 Ribeirão Preto: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 26/05 Ribeirão Preto: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 26/05 São Paulo: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 26/05 São Paulo: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 26/05 São Paulo: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Google Voos'
     ida 27/05 Uberaba: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 27/05 Uberaba: o Google respondeu 'Algo deu errado' (tentativa 2)
-    ida 28/05 São Paulo: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 27/05 Uberaba: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    ida 28/05 São Paulo: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Google Voos'
     ida 28/05 São Paulo: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 28/05 Uberlândia: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Google Voos'
+    ida 28/05 Uberlândia: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
     ida 28/05 Uberlândia: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
   ✖ Google Voos: ERRO — o Google não deixou ler nenhuma página nesta rodada e não há leituras guardadas válidas
     Traceback (most recent call last):
