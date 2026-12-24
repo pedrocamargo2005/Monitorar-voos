@@ -334,6 +334,7 @@ function desenharEstadoRobo() {
   const horas = EST.atualizado_em ? (Date.now() - new Date(EST.atualizado_em).getTime()) / 36e5 : 99;
   let html = `<div class="atualizado ${horas > 2 ? "parado" : ""}">Última busca ${quando(EST.atualizado_em)}</div>`;
   if (horas > 2) html += `<div class="recado alerta">Faz mais de 2 horas que o robô não atualiza. Ele pode ter parado: confira a aba Actions no GitHub.</div>`;
+  if (EST.leitura_antiga) html += `<div class="recado alerta">⚠️ Os sites de preço estão bloqueando o robô. Parte dos valores abaixo vem de leituras guardadas (a mais antiga é de ${quando(EST.leitura_antiga)}) e pode ter mudado.</div>`;
   const g = (EST.ultima_busca || {}).google;
   if (g && g.encontrou_voos === false) html += `<div class="recado info">A última busca no Google Voos não trouxe voos dentro das regras. O robô tenta de novo na próxima rodada.</div>`;
   el.innerHTML = html;

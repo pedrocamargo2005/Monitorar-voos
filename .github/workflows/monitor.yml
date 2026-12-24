@@ -42,7 +42,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_USER_ID: ${{ secrets.DISCORD_USER_ID }}
-        run: python -u monitor.py --modo google
+        run: python -u monitor.py --modo google ${{ github.event_name == 'workflow_dispatch' && '--forcar' || '' }}
 
       - name: Salvar estado, histórico e log
         if: always()

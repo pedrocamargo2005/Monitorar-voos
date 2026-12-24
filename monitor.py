@@ -196,6 +196,16 @@ def revalidar(lista):
 
 def recalcular_melhores(estado, momento):
     limite_idade = momento - timedelta(hours=26)
+    estado["leitura_antiga"] = None
+    dados = [f.get("dados_de") for f in estado["fontes"].values()
+             if f.get("ultima_leitura") and datetime.fromisoformat(f["ultima_leitura"]) >= limite_idade and f.get("dados_de")]
+    if dados and min(dados) < iso(momento - timedelta(hours=24)):
+        estado["leitura_antiga"] = min(dados)
+    lidas = [datetime.fromisoformat(f["ultima_leitura"]) for f in estado["fontes"].values() if f.get("ultima_leitura")]
+    if lidas and max(lidas) < limite_idade:
+        # nenhuma fonte conseguiu ler nas últimas 26 h: mostra a última leitura boa (até 15 dias), avisando a data
+        limite_idade = momento - timedelta(days=15)
+        estado["leitura_antiga"] = max(lidas).isoformat(timespec="minutes")
     for f in estado["fontes"].values():
         ofs = revalidar((f.get("ofertas") or []) + (f.get("alternativas") or []))
         f["ofertas"] = [o for o in ofs if not o.get("alternativa")]
@@ -325,9 +335,12 @@ def rodar_fonte(nome, nav, estado, origens, prazo, momento, pares=()):
         ofertas = regras.ordenar(ofertas)
         tarde = [o for o in ofertas if o["tarde"]]
         parcial = bool(detalhes.get("paginas_com_falha"))
+        bloqueio = detalhes.get("bloqueio")
         f.update({
-            "status": "ok (parcial)" if parcial else "ok", "ultima_ok": iso(momento), "ultima_leitura": iso(momento),
-            "ultimo_erro": None, "alerta_sem_funcionar_enviado": False,
+            "status": ("bloqueada" if bloqueio else "ok (parcial)" if parcial else "ok"),
+            "ultima_leitura": iso(momento), "dados_de": detalhes.get("leitura_mais_antiga"),
+            **({"ultima_ok": iso(momento), "ultimo_erro": None, "alerta_sem_funcionar_enviado": False}
+               if not bloqueio else {"ultimo_erro": f"{iso(momento)} — {bloqueio} (usando leituras guardadas)"}),
             "ofertas": guardar_ofertas(ofertas),
             "alternativas": guardar_alternativas(alternativas),
             "grade": montar_grade(ofertas + alternativas),
@@ -386,6 +399,7 @@ def main():
     ap.add_argument("--modo", choices=["google", "extras"], default="google")
     ap.add_argument("--motivo", default="agendado")
     ap.add_argument("--fontes", default="")
+    ap.add_argument("--forcar", action="store_true", help="ignora a pausa depois de um bloqueio")
     args = ap.parse_args()
 
     momento = agora()
@@ -419,7 +433,7 @@ def main():
                 log(f"  ⏱ {ROTULOS[nome]}: pulada nesta rodada (tempo máximo atingido)")
                 continue
             origens, pares = (CFG["origens"], []) if nome == "google" else origens_extras(estado)
-            if nome == "google" and pausar_google(estado, momento):
+            if nome == "google" and not args.forcar and pausar_google(estado, momento):
                 continue
             log(f"\n▶ {ROTULOS[nome]} — origens: {', '.join(o['nome'] for o in origens)}"
                 + (f"; conferindo também os dias mais baratos do Google" if pares else ""))

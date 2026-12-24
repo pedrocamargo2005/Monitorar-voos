@@ -152,6 +152,7 @@ def _ler_lote(page, paginas, cache, pausa, validade, agora, log, segunda_passada
     """
     inicio = time.time()
     lidas, pendentes = {}, list(paginas)
+    bloqueou = None
     for passada in (1, 2):
         if passada == 2:
             if not segunda_passada or not pendentes or time.time() - inicio > 6 * 60:
@@ -163,13 +164,20 @@ def _ler_lote(page, paginas, cache, pausa, validade, agora, log, segunda_passada
             chave, rotulo, data, url = pag
             if n or passada == 1:
                 time.sleep(pausa)
-            voos = _ler_pagina(page, url, data, rotulo, log,
-                               tentativas=2 if passada == 1 else 1)
+            try:
+                voos = _ler_pagina(page, url, data, rotulo, log, tentativas=2 if passada == 1 else 1)
+            except base.FonteBloqueada as e:
+                bloqueou = str(e)
+                log(f"    {rotulo}: o Google bloqueou ({e}); parando de pedir páginas nesta rodada")
+                falhou += pendentes[n:]
+                break
             if voos is None:
                 falhou.append(pag)
             else:
                 lidas[chave] = voos
         pendentes = falhou
+        if bloqueou:
+            break
 
     resultado, frescas, reaproveitadas, falhas = {}, [], [], []
     for chave, rotulo, data, url in paginas:
@@ -187,6 +195,8 @@ def _ler_lote(page, paginas, cache, pausa, validade, agora, log, segunda_passada
                 falhas.append(rotulo)
                 continue
         resultado[chave] = voos
+    if bloqueou:
+        falhas.append("BLOQUEIO: " + bloqueou)
     return resultado, frescas, reaproveitadas, falhas
 
 
@@ -239,17 +249,24 @@ def pesquisar(ctx, cfg, origens, log, cache):
 
     trechos = {"ida": [], "volta": []}
     usadas = 0
+    datas_leitura = [agora.isoformat(timespec="minutes")] * len(lidas)
     for c in principais + candidatas:
         tipo = "ida" if c[0].startswith("q_ida") else "volta"
         if c[0] in lidas:
             trechos[tipo] += lidas[c[0]]
             continue
         antigo = cache.get(c[0])
-        lim = validade if c in principais else validade_flex
+        # usa a última leitura boa de cada página (até "google_leitura_maxima_dias"); a data vai junto
+        lim = timedelta(days=cfg.get("google_leitura_maxima_dias", 7))
         if antigo and antigo.get("voos") and agora - datetime.fromisoformat(antigo["quando"]) <= lim:
             trechos[tipo] += antigo["voos"]
             usadas += 1
+            datas_leitura.append(antigo["quando"])
+    bloqueio = next((f[len("BLOQUEIO: "):] for f in falhas if f.startswith("BLOQUEIO: ")), None)
+    falhas = [f for f in falhas if not f.startswith("BLOQUEIO: ")]
     if not frescas and not usadas:
+        if bloqueio:
+            raise base.FonteBloqueada(bloqueio)
         raise RuntimeError("o Google não deixou ler nenhuma página nesta rodada e não há leituras guardadas válidas")
     if not frescas:
         log("    O Google recusou todas as páginas desta rodada; usando só as leituras guardadas.")
@@ -283,7 +300,8 @@ def pesquisar(ctx, cfg, origens, log, cache):
     for i in sel_idas:
         for v in sel_voltas:
             ofertas.append(base.oferta("google", i, v, i["preco"] + v["preco"], link_oferta(i, v, cfg)))
-    detalhes = {"paginas_lidas_agora": frescas, "paginas_reaproveitadas": reaproveitadas,
+    detalhes = {"bloqueio": bloqueio, "leitura_mais_antiga": min(datas_leitura) if datas_leitura else None,
+                "paginas_lidas_agora": frescas, "paginas_reaproveitadas": reaproveitadas,
                 "paginas_com_falha": falhas, "paginas_outras_datas_guardadas": usadas_flex,
                 "paginas_outras_datas_total": len(candidatas),
                 "idas_validas": len(idas_noite), "idas_todas_as_datas": len(idas), "voltas": len(voltas)}
