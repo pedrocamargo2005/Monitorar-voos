@@ -1,19 +1,41 @@
-Rodada extras (agendado) em 24/12/2026 12:49 (Brasília)
+Rodada extras (comparacao) em 24/12/2026 13:12 (Brasília)
 
-▶ MaxMilhas — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-    MaxMilhas SJP 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+▶ MaxMilhas — origens: Ribeirão Preto, São Paulo, Campinas; conferindo também os dias mais baratos do Google
     MaxMilhas RAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas SAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas UDI 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas UBA 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas SAO 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas RAO 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas SJP 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas UDI 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas SJP 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas RAO 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
   ✖ MaxMilhas: ERRO — nenhuma busca da MaxMilhas devolveu ofertas
     Traceback (most recent call last):
-      File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 318, in rodar_fonte
+      File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 328, in rodar_fonte
         brutas, detalhes = mod.pesquisar(ctx, CFG, origens, log, prazo, pares, cache_mm)
                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
       File "/home/runner/work/Monitorar-voos/Monitorar-voos/fontes/maxmilhas.py", line 272, in pesquisar
         raise RuntimeError("nenhuma busca da MaxMilhas devolveu ofertas")
     RuntimeError: nenhuma busca da MaxMilhas devolveu ofertas
     
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+🔎 **Comparação com a MaxMilhas** (pedida porque o Google achou preço até o limite)
+
+Oferta do Google:
+💰 **R$ 1.729** ida + volta — Google Voos
+Ida 26/05: Azul VCP→GIG 23:20→00:25+1 (direto) · R$ 863
+Volta 30/05: Azul GIG→VCP 13:20→14:35 (direto) · R$ 866
+<https://www.google.com/travel/flights?q=Flights%20from%20Campinas%20to%20Rio%20de%20Janeiro%20on%202027-05-26%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR>
+
+**Melhor preço em cada fonte:**
+• Google Voos: R$ 1.729 — lido 24/12 12:59
+• MaxMilhas: sem preço válido (com erro)
+------------------------
 
 Resumo: MaxMilhas=com erro
+Melhor agora:
+💰 **R$ 1.729** ida + volta — Google Voos
+Ida 26/05: Azul VCP→GIG 23:20→00:25+1 (direto) · R$ 863
+Volta 30/05: Azul GIG→VCP 13:20→14:35 (direto) · R$ 866
+<https://www.google.com/travel/flights?q=Flights%20from%20Campinas%20to%20Rio%20de%20Janeiro%20on%202027-05-26%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR>
