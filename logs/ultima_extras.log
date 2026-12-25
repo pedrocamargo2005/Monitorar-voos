@@ -1,14 +1,14 @@
-Rodada extras (agendado) em 24/12/2026 18:38 (Brasília)
+Rodada extras (agendado) em 24/12/2026 23:02 (Brasília)
 
 ▶ MaxMilhas — origens: Ribeirão Preto, São Paulo, Campinas; conferindo também os dias mais baratos do Google
     MaxMilhas RAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas SAO 26/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas SAO 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
+    MaxMilhas UDI 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas RAO 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas SJP 28/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas UDI 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
     MaxMilhas SJP 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
-    MaxMilhas RAO 27/05–30/05: nenhuma resposta de ofertas; respostas do site vistas: []
   ✖ MaxMilhas: ERRO — nenhuma busca da MaxMilhas devolveu ofertas
     Traceback (most recent call last):
       File "/home/runner/work/Monitorar-voos/Monitorar-voos/monitor.py", line 328, in rodar_fonte
