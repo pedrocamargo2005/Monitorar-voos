@@ -1,24 +1,47 @@
-Rodada google (agendado) em 28/12/2026 20:29 (Brasília)
+Rodada google (agendado) em 28/12/2026 21:04 (Brasília)
 
 ▶ Google Voos — origens: São José do Rio Preto, Ribeirão Preto, São Paulo, Campinas, Uberlândia, Uberaba
-    volta 30/05 São José do Rio Preto: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    volta 30/05 São José do Rio Preto: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 26/05 Ribeirão Preto: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Google Voos'
-    ida 26/05 Ribeirão Preto: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    volta 30/05 Uberlândia: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    volta 30/05 Uberlândia: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 26/05 São José do Rio Preto: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 26/05 São José do Rio Preto: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 27/05 Uberaba: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 27/05 Uberaba: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 27/05 Ribeirão Preto: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 27/05 Ribeirão Preto: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20R, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 28/05 Uberlândia: a página veio sem voos (tentativa 1); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
-    ida 28/05 Uberlândia: a página veio sem voos (tentativa 2); endereço https://www.google.com/travel/flights?q=One%20way%20flights%20from%20U, título 'Encontre voos baratos em todo o mundo e reserve sua passagem'
+    volta 30/05 São José do Rio Preto: o Google bloqueou (página de verificação anti-robô ('tráfego incomum')); parando de pedir páginas nesta rodada
     O Google recusou todas as páginas desta rodada; usando só as leituras guardadas.
     Resumo Google: 0 páginas lidas agora, 0 reaproveitadas, 7 sem leitura; páginas com leitura válida: 19 de 20
     ⚠️ Mais baratas mudando datas/horários: São Paulo R$ 996 (ida 28/05 17:35, volta 30/05 17:35); São Paulo R$ 996 (ida 28/05 18:15, volta 30/05 17:35); São Paulo R$ 996 (ida 28/05 18:45, volta 30/05 17:35)
   ✔ Google Voos: 1240 ofertas lidas, 217 dentro das regras; melhor R$ 1.652 (com volta à tarde: R$ 1.729)
+Aviso NÃO enviado: o Secret DISCORD_WEBHOOK_URL não está configurado.
+---- texto do aviso ----
+📋 **Resumo diário — passagens para o Rio**
+
+Melhor com volta à tarde:
+💰 **R$ 1.729** ida + volta — Google Voos
+Ida 26/05: Azul VCP→GIG 23:20→00:25+1 (direto) · R$ 863
+Volta 30/05: Azul GIG→VCP 13:20→14:35 (direto) · R$ 866
+<https://www.google.com/travel/flights?q=Flights%20from%20Campinas%20to%20Rio%20de%20Janeiro%20on%202027-05-26%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR>
+
+Melhor de todas:
+💰 **R$ 1.652** ida + volta — Google Voos  ⚠️ volta FORA da tarde
+Ida 26/05: Azul VCP→GIG 23:20→00:25+1 (direto) · R$ 863
+Volta 30/05: Gol GIG→VCP 07:30→08:45 (direto) · R$ 789
+<https://www.google.com/travel/flights?q=Flights%20from%20Campinas%20to%20Rio%20de%20Janeiro%20on%202027-05-26%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR>
+
+**Por fonte:**
+• Google Voos: R$ 1.729 — lido 28/12 21:04
+• MaxMilhas: sem preço válido (com erro)
+
+**Por cidade de partida:**
+• São José do Rio Preto: R$ 1.382 (Google Voos) ⚠️ ida 28/05 às 18:45, volta 30/05, volta às 07:25
+• Ribeirão Preto: R$ 2.676 (Google Voos)
+• São Paulo: R$ 1.885 (Google Voos)
+• Campinas: R$ 1.729 (Google Voos)
+• Uberlândia: R$ 1.328 (Google Voos) ⚠️ ida 28/05 às 10:05, volta 30/05, volta às 06:00
+• Uberaba: R$ 1.516 (Google Voos) ⚠️ ida 28/05 às 10:20, volta 30/05, volta às 04:05
+
+**Dia mais barato para ir e voltar** ⚠️
+💰 **R$ 996** ida + volta — Google Voos  ⚠️ OUTRAS DATAS: ida 28/05, volta 30/05
+Ida 28/05: Gol CGH→SDU 17:35→18:35 (direto) · R$ 262
+Volta 30/05: LATAM GIG→GRU 17:35→18:45 (direto) · R$ 734
+<https://www.google.com/travel/flights?q=Flights%20from%20S%C3%A3o%20Paulo%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR>
+
+Limite: R$ 1.400. ⚠️ = fora do horário ou da cidade que você pediu.
+------------------------
 
 Resumo: Google Voos=ok
 Melhor agora:
