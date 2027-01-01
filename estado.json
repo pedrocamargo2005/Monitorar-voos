@@ -154,11 +154,11 @@
   "google": {
    "rotulo": "Google Voos",
    "status": "ok (parcial)",
-   "ultima_ok": "2027-01-01T01:46-03:00",
-   "ultima_tentativa": "2027-01-01T01:46-03:00",
+   "ultima_ok": "2027-01-01T02:46-03:00",
+   "ultima_tentativa": "2027-01-01T02:46-03:00",
    "primeira_tentativa": "2026-12-08T21:04-03:00",
    "ultimo_erro": null,
-   "ultima_leitura": "2027-01-01T01:46-03:00",
+   "ultima_leitura": "2027-01-01T02:46-03:00",
    "melhor": {
     "fonte": "google",
     "ida": {
@@ -519,9 +519,9 @@
       "destino": "GIG",
       "data": "2027-05-26",
       "saida": "20:25",
-      "chegada": "07:45",
+      "chegada": "00:05+1",
       "conexoes": 1,
-      "preco": 1147,
+      "preco": 1205,
       "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-26&curr=BRL&hl=pt-BR&gl=BR"
      },
      "volta": {
@@ -530,13 +530,13 @@
       "origem": "GIG",
       "destino": "RAO",
       "data": "2027-05-30",
-      "saida": "05:50",
-      "chegada": "09:35",
+      "saida": "04:30",
+      "chegada": "16:00",
       "conexoes": 1,
-      "preco": 989,
+      "preco": 1054,
       "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20Ribeir%C3%A3o%20Preto%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
      },
-     "total": 2136,
+     "total": 2259,
      "link": "https://www.google.com/travel/flights?q=Flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-26%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
      "cidade_ida": "Ribeirão Preto",
      "cidade_volta": "Ribeirão Preto",
@@ -554,24 +554,24 @@
       "destino": "GIG",
       "data": "2027-05-26",
       "saida": "20:25",
-      "chegada": "07:45",
+      "chegada": "00:05+1",
       "conexoes": 1,
-      "preco": 1147,
+      "preco": 1205,
       "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-26&curr=BRL&hl=pt-BR&gl=BR"
      },
      "volta": {
       "fonte": "google",
-      "companhia": "LATAM",
-      "origem": "GIG",
+      "companhia": "Azul",
+      "origem": "SDU",
       "destino": "RAO",
       "data": "2027-05-30",
-      "saida": "15:05",
-      "chegada": "19:45",
+      "saida": "13:45",
+      "chegada": "19:20",
       "conexoes": 1,
-      "preco": 1529,
+      "preco": 1550,
       "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20Ribeir%C3%A3o%20Preto%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
      },
-     "total": 2676,
+     "total": 2755,
      "link": "https://www.google.com/travel/flights?q=Flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-26%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
      "cidade_ida": "Ribeirão Preto",
      "cidade_volta": "Ribeirão Preto",
@@ -587,30 +587,216 @@
    "detalhes": {
     "bloqueio": null,
     "leitura_mais_antiga": "2026-12-26T16:55-03:00",
-    "paginas_lidas_agora": [],
+    "paginas_lidas_agora": [
+     "volta 30/05 Ribeirão Preto",
+     "ida 26/05 Ribeirão Preto"
+    ],
     "paginas_reaproveitadas": [],
     "paginas_com_falha": [
      "ida 26/05 São Paulo",
-     "volta 30/05 Ribeirão Preto",
      "ida 26/05 São José do Rio Preto",
-     "ida 26/05 Ribeirão Preto",
      "ida 27/05 Uberaba",
      "ida 27/05 São José do Rio Preto",
      "ida 27/05 Uberlândia"
     ],
-    "paginas_outras_datas_guardadas": 19,
+    "paginas_outras_datas_guardadas": 17,
     "paginas_outras_datas_total": 20,
     "idas_validas": 8,
     "idas_todas_as_datas": 825,
-    "voltas": 344
+    "voltas": 341
    },
-   "duracao_segundos": 683,
+   "duracao_segundos": 519,
    "cidades_com_ida_valida": [
     "Campinas",
     "Ribeirão Preto",
     "São Paulo"
    ],
    "alternativas": [
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "GRU",
+      "destino": "GIG",
+      "data": "2027-05-28",
+      "saida": "22:30",
+      "chegada": "23:30",
+      "conexoes": 0,
+      "preco": 285,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S%C3%A3o%20Paulo%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "SDU",
+      "destino": "CGH",
+      "data": "2027-05-30",
+      "saida": "06:00",
+      "chegada": "07:05",
+      "conexoes": 0,
+      "preco": 651,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20S%C3%A3o%20Paulo%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "total": 936,
+     "link": "https://www.google.com/travel/flights?q=Flights%20from%20S%C3%A3o%20Paulo%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
+     "cidade_ida": "São Paulo",
+     "cidade_volta": "São Paulo",
+     "tarde": false,
+     "mesma_cidade": true,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "LATAM",
+      "origem": "RAO",
+      "destino": "SDU",
+      "data": "2027-05-28",
+      "saida": "16:45",
+      "chegada": "21:25",
+      "conexoes": 1,
+      "preco": 375,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "LATAM",
+      "origem": "GIG",
+      "destino": "RAO",
+      "data": "2027-05-30",
+      "saida": "04:30",
+      "chegada": "16:00",
+      "conexoes": 1,
+      "preco": 1054,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20Ribeir%C3%A3o%20Preto%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "total": 1429,
+     "link": "https://www.google.com/travel/flights?q=Flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
+     "cidade_ida": "Ribeirão Preto",
+     "cidade_volta": "Ribeirão Preto",
+     "tarde": false,
+     "mesma_cidade": true,
+     "dentro_do_limite": false,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "LATAM",
+      "origem": "RAO",
+      "destino": "SDU",
+      "data": "2027-05-28",
+      "saida": "16:45",
+      "chegada": "21:25",
+      "conexoes": 1,
+      "preco": 375,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "SDU",
+      "destino": "CGH",
+      "data": "2027-05-30",
+      "saida": "06:00",
+      "chegada": "07:05",
+      "conexoes": 0,
+      "preco": 651,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20S%C3%A3o%20Paulo%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "total": 1026,
+     "link": "https://www.google.com/travel/flights?q=Flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
+     "cidade_ida": "Ribeirão Preto",
+     "cidade_volta": "São Paulo",
+     "tarde": false,
+     "mesma_cidade": false,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "LATAM",
+      "origem": "VCP",
+      "destino": "SDU",
+      "data": "2027-05-28",
+      "saida": "11:20",
+      "chegada": "19:00",
+      "conexoes": 1,
+      "preco": 274,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S%C3%A3o%20Paulo%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Azul",
+      "origem": "GIG",
+      "destino": "VCP",
+      "data": "2027-05-30",
+      "saida": "13:20",
+      "chegada": "14:35",
+      "conexoes": 0,
+      "preco": 866,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20S%C3%A3o%20Paulo%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "total": 1140,
+     "link": "https://www.google.com/travel/flights?q=Flights%20from%20Campinas%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
+     "cidade_ida": "Campinas",
+     "cidade_volta": "Campinas",
+     "tarde": true,
+     "mesma_cidade": true,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
+    {
+     "fonte": "google",
+     "ida": {
+      "fonte": "google",
+      "companhia": "LATAM",
+      "origem": "VCP",
+      "destino": "SDU",
+      "data": "2027-05-28",
+      "saida": "11:20",
+      "chegada": "19:00",
+      "conexoes": 1,
+      "preco": 274,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S%C3%A3o%20Paulo%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "volta": {
+      "fonte": "google",
+      "companhia": "Gol",
+      "origem": "SDU",
+      "destino": "CGH",
+      "data": "2027-05-30",
+      "saida": "06:00",
+      "chegada": "07:05",
+      "conexoes": 0,
+      "preco": 651,
+      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20S%C3%A3o%20Paulo%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
+     },
+     "total": 925,
+     "link": "https://www.google.com/travel/flights?q=Flights%20from%20Campinas%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
+     "cidade_ida": "Campinas",
+     "cidade_volta": "São Paulo",
+     "tarde": false,
+     "mesma_cidade": false,
+     "dentro_do_limite": true,
+     "alternativa": true,
+     "outras_datas": true,
+     "ida_cedo": false
+    },
     {
      "fonte": "google",
      "ida": {
@@ -832,191 +1018,6 @@
      "alternativa": true,
      "outras_datas": true,
      "ida_cedo": false
-    },
-    {
-     "fonte": "google",
-     "ida": {
-      "fonte": "google",
-      "companhia": "LATAM",
-      "origem": "RAO",
-      "destino": "SDU",
-      "data": "2027-05-28",
-      "saida": "16:45",
-      "chegada": "21:25",
-      "conexoes": 1,
-      "preco": 375,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "volta": {
-      "fonte": "google",
-      "companhia": "LATAM",
-      "origem": "GIG",
-      "destino": "RAO",
-      "data": "2027-05-30",
-      "saida": "05:50",
-      "chegada": "09:35",
-      "conexoes": 1,
-      "preco": 989,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20Ribeir%C3%A3o%20Preto%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "total": 1364,
-     "link": "https://www.google.com/travel/flights?q=Flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
-     "cidade_ida": "Ribeirão Preto",
-     "cidade_volta": "Ribeirão Preto",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "google",
-     "ida": {
-      "fonte": "google",
-      "companhia": "LATAM",
-      "origem": "RAO",
-      "destino": "SDU",
-      "data": "2027-05-28",
-      "saida": "16:45",
-      "chegada": "21:25",
-      "conexoes": 1,
-      "preco": 375,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "volta": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "SDU",
-      "destino": "CGH",
-      "data": "2027-05-30",
-      "saida": "06:00",
-      "chegada": "07:05",
-      "conexoes": 0,
-      "preco": 651,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20S%C3%A3o%20Paulo%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "total": 1026,
-     "link": "https://www.google.com/travel/flights?q=Flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
-     "cidade_ida": "Ribeirão Preto",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": false,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "google",
-     "ida": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "GRU",
-      "destino": "GIG",
-      "data": "2027-05-28",
-      "saida": "22:30",
-      "chegada": "23:30",
-      "conexoes": 0,
-      "preco": 285,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S%C3%A3o%20Paulo%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "volta": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "SDU",
-      "destino": "CGH",
-      "data": "2027-05-30",
-      "saida": "06:00",
-      "chegada": "07:05",
-      "conexoes": 0,
-      "preco": 651,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20S%C3%A3o%20Paulo%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "total": 936,
-     "link": "https://www.google.com/travel/flights?q=Flights%20from%20S%C3%A3o%20Paulo%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
-     "cidade_ida": "São Paulo",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": true,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "google",
-     "ida": {
-      "fonte": "google",
-      "companhia": "LATAM",
-      "origem": "VCP",
-      "destino": "SDU",
-      "data": "2027-05-28",
-      "saida": "11:20",
-      "chegada": "19:00",
-      "conexoes": 1,
-      "preco": 274,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S%C3%A3o%20Paulo%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "volta": {
-      "fonte": "google",
-      "companhia": "Azul",
-      "origem": "GIG",
-      "destino": "VCP",
-      "data": "2027-05-30",
-      "saida": "13:20",
-      "chegada": "14:35",
-      "conexoes": 0,
-      "preco": 866,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20S%C3%A3o%20Paulo%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "total": 1140,
-     "link": "https://www.google.com/travel/flights?q=Flights%20from%20Campinas%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
-     "cidade_ida": "Campinas",
-     "cidade_volta": "Campinas",
-     "tarde": true,
-     "mesma_cidade": true,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
-    },
-    {
-     "fonte": "google",
-     "ida": {
-      "fonte": "google",
-      "companhia": "LATAM",
-      "origem": "VCP",
-      "destino": "SDU",
-      "data": "2027-05-28",
-      "saida": "11:20",
-      "chegada": "19:00",
-      "conexoes": 1,
-      "preco": 274,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20S%C3%A3o%20Paulo%20to%20Rio%20de%20Janeiro%20on%202027-05-28&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "volta": {
-      "fonte": "google",
-      "companhia": "Gol",
-      "origem": "SDU",
-      "destino": "CGH",
-      "data": "2027-05-30",
-      "saida": "06:00",
-      "chegada": "07:05",
-      "conexoes": 0,
-      "preco": 651,
-      "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20S%C3%A3o%20Paulo%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
-     },
-     "total": 925,
-     "link": "https://www.google.com/travel/flights?q=Flights%20from%20Campinas%20to%20Rio%20de%20Janeiro%20on%202027-05-28%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
-     "cidade_ida": "Campinas",
-     "cidade_volta": "São Paulo",
-     "tarde": false,
-     "mesma_cidade": false,
-     "dentro_do_limite": true,
-     "alternativa": true,
-     "outras_datas": true,
-     "ida_cedo": false
     }
    ],
    "grade": {
@@ -1156,12 +1157,6 @@
      1348
     ],
     [
-     "Ribeirão Preto",
-     "2027-05-28",
-     "2027-05-30",
-     1364
-    ],
-    [
      "São José do Rio Preto",
      "2027-05-28",
      "2027-05-30",
@@ -1172,6 +1167,12 @@
      "2027-05-27",
      "2027-05-30",
      1410
+    ],
+    [
+     "Ribeirão Preto",
+     "2027-05-28",
+     "2027-05-30",
+     1429
     ],
     [
      "Uberaba",
@@ -1649,7 +1650,7 @@
    "dentro_do_limite": false,
    "alternativa": false
   },
-  "calculado_em": "2027-01-01T01:46-03:00"
+  "calculado_em": "2027-01-01T02:46-03:00"
  },
  "melhor_por_origem": {
   "São José do Rio Preto": {
@@ -1698,24 +1699,24 @@
     "destino": "GIG",
     "data": "2027-05-26",
     "saida": "20:25",
-    "chegada": "07:45",
+    "chegada": "00:05+1",
     "conexoes": 1,
-    "preco": 1147,
+    "preco": 1205,
     "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-26&curr=BRL&hl=pt-BR&gl=BR"
    },
    "volta": {
     "fonte": "google",
-    "companhia": "LATAM",
-    "origem": "GIG",
+    "companhia": "Azul",
+    "origem": "SDU",
     "destino": "RAO",
     "data": "2027-05-30",
-    "saida": "15:05",
-    "chegada": "19:45",
+    "saida": "13:45",
+    "chegada": "19:20",
     "conexoes": 1,
-    "preco": 1529,
+    "preco": 1550,
     "link": "https://www.google.com/travel/flights?q=One%20way%20flights%20from%20Rio%20de%20Janeiro%20to%20Ribeir%C3%A3o%20Preto%20on%202027-05-30&curr=BRL&hl=pt-BR&gl=BR"
    },
-   "total": 2676,
+   "total": 2755,
    "link": "https://www.google.com/travel/flights?q=Flights%20from%20Ribeir%C3%A3o%20Preto%20to%20Rio%20de%20Janeiro%20on%202027-05-26%20through%202027-05-30&curr=BRL&hl=pt-BR&gl=BR",
    "cidade_ida": "Ribeirão Preto",
    "cidade_volta": "Ribeirão Preto",
@@ -1878,14 +1879,14 @@
    "encontrou_voos": false
   },
   "google": {
-   "quando": "2027-01-01T01:46-03:00",
+   "quando": "2027-01-01T02:46-03:00",
    "fontes": {
     "google": true
    },
    "encontrou_voos": true
   }
  },
- "atualizado_em": "2027-01-01T01:46-03:00",
+ "atualizado_em": "2027-01-01T02:46-03:00",
  "publico": {
   "limite": 1400,
   "data_ida": "2027-05-26",
